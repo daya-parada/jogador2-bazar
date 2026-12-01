@@ -17,7 +17,13 @@
   peach: #ffccaa; */
 
 /* ===== (CSS GLOBAL - POSSÍVEL CONFLITO, CUIDADO AO ALTERAR!) ===== */
-body { 
+/* barra de scroll sempre visível: assim as páginas curtas e as longas
+   têm a mesma largura e o site não "salta" ao mudar de página */
+html {
+    overflow-y: scroll;
+}
+
+body {
     background-color: #1d2b53;
     background-image:
         linear-gradient(#000000 2px, transparent 2px),
@@ -32,8 +38,12 @@ h1 {
     line-height: 1.6;
     text-transform: uppercase;
     overflow-wrap: anywhere;
-    color: #ffec27;
-    text-shadow: 4px 4px 0 #ff004d;
+    color: #ffffff;
+    text-shadow:
+        2px 2px 0 #4c072b,
+        3px 3px 0 #ff004d,
+        5px 5px 0 #29adff,
+        8px 8px 0 #000000;
 }
 @media (min-width: 768px) {
     h1 { font-size: 28px; }
@@ -353,7 +363,7 @@ main.catalogo { color: #fff1e8; }
 /* "fotografia" do produto: fundo colorido + ícone grande */
 .catalogo .product-art { border-bottom: 4px solid #000000; }
 /* imagem PNG: a sombra segue o contorno do desenho (respeita a transparência) */
-.catalogo .product-img { filter: drop-shadow(4px 4px 6px #000000); }
+.catalogo .product-img { filter: drop-shadow(4px 4px 0 #000000); }
 /* cores de fundo e do ícone (servem também para as miniaturas do carrinho) */
 .catalogo .art-yellow { background-color: #ffec27; color: #ffa300; }
 .catalogo .art-blue   { background-color: #29adff; color: #fff1e8; }
@@ -382,7 +392,7 @@ main.catalogo { color: #fff1e8; }
 }
 .catalogo .badge-livro     { background-color: #29adff; }
 .catalogo .badge-brinquedo { background-color: #ff77a8; }
-.catalogo .badge-utilidade      { background-color: #00e436; }
+.catalogo .badge-util      { background-color: #00e436; }
 .catalogo .badge-novo      { background-color: #ff004d; color: #fff1e8; }
 
 /* preços */
