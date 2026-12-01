@@ -57,7 +57,7 @@
 
         <!-- título da página -->
         <header class="mb-4 mb-md-5">
-            <p class="text-mini mb-2"><i class="bi bi-play-fill" aria-hidden="true"></i> World 1-1</p>
+            <p class="text-mini text-green mb-2"><i class="bi bi-play-fill" aria-hidden="true"></i> World 1-1</p>
             <h1 class="mb-2">Catálogo</h1>
             <p class="lead mb-0">Usados com história, prontos para o próximo jogador.</p>
         </header>
@@ -84,7 +84,7 @@
             <!-- coluna dos filtros -->
             <aside class="col-12 col-lg-3">
                 <!-- em ecrã pequeno os filtros ficam escondidos atrás deste botão -->
-                <button class="btn btn-px w-100 d-lg-none d-flex align-items-center justify-content-center gap-2" type="button" data-bs-toggle="collapse" data-bs-target="#filtros" aria-expanded="false" aria-controls="filtros">
+                <button class="btn btn-px btn-filtros w-100 d-lg-none d-flex align-items-center justify-content-center gap-2" type="button" data-bs-toggle="collapse" data-bs-target="#filtros" aria-expanded="false" aria-controls="filtros">
                     <i class="bi bi-sliders" aria-hidden="true"></i> Filtros
                 </button>
                 <div class="collapse d-lg-block" id="filtros">
@@ -98,15 +98,15 @@
                                 <legend class="form-label mb-3">Categoria</legend>
                                 <div class="form-check mb-2">
                                     <input class="form-check-input" type="checkbox" name="categoria" value="livro" id="f-livros" checked>
-                                    <label class="form-check-label" for="f-livros"><i class="bi bi-book" aria-hidden="true"></i> Livros <span data-conta="livro"></span></label>
+                                    <label class="form-check-label" for="f-livros"><i class="bi bi-book text-blue" aria-hidden="true"></i> Livros <span class="filtro-conta" data-conta="livro"></span></label>
                                 </div>
                                 <div class="form-check mb-2">
                                     <input class="form-check-input" type="checkbox" name="categoria" value="brinquedo" id="f-brinq" checked>
-                                    <label class="form-check-label" for="f-brinq"><i class="bi bi-puzzle" aria-hidden="true"></i> Brinquedos <span data-conta="brinquedo"></span></label>
+                                    <label class="form-check-label" for="f-brinq"><i class="bi bi-puzzle text-pink" aria-hidden="true"></i> Brinquedos <span class="filtro-conta" data-conta="brinquedo"></span></label>
                                 </div>
                                 <div class="form-check">
                                     <input class="form-check-input" type="checkbox" name="categoria" value="util" id="f-util" checked>
-                                    <label class="form-check-label" for="f-util"><i class="bi bi-backpack" aria-hidden="true"></i> Utilidades <span data-conta="util"></span></label>
+                                    <label class="form-check-label" for="f-util"><i class="bi bi-backpack text-green" aria-hidden="true"></i> Utilidades <span class="filtro-conta" data-conta="util"></span></label>
                                 </div>
                             </fieldset>
 
