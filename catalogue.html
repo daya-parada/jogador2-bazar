@@ -6,14 +6,14 @@
     <title>Jogador 2 Bazar</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&amp;display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&amp;family=VT323&amp;display=swap">
     <link rel="stylesheet" href="css/style.css">
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
     <script src="js/script.js" defer></script>
 </head>
 <body class="d-flex flex-column min-vh-100">
-    <!-- ===== INICIO do header (POSSÍVEL CONFLITO, CUIDADO AO ALTERAR!) ===== -->
+    <!-- ===== INICIO do header (dayane) ===== -->
     <header class="sticky-top">
         <!-- HUD -->
         <div class="hud py-3">
@@ -53,14 +53,30 @@
     </header> <!-- xx==xx== FIM do header xx==xx== -->
 
     <!-- ===== main (DAYANE) ===== -->
-    <main class="container py-5 flex-grow-1">
+    <main class="container py-5 flex-grow-1 catalogo">
 
-        <header class="mb-4">
-            <h1>Catálogo</h1>
+        <!-- título da página -->
+        <header class="mb-4 mb-md-5">
+            <p class="text-mini mb-2"><i class="bi bi-play-fill" aria-hidden="true"></i> World 1-1</p>
+            <h1 class="mb-2">Catálogo</h1>
+            <p class="lead mb-0">Usados com história, prontos para o próximo jogador.</p>
         </header>
 
-        <section id="pesquisa" class="py-5" aria-label="Pesquisa e filtros">
-            <!-- F2: pesquisa por texto + filtro por categoria -->
+        <!-- F2: pesquisa por texto + botões de categoria -->
+        <section id="pesquisa" class="mb-4" aria-label="Pesquisar produtos">
+            <form id="form-busca" class="d-flex flex-column flex-sm-row gap-3 mb-4" role="search">
+                <label class="visually-hidden" for="busca">Pesquisar</label>
+                <input class="form-control form-control-lg" id="busca" type="search" autocomplete="off" placeholder="Procurar livros, brinquedos, mochilas...">
+                <button class="btn btn-px btn-px-yellow d-flex align-items-center justify-content-center gap-2" type="submit">
+                    <i class="bi bi-search" aria-hidden="true"></i> Buscar
+                </button>
+            </form>
+            <div class="d-flex flex-wrap gap-3" role="group" aria-label="Categorias">
+                <button class="btn btn-px btn-sm cat-btn" type="button" data-cat="todos">Tudo</button>
+                <button class="btn btn-px btn-sm cat-btn" type="button" data-cat="livro"><i class="bi bi-book" aria-hidden="true"></i> Livros</button>
+                <button class="btn btn-px btn-sm cat-btn" type="button" data-cat="brinquedo"><i class="bi bi-puzzle" aria-hidden="true"></i> Brinquedos</button>
+                <button class="btn btn-px btn-sm cat-btn" type="button" data-cat="util"><i class="bi bi-backpack" aria-hidden="true"></i> Utilidades</button>
+            </div>
         </section>
 
         <section id="produtos" class="py-5" aria-label="Produtos">
