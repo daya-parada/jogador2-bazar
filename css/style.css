@@ -54,9 +54,9 @@ body {
 .navbar-px .nav-link {
     color: #000000;
     font-family: "Press Start 2P", "Courier New", monospace;
-    font-size: .58rem;
+    font-size: 9px;
     text-transform: uppercase;
-    padding: .8rem .75rem;
+    padding: 13px 12px;
 }
 .navbar-px .nav-link:hover,
 .navbar-px .nav-link:focus { background-color: #ffec27; color: #000000; }
@@ -64,8 +64,8 @@ body {
 .navbar-px .navbar-toggler {
     background-color: #ffec27;
     color: #000000;
-    font-size: 1.4rem;
-    padding: .2rem .55rem;
+    font-size: 22px;
+    padding: 3px 9px;
 }
 
 .form-px {
@@ -75,21 +75,38 @@ body {
 
 
 /* bordas especiais: contorno preto com cantos "cortados" + sombra em degrau */
-.btn-px, .btn-px:hover, .btn-px:focus-visible,
-.navbar-px .navbar-toggler, .navbar-px .navbar-toggler:focus {
-    --px: 4px;
-    --drop: 8px;
+/* as 4 primeiras sombras são o contorno (esquerda, direita, cima, baixo); a última é o degrau */
+.btn-px, .btn-px:hover, .btn-px:focus-visible {
     border: 0;
     border-radius: 0;
     box-shadow:
-        calc(var(--px) * -1) 0 0 0 #000000,
-        var(--px) 0 0 0 #000000,
-        0 calc(var(--px) * -1) 0 0 #000000,
-        0 var(--px) 0 0 #000000,
-        var(--drop) var(--drop) 0 0 #000000;
+        -4px 0 0 0 #000000,
+        4px 0 0 0 #000000,
+        0 -4px 0 0 #000000,
+        0 4px 0 0 #000000,
+        8px 8px 0 0 #000000;
 }
-.navbar-px .navbar-toggler, .navbar-px .navbar-toggler:focus { --px: 3px; --drop: 6px; }
-.btn-px:active { --drop: 4px; transform: translate(4px, 4px); }
+/* hambúrguer: contorno de 3px e degrau de 6px */
+.navbar-px .navbar-toggler, .navbar-px .navbar-toggler:focus {
+    border: 0;
+    border-radius: 0;
+    box-shadow:
+        -3px 0 0 0 #000000,
+        3px 0 0 0 #000000,
+        0 -3px 0 0 #000000,
+        0 3px 0 0 #000000,
+        6px 6px 0 0 #000000;
+}
+/* botão a ser carregado: o degrau encolhe e o botão desce 4px */
+.btn-px:active {
+    box-shadow:
+        -4px 0 0 0 #000000,
+        4px 0 0 0 #000000,
+        0 -4px 0 0 #000000,
+        0 4px 0 0 #000000,
+        4px 4px 0 0 #000000;
+    transform: translate(4px, 4px);
+}
 .btn-px:focus-visible, .navbar-px .navbar-toggler:focus-visible {
     outline: 2px dashed #ffec27;
     outline-offset: 8px;
@@ -126,16 +143,17 @@ body {
     background-color: #ff004d;
     color: #fff1e8;
     font-family: "Press Start 2P", "Courier New", monospace;
-    font-size: .5rem;
-    padding: .3rem .4rem;
+    font-size: 8px;
+    padding: 5px 6px;
     box-shadow: 0 0 0 2px #000000;
 }
 
-/* ----- Catálogo: letras (só nesta página) ----- */
+/* ----- Catálogo:----- */
 .catalogo {
     font-family: "VT323", "Courier New", monospace;
-    font-size: 1.3rem;
+    font-size: 21px;
     line-height: 1.3;
+    background-color: #ffffff; /* TEMPORÁRIO: só para ler na fase 1, sai na fase 2 */
 }
 .catalogo h1, .catalogo h2, .catalogo h3, .catalogo .font-pixel {
     font-family: "Press Start 2P", "Courier New", monospace;
@@ -143,20 +161,28 @@ body {
     text-transform: uppercase;
     overflow-wrap: anywhere;
 }
-.catalogo h1 { font-size: clamp(1.05rem, 4vw, 1.75rem); }
-.catalogo h2 { font-size: clamp(.9rem, 3vw, 1.2rem); }
-.catalogo h3 { font-size: clamp(.75rem, 2.2vw, .9rem); }
+.catalogo h1 { font-size: clamp(17px, 4vw, 28px); }
+.catalogo h2 { font-size: clamp(14px, 3vw, 19px); }
+.catalogo h3 { font-size: clamp(12px, 2.2vw, 14px); }
 .catalogo .text-mini {
     font-family: "Press Start 2P", "Courier New", monospace;
-    font-size: .55rem;
+    font-size: 9px;
     line-height: 1.8;
     text-transform: uppercase;
 }
-.catalogo .lead { font-size: 1.55rem; }
-.catalogo .form-control {
+.catalogo .lead { font-size: 25px; }
+.catalogo .form-control, .catalogo .form-select {
     font-family: "VT323", "Courier New", monospace;
-    font-size: 1.3rem;
+    font-size: 21px;
+    line-height: 1.2;
 }
+.catalogo .form-label {
+    font-family: "Press Start 2P", "Courier New", monospace;
+    font-size: 8px;
+    line-height: 1.8;
+    text-transform: uppercase;
+}
+.catalogo .stars .bi { font-size: 14px; }
 /* xx==xx==xx==xx==xx== (DAYANE) xx==xx==xx==xx==xx== */
 
 

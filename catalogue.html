@@ -79,9 +79,101 @@
             </div>
         </section>
 
-        <section id="produtos" class="py-5" aria-label="Produtos">
+        <div class="row g-4 g-lg-5 pt-3">
+
+            <!-- coluna dos filtros -->
+            <aside class="col-12 col-lg-3">
+                <!-- em ecrã pequeno os filtros ficam escondidos atrás deste botão -->
+                <button class="btn btn-px w-100 d-lg-none d-flex align-items-center justify-content-center gap-2" type="button" data-bs-toggle="collapse" data-bs-target="#filtros" aria-expanded="false" aria-controls="filtros">
+                    <i class="bi bi-sliders" aria-hidden="true"></i> Filtros
+                </button>
+                <div class="collapse d-lg-block" id="filtros">
+                    <div class="px-window mt-3 mt-lg-0">
+                        <div class="px-window-bar d-flex align-items-center gap-2 px-3 py-2">
+                            <i class="bi bi-sliders" aria-hidden="true"></i>
+                            <h2 class="text-mini mb-0">Filtros</h2>
+                        </div>
+                        <form id="form-filtros" class="d-grid gap-4 p-3 p-md-4">
+                            <fieldset>
+                                <legend class="form-label mb-3">Categoria</legend>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="checkbox" name="categoria" value="livro" id="f-livros" checked>
+                                    <label class="form-check-label" for="f-livros"><i class="bi bi-book" aria-hidden="true"></i> Livros <span data-conta="livro"></span></label>
+                                </div>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="checkbox" name="categoria" value="brinquedo" id="f-brinq" checked>
+                                    <label class="form-check-label" for="f-brinq"><i class="bi bi-puzzle" aria-hidden="true"></i> Brinquedos <span data-conta="brinquedo"></span></label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="categoria" value="util" id="f-util" checked>
+                                    <label class="form-check-label" for="f-util"><i class="bi bi-backpack" aria-hidden="true"></i> Utilidades <span data-conta="util"></span></label>
+                                </div>
+                            </fieldset>
+
+                            <div>
+                                <label class="form-label" for="f-idade">Idade</label>
+                                <select class="form-select" id="f-idade">
+                                    <option value="todas">Todas as idades</option>
+                                    <option value="2">0 – 2 anos</option>
+                                    <option value="5">3 – 5 anos</option>
+                                    <option value="8">6 – 8 anos</option>
+                                    <option value="12">9 – 12 anos</option>
+                                </select>
+                            </div>
+
+                            <fieldset>
+                                <legend class="form-label mb-3">Estado</legend>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="radio" name="estado" value="0" id="e-todos" checked>
+                                    <label class="form-check-label" for="e-todos">Qualquer estado</label>
+                                </div>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="radio" name="estado" value="3" id="e-3">
+                                    <label class="form-check-label" for="e-3"><span class="stars" aria-hidden="true"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></span> Como novo</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="estado" value="2" id="e-2">
+                                    <label class="form-check-label" for="e-2"><span class="stars" aria-hidden="true"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star"></i></span> Bom estado ou melhor</label>
+                                </div>
+                            </fieldset>
+
+                            <div>
+                                <label class="form-label" for="f-preco">Preço máximo: <span id="f-preco-valor">€50</span></label>
+                                <input class="form-range" type="range" id="f-preco" min="0" max="50" step="1" value="50">
+                            </div>
+
+                            <button id="limpar-filtros" class="btn btn-px btn-px-blue" type="button">
+                                <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Limpar filtros
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </aside>
+
             <!-- F1: cartões criados por JS a partir de um array -->
-        </section>
+            <section id="produtos" class="col-12 col-lg-9" aria-labelledby="produtos-titulo">
+                <h2 id="produtos-titulo" class="visually-hidden">Produtos</h2>
+                <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mb-4">
+                    <p id="catalogo-contagem" class="text-mini mb-0" aria-live="polite"></p>
+                    <div class="d-flex align-items-center gap-3">
+                        <label class="text-mini text-nowrap" for="ordenar">Ordenar</label>
+                        <select class="form-select" id="ordenar">
+                            <option value="recentes">Mais recentes</option>
+                            <option value="preco-asc">Menor preço</option>
+                            <option value="preco-desc">Maior preço</option>
+                            <option value="estado">Melhor estado</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- grelha vazia: o script.js cria os cartões aqui -->
+                <div id="catalogo-grelha" class="row row-cols-1 row-cols-sm-2 row-cols-xl-3 g-4 g-md-5"></div>
+
+                <nav class="mt-5 d-flex justify-content-center" aria-label="Paginação">
+                    <ul id="catalogo-paginas" class="pagination gap-3 flex-wrap justify-content-center mb-0"></ul>
+                </nav>
+            </section>
+        </div>
 
     </main> <!-- xx==xx== FIM do main (DAYANE) xx==xx== -->
 
