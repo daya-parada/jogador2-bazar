@@ -74,14 +74,28 @@
                 <button class="btn btn-px btn-sm cat-btn" type="button" data-cat="todos">Tudo</button>
                 <button class="btn btn-px btn-sm cat-btn" type="button" data-cat="livro"><i class="bi bi-book" aria-hidden="true"></i> Livros</button>
                 <button class="btn btn-px btn-sm cat-btn" type="button" data-cat="brinquedo"><i class="bi bi-puzzle" aria-hidden="true"></i> Brinquedos</button>
-                <button class="btn btn-px btn-sm cat-btn" type="button" data-cat="util"><i class="bi bi-backpack" aria-hidden="true"></i> Utilidades</button>
+                <button class="btn btn-px btn-sm cat-btn" type="button" data-cat="utilidade"><i class="bi bi-backpack" aria-hidden="true"></i> Utilidades</button>
             </div>
         </section>
 
-        <div class="row g-4 g-lg-5 pt-3">
+        <div class="row g-4 gx-lg-5 pt-3">
 
-            <!-- menu dos filtros -->
-            <aside class="col-12 col-lg-3">
+            <!-- contagem + ordenar: em ecrã grande fica por cima dos cartões (offset-lg-3 salta a coluna dos filtros) -->
+            <div class="col-12 col-lg-9 offset-lg-3 d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3">
+                <p id="catalogo-contagem" class="text-mini mb-0" aria-live="polite"></p>
+                <div class="d-flex align-items-center gap-3">
+                    <label class="text-mini text-nowrap" for="ordenar">Ordenar</label>
+                    <select class="form-select" id="ordenar">
+                        <option value="recentes">Mais recentes</option>
+                        <option value="preco-asc">Menor preço</option>
+                        <option value="preco-desc">Maior preço</option>
+                        <option value="estado">Melhor estado</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- menu dos filtros (order-first: em ecrã pequeno aparece antes do "Ordenar") -->
+            <aside class="col-12 col-lg-3 order-first order-lg-0">
                 <!-- em ecrã pequeno os filtros ficam escondidos atrás deste botão -->
                 <button class="btn btn-px btn-filtros w-100 d-lg-none d-flex align-items-center justify-content-center gap-2" type="button" data-bs-toggle="collapse" data-bs-target="#filtros" aria-expanded="false" aria-controls="filtros">
                     <i class="bi bi-sliders" aria-hidden="true"></i> Filtros
@@ -104,8 +118,8 @@
                                     <label class="form-check-label" for="f-brinq"><i class="bi bi-puzzle text-pink" aria-hidden="true"></i> Brinquedos <span class="filtro-conta" data-conta="brinquedo"></span></label>
                                 </div>
                                 <div class="form-check">
-                                    <input class="form-check-input" type="checkbox" name="categoria" value="util" id="f-util" checked>
-                                    <label class="form-check-label" for="f-util"><i class="bi bi-backpack text-green" aria-hidden="true"></i> Utilidades <span class="filtro-conta" data-conta="util"></span></label>
+                                    <input class="form-check-input" type="checkbox" name="categoria" value="utilidade" id="f-util" checked>
+                                    <label class="form-check-label" for="f-util"><i class="bi bi-backpack text-green" aria-hidden="true"></i> Utilidades <span class="filtro-conta" data-conta="utilidade"></span></label>
                                 </div>
                             </fieldset>
 
@@ -152,59 +166,13 @@
             <!-- CARTOES DOS PRODUTOS -->
             <section id="produtos" class="col-12 col-lg-9" aria-labelledby="produtos-titulo">
                 <h2 id="produtos-titulo" class="visually-hidden">Produtos</h2>
-                <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mb-4">
-                    <p id="catalogo-contagem" class="text-mini mb-0" aria-live="polite"></p>
-                    <div class="d-flex align-items-center gap-3">
-                        <label class="text-mini text-nowrap" for="ordenar">Ordenar</label>
-                        <select class="form-select" id="ordenar">
-                            <option value="recentes">Mais recentes</option>
-                            <option value="preco-asc">Menor preço</option>
-                            <option value="preco-desc">Maior preço</option>
-                            <option value="estado">Melhor estado</option>
-                        </select>
-                    </div>
-                </div>
 
-                <!-- cartao temporario de produto (teste)-->
-                <div id="catalogo-grelha" class="row row-cols-1 row-cols-sm-2 row-cols-xl-3 g-4 g-md-5">
-                    <!-- TEMPORÁRIO: apagar depois do javascript -->
-                    <div class="col">
-                        <article class="card card-px h-100">
-                            <div class="ratio ratio-4x3">
-                                <div class="product-art art-yellow d-flex align-items-center justify-content-center">
-                                    <span class="px-badge badge-novo position-absolute top-0 start-0 m-3">Novidade</span>
-                                    <i class="bi bi-book" aria-hidden="true"></i>
-                                </div>
-                            </div>
-                            <div class="card-body d-flex flex-column gap-2 p-3">
-                                <div class="d-flex justify-content-between align-items-center gap-2">
-                                    <span class="px-badge badge-livro">Livro</span>
-                                    <span class="stars d-inline-flex gap-1" role="img" aria-label="Estado: como novo"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></span>
-                                </div>
-                                <h3 class="card-title mb-0 mt-1">Nome do Brinquedo</h3>
-                                <p class="product-meta mb-0">Capa dura · 6+ anos<br><i class="bi bi-geo-alt" aria-hidden="true"></i> Marta · Lisboa</p>
-                                <div class="mt-auto pt-2 d-flex justify-content-between align-items-end gap-2">
-                                    <div>
-                                        <span class="price-old d-block">novo €15,90</span>
-                                        <span class="price">€4,50</span>
-                                    </div>
-                                    <button class="btn btn-px btn-px-green btn-sm" type="button" aria-label="Adicionar O Principezinho ao carrinho"><i class="bi bi-cart-plus-fill" aria-hidden="true"></i></button>
-                                </div>
-                            </div>
-                        </article>
-                    </div>
-                    <!-- FIM TEMPORÁRIO -->
-                </div>
+                <!-- F1: grelha vazia, o script.js cria os cartões aqui -->
+                <div id="catalogo-grelha" class="row row-cols-1 row-cols-sm-2 row-cols-xl-3 g-4 g-md-5"></div>
 
                 <nav class="mt-5 d-flex justify-content-center" aria-label="Paginação">
-                    <ul id="catalogo-paginas" class="pagination page-px gap-3 flex-wrap justify-content-center mb-0">
-                        <!-- TEMPORARIO: apagar DEPOIS DOS TESTES -->
-                        <li class="page-item disabled"><a class="page-link" href="#" aria-label="Anterior"><i class="bi bi-caret-left-fill" aria-hidden="true"></i></a></li>
-                        <li class="page-item active" aria-current="page"><a class="page-link" href="#">1</a></li>
-                        <li class="page-item"><a class="page-link" href="#">2</a></li>
-                        <li class="page-item"><a class="page-link" href="#" aria-label="Seguinte"><i class="bi bi-caret-right-fill" aria-hidden="true"></i></a></li>
-                        <!-- FIM TEMPORÁRIO -->
-                    </ul>
+                    <!-- o script.js cria aqui os botões das páginas -->
+                    <ul id="catalogo-paginas" class="pagination page-px gap-3 flex-wrap justify-content-center mb-0"></ul>
                 </nav>
             </section>
         </div>
@@ -213,7 +181,7 @@
 
 
     <!-- ===== (DAYANE) carrinho: painel lateral ===== -->
-    <aside class="offcanvas offcanvas-end catalogo" tabindex="-1" id="carrinho" aria-labelledby="carrinho-titulo">
+    <aside class="offcanvas offcanvas-end offcanvas-px catalogo" tabindex="-1" id="carrinho" aria-labelledby="carrinho-titulo">
         <div class="offcanvas-header justify-content-between gap-3 p-3">
             <h2 class="mb-0 d-flex align-items-center gap-2" id="carrinho-titulo"><i class="bi bi-cart3" aria-hidden="true"></i> Inventário</h2>
             <button class="btn btn-px btn-sm" type="button" data-bs-dismiss="offcanvas" aria-label="Fechar"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
@@ -221,7 +189,21 @@
         <div class="offcanvas-body p-4 d-flex flex-column">
             <p id="carrinho-qtd" class="text-mini mb-2"></p>
             
-            <ul id="carrinho-lista" class="list-unstyled mb-4"></ul>
+            <ul id="carrinho-lista" class="list-unstyled mb-4">
+                <!-- TEMPORÁRIO: linha de exemplo para ver o CSS; sai quando o JS criar as linhas -->
+                <li class="px-row d-flex align-items-center gap-3 py-3">
+                    <span class="px-thumb art-yellow d-flex align-items-center justify-content-center flex-shrink-0"><i class="bi bi-book" aria-hidden="true"></i></span>
+                    <div class="flex-grow-1">
+                        <p class="text-mini mb-1">O Principezinho</p>
+                        <p class="product-meta mb-0">Vendido por Marta · Qtd. 1</p>
+                    </div>
+                    <div class="text-end">
+                        <p class="price mb-1">€4,50</p>
+                        <button class="icon-link-px p-0" type="button" aria-label="Remover O Principezinho"><i class="bi bi-trash3" aria-hidden="true"></i></button>
+                    </div>
+                </li>
+                <!-- FIM TEMPORÁRIO -->
+            </ul>
             <div class="mt-auto">
                 <div class="d-flex justify-content-between mb-2"><span>Subtotal</span><span id="carrinho-subtotal">€0,00</span></div>
                 <div class="d-flex justify-content-between mb-3"><span>Entrega</span><span>A escolher</span></div>
@@ -236,7 +218,7 @@
     </aside>
 
     <!-- ===== (DAYANE) carrinho: modal de checkout ===== -->
-    <div class="modal fade" id="checkout" tabindex="-1" aria-labelledby="checkout-titulo" aria-hidden="true">
+    <div class="modal fade modal-px" id="checkout" tabindex="-1" aria-labelledby="checkout-titulo" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
             <form id="form-checkout" class="modal-content catalogo" novalidate>
                 <div class="modal-header justify-content-between gap-3 p-3">
@@ -300,15 +282,15 @@
     </div>
 
     <!-- ===== (DAYANE) carrinho ===== -->
-    <div class="modal fade" id="levelComplete" tabindex="-1" aria-labelledby="lc-titulo" aria-hidden="true">
+    <div class="modal fade modal-level" id="levelComplete" tabindex="-1" aria-labelledby="lc-titulo" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content catalogo text-center">
                 <div class="modal-body p-4 p-md-5">
                     <h2 class="lc-title mb-4" id="lc-titulo">Level Complete!</h2>
                     <div class="d-flex justify-content-center align-items-end gap-3 mb-4" aria-hidden="true">
-                        <i class="bi bi-star-fill fs-4"></i>
+                        <i class="bi bi-star-fill fs-4 text-blue"></i>
                         <i class="bi bi-trophy-fill lc-trophy"></i>
-                        <i class="bi bi-star-fill fs-4"></i>
+                        <i class="bi bi-star-fill fs-4 text-pink"></i>
                     </div>
                     <p class="lead mb-4">A sua compra foi concluída com sucesso!</p>
                     <div class="lc-board text-start p-3 mb-4">
@@ -317,7 +299,7 @@
                         <div class="px-row d-flex justify-content-between align-items-center py-2"><span>Bónus</span><span class="lc-value">+50 XP</span></div>
                         <div class="px-row d-flex justify-content-between align-items-center py-2"><span>Pedido</span><span id="lc-pedido" class="lc-value"></span></div>
                     </div>
-                    <p class="product-meta mb-4"><i class="bi bi-star-fill" aria-hidden="true"></i> Os vendedores vão receber uma mensagem para combinar a entrega.</p>
+                    <p class="product-meta mb-4"><i class="bi bi-star-fill text-green" aria-hidden="true"></i> Os vendedores vão receber uma mensagem para combinar a entrega.</p>
                     <button class="btn btn-px btn-px-yellow" type="button" data-bs-dismiss="modal">Continuar a jogar</button>
                 </div>
             </div>
