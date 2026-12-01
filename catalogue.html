@@ -79,9 +79,101 @@
             </div>
         </section>
 
-        <section id="produtos" class="py-5" aria-label="Produtos">
+        <div class="row g-4 g-lg-5 pt-3">
+
+            <!-- coluna dos filtros -->
+            <aside class="col-12 col-lg-3">
+                <!-- em ecrã pequeno os filtros ficam escondidos atrás deste botão -->
+                <button class="btn btn-px w-100 d-lg-none d-flex align-items-center justify-content-center gap-2" type="button" data-bs-toggle="collapse" data-bs-target="#filtros" aria-expanded="false" aria-controls="filtros">
+                    <i class="bi bi-sliders" aria-hidden="true"></i> Filtros
+                </button>
+                <div class="collapse d-lg-block" id="filtros">
+                    <div class="px-window mt-3 mt-lg-0">
+                        <div class="px-window-bar d-flex align-items-center gap-2 px-3 py-2">
+                            <i class="bi bi-sliders" aria-hidden="true"></i>
+                            <h2 class="text-mini mb-0">Filtros</h2>
+                        </div>
+                        <form id="form-filtros" class="d-grid gap-4 p-3 p-md-4">
+                            <fieldset>
+                                <legend class="form-label mb-3">Categoria</legend>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="checkbox" name="categoria" value="livro" id="f-livros" checked>
+                                    <label class="form-check-label" for="f-livros"><i class="bi bi-book" aria-hidden="true"></i> Livros <span data-conta="livro"></span></label>
+                                </div>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="checkbox" name="categoria" value="brinquedo" id="f-brinq" checked>
+                                    <label class="form-check-label" for="f-brinq"><i class="bi bi-puzzle" aria-hidden="true"></i> Brinquedos <span data-conta="brinquedo"></span></label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="categoria" value="util" id="f-util" checked>
+                                    <label class="form-check-label" for="f-util"><i class="bi bi-backpack" aria-hidden="true"></i> Utilidades <span data-conta="util"></span></label>
+                                </div>
+                            </fieldset>
+
+                            <div>
+                                <label class="form-label" for="f-idade">Idade</label>
+                                <select class="form-select" id="f-idade">
+                                    <option value="todas">Todas as idades</option>
+                                    <option value="2">0 – 2 anos</option>
+                                    <option value="5">3 – 5 anos</option>
+                                    <option value="8">6 – 8 anos</option>
+                                    <option value="12">9 – 12 anos</option>
+                                </select>
+                            </div>
+
+                            <fieldset>
+                                <legend class="form-label mb-3">Estado</legend>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="radio" name="estado" value="0" id="e-todos" checked>
+                                    <label class="form-check-label" for="e-todos">Qualquer estado</label>
+                                </div>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="radio" name="estado" value="3" id="e-3">
+                                    <label class="form-check-label" for="e-3"><span class="stars" aria-hidden="true"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></span> Como novo</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="estado" value="2" id="e-2">
+                                    <label class="form-check-label" for="e-2"><span class="stars" aria-hidden="true"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star"></i></span> Bom estado ou melhor</label>
+                                </div>
+                            </fieldset>
+
+                            <div>
+                                <label class="form-label" for="f-preco">Preço máximo: <span id="f-preco-valor">€50</span></label>
+                                <input class="form-range" type="range" id="f-preco" min="0" max="50" step="1" value="50">
+                            </div>
+
+                            <button id="limpar-filtros" class="btn btn-px btn-px-blue" type="button">
+                                <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Limpar filtros
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </aside>
+
             <!-- F1: cartões criados por JS a partir de um array -->
-        </section>
+            <section id="produtos" class="col-12 col-lg-9" aria-labelledby="produtos-titulo">
+                <h2 id="produtos-titulo" class="visually-hidden">Produtos</h2>
+                <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mb-4">
+                    <p id="catalogo-contagem" class="text-mini mb-0" aria-live="polite"></p>
+                    <div class="d-flex align-items-center gap-3">
+                        <label class="text-mini text-nowrap" for="ordenar">Ordenar</label>
+                        <select class="form-select" id="ordenar">
+                            <option value="recentes">Mais recentes</option>
+                            <option value="preco-asc">Menor preço</option>
+                            <option value="preco-desc">Maior preço</option>
+                            <option value="estado">Melhor estado</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- grelha vazia: o script.js cria os cartões aqui -->
+                <div id="catalogo-grelha" class="row row-cols-1 row-cols-sm-2 row-cols-xl-3 g-4 g-md-5"></div>
+
+                <nav class="mt-5 d-flex justify-content-center" aria-label="Paginação">
+                    <ul id="catalogo-paginas" class="pagination gap-3 flex-wrap justify-content-center mb-0"></ul>
+                </nav>
+            </section>
+        </div>
 
     </main> <!-- xx==xx== FIM do main (DAYANE) xx==xx== -->
 
@@ -108,5 +200,118 @@
             </div>
         </div>
     </footer> <!-- xx==xx== FIM do footer xx==xx== -->
+
+    <!-- ===== (DAYANE) carrinho: painel lateral ===== -->
+    <aside class="offcanvas offcanvas-end catalogo" tabindex="-1" id="carrinho" aria-labelledby="carrinho-titulo">
+        <div class="offcanvas-header justify-content-between gap-3 p-3">
+            <h2 class="mb-0 d-flex align-items-center gap-2" id="carrinho-titulo"><i class="bi bi-cart3" aria-hidden="true"></i> Inventário</h2>
+            <button class="btn btn-px btn-sm" type="button" data-bs-dismiss="offcanvas" aria-label="Fechar"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+        </div>
+        <div class="offcanvas-body p-4 d-flex flex-column">
+            <p id="carrinho-qtd" class="text-mini mb-2"></p>
+            <!-- o script.js cria aqui uma linha por produto -->
+            <ul id="carrinho-lista" class="list-unstyled mb-4"></ul>
+            <div class="mt-auto">
+                <div class="d-flex justify-content-between mb-2"><span>Subtotal</span><span id="carrinho-subtotal">€0,00</span></div>
+                <div class="d-flex justify-content-between mb-3"><span>Entrega</span><span>A escolher</span></div>
+                <div class="d-flex justify-content-between align-items-center px-row pt-3 mb-4">
+                    <span class="text-mini">Total</span><span id="carrinho-total" class="price">€0,00</span>
+                </div>
+                <button id="carrinho-finalizar" class="btn btn-px btn-px-green btn-lg w-100 d-flex align-items-center justify-content-center gap-2" type="button">
+                    <i class="bi bi-flag-fill" aria-hidden="true"></i> Finalizar compra
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ===== (DAYANE) carrinho: modal de checkout ===== -->
+    <div class="modal fade" id="checkout" tabindex="-1" aria-labelledby="checkout-titulo" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+            <form id="form-checkout" class="modal-content catalogo" novalidate>
+                <div class="modal-header justify-content-between gap-3 p-3">
+                    <h2 class="modal-title d-flex align-items-center gap-2" id="checkout-titulo"><i class="bi bi-flag-fill" aria-hidden="true"></i> Último nível: checkout</h2>
+                    <button class="btn btn-px btn-sm" type="button" data-bs-dismiss="modal" aria-label="Fechar"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="row g-4">
+                        <!-- dados de quem compra (validados pelo script.js) -->
+                        <div class="col-12 col-md-7">
+                            <div class="mb-4">
+                                <label class="form-label" for="co-nome">Nome completo</label>
+                                <input class="form-control" id="co-nome" name="nome" type="text" placeholder="Ana Silva" autocomplete="name" aria-describedby="co-nome-erro">
+                                <div class="invalid-feedback" id="co-nome-erro"></div>
+                                <div class="valid-feedback">Tudo certo!</div>
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label" for="co-email">Email</label>
+                                <input class="form-control" id="co-email" name="email" type="email" placeholder="o.seu@email.pt" autocomplete="email" aria-describedby="co-email-erro">
+                                <div class="invalid-feedback" id="co-email-erro"></div>
+                                <div class="valid-feedback">Tudo certo!</div>
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label" for="co-tel">Telemóvel</label>
+                                <input class="form-control" id="co-tel" name="telemovel" type="tel" placeholder="912 345 678" autocomplete="tel" aria-describedby="co-tel-erro">
+                                <div class="invalid-feedback" id="co-tel-erro"></div>
+                                <div class="valid-feedback">Tudo certo!</div>
+                            </div>
+                            <fieldset class="mb-2">
+                                <legend class="form-label">Entrega</legend>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="radio" name="entrega" value="maos" id="co-maos" checked>
+                                    <label class="form-check-label" for="co-maos">Recolha em mão com o vendedor: grátis</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="entrega" value="correio" id="co-ctt">
+                                    <label class="form-check-label" for="co-ctt">Envio por correio: €3,90</label>
+                                </div>
+                            </fieldset>
+                        </div>
+                        <!-- resumo da compra -->
+                        <div class="col-12 col-md-5">
+                            <div class="px-tile p-3">
+                                <p class="text-mini mb-3">Resumo</p>
+                                <div id="co-resumo" class="mb-2"></div>
+                                <div class="d-flex justify-content-between mb-3"><span>Entrega</span><span id="co-portes">Grátis</span></div>
+                                <div class="d-flex justify-content-between align-items-center px-row pt-3">
+                                    <span class="text-mini">Total</span><span id="co-total" class="price">€0,00</span>
+                                </div>
+                            </div>
+                            <p class="product-meta mt-4 mb-0"><i class="bi bi-info-circle" aria-hidden="true"></i> O pagamento é combinado diretamente com quem vende, na entrega.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer p-3 gap-3">
+                    <button class="btn btn-px" type="button" data-bs-dismiss="modal">Voltar</button>
+                    <button class="btn btn-px btn-px-green d-flex align-items-center gap-2" type="submit"><i class="bi bi-check-square-fill" aria-hidden="true"></i> Confirmar compra</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===== (DAYANE) carrinho: modal "Level Complete!" ===== -->
+    <div class="modal fade" id="levelComplete" tabindex="-1" aria-labelledby="lc-titulo" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content catalogo text-center">
+                <div class="modal-body p-4 p-md-5">
+                    <h2 class="lc-title mb-4" id="lc-titulo">Level Complete!</h2>
+                    <div class="d-flex justify-content-center align-items-end gap-3 mb-4" aria-hidden="true">
+                        <i class="bi bi-star-fill fs-4"></i>
+                        <i class="bi bi-trophy-fill lc-trophy"></i>
+                        <i class="bi bi-star-fill fs-4"></i>
+                    </div>
+                    <p class="lead mb-4">A sua compra foi concluída com sucesso!</p>
+                    <div class="lc-board text-start p-3 mb-4">
+                        <div class="px-row d-flex justify-content-between align-items-center py-2"><span>Itens recolhidos</span><span id="lc-itens" class="lc-value"></span></div>
+                        <div class="px-row d-flex justify-content-between align-items-center py-2"><span>Total</span><span id="lc-total" class="lc-value"></span></div>
+                        <div class="px-row d-flex justify-content-between align-items-center py-2"><span>Bónus</span><span class="lc-value">+50 XP</span></div>
+                        <div class="px-row d-flex justify-content-between align-items-center py-2"><span>Pedido</span><span id="lc-pedido" class="lc-value"></span></div>
+                    </div>
+                    <p class="product-meta mb-4"><i class="bi bi-star-fill" aria-hidden="true"></i> Os vendedores vão receber uma mensagem para combinar a entrega.</p>
+                    <button class="btn btn-px btn-px-yellow" type="button" data-bs-dismiss="modal">Continuar a jogar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- xx==xx== FIM carrinho (DAYANE) xx==xx== -->
 </body>
 </html>
