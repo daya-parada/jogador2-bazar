@@ -17,7 +17,13 @@
   peach: #ffccaa; */
 
 /* ===== (CSS GLOBAL - POSSÍVEL CONFLITO, CUIDADO AO ALTERAR!) ===== */
-body { 
+/* barra de scroll sempre visível: assim as páginas curtas e as longas
+   têm a mesma largura e o site não "salta" ao mudar de página */
+html {
+    overflow-y: scroll;
+}
+
+body {
     background-color: #1d2b53;
     background-image:
         linear-gradient(#000000 2px, transparent 2px),
@@ -32,8 +38,12 @@ h1 {
     line-height: 1.6;
     text-transform: uppercase;
     overflow-wrap: anywhere;
-    color: #ffec27;
-    text-shadow: 4px 4px 0 #ff004d;
+    color: #ffffff;
+    text-shadow:
+        2px 2px 0 #4c072b,
+        3px 3px 0 #ff004d,
+        5px 5px 0 #29adff,
+        8px 8px 0 #000000;
 }
 @media (min-width: 768px) {
     h1 { font-size: 28px; }
@@ -156,7 +166,7 @@ h1 {
 
 .btn-px-blue   { --bs-btn-bg: #29adff; --bs-btn-active-bg: #1d2b53; --bs-btn-active-color: #fff1e8; }
 .btn-px-yellow { --bs-btn-bg: #ffec27; --bs-btn-hover-bg: #ffa300; --bs-btn-active-bg: #ab5236; --bs-btn-active-color: #fff1e8; }
-
+/* xx==xx==xx==xx==xx== (CSS GLOBAL - POSSÍVEL CONFLITO, CUIDADO AO ALTERAR!) xx==xx==xx==xx==xx==  */
 
 
 /* ==================== (DAYANE) =================== */
@@ -334,6 +344,232 @@ main.catalogo { color: #fff1e8; }
     font-family: "Press Start 2P", "Courier New", monospace;
     font-size: 10px;
 }
+
+/* ----- cartão de produto ----- */
+.catalogo .card-px {
+    background-color: #fff1e8;
+    color: #000000;
+    border: 0;
+    border-radius: 0;
+    box-shadow:
+        -4px 0 0 0 #000000,
+        4px 0 0 0 #000000,
+        0 -4px 0 0 #000000,
+        0 4px 0 0 #000000,
+        12px 12px 0 0 #000000;
+}
+.catalogo .card-px .card-title { font-size: 10px; }
+
+/* "fotografia" do produto: fundo colorido + ícone grande */
+.catalogo .product-art { border-bottom: 4px solid #000000; }
+/* imagem PNG: a sombra segue o contorno do desenho (respeita a transparência) */
+.catalogo .product-img { filter: drop-shadow(4px 4px 0 #000000); }
+/* cores de fundo e do ícone (servem também para as miniaturas do carrinho) */
+.catalogo .art-yellow { background-color: #ffec27; color: #ffa300; }
+.catalogo .art-blue   { background-color: #29adff; color: #fff1e8; }
+.catalogo .art-pink   { background-color: #ff77a8; color: #fff1e8; }
+.catalogo .art-green  { background-color: #00e436; color: #008751; }
+.catalogo .art-orange { background-color: #ffa300; color: #ffec27; }
+.catalogo .art-lilac  { background-color: #83769c; color: #ffccaa; }
+.catalogo .art-peach  { background-color: #ffccaa; color: #ff004d; }
+
+/* etiquetas (categoria e "Novidade") */
+.catalogo .px-badge {
+    display: inline-block;
+    background-color: #ffec27;
+    color: #000000;
+    font-family: "Press Start 2P", "Courier New", monospace;
+    font-size: 7px;
+    line-height: 1.4;
+    text-transform: uppercase;
+    padding: 6px 8px;
+    box-shadow:
+        -2px 0 0 0 #000000,
+        2px 0 0 0 #000000,
+        0 -2px 0 0 #000000,
+        0 2px 0 0 #000000,
+        2px 2px 0 0 #000000;
+}
+.catalogo .badge-livro     { background-color: #29adff; }
+.catalogo .badge-brinquedo { background-color: #ff77a8; }
+.catalogo .badge-util      { background-color: #00e436; }
+.catalogo .badge-novo      { background-color: #ff004d; color: #fff1e8; }
+
+/* preços */
+.catalogo .price { color: #ff004d; }
+.catalogo .price-old {
+    color: #5f574f;
+    font-size: 17px;
+    text-decoration: line-through;
+}
+.catalogo .product-meta { color: #5f574f; }
+
+/* botão do cartão quando o produto já está no carrinho (o JS põe a classe) */
+.catalogo .btn-px.no-carrinho,
+.catalogo .btn-px.no-carrinho:hover { background-color: #c2c3c7; color: #000000; }
+
+/* ----- "nada encontrado" ----- */
+.catalogo .catalogo-vazio {
+    background-color: #000000;
+    color: #fff1e8;
+    border: 4px solid #5f574f;
+}
+.catalogo .catalogo-vazio .bi { font-size: 48px; color: #ffec27; }
+.catalogo .catalogo-vazio .text-mini { color: #ffec27; }
+
+/* ----- paginação ----- */
+.catalogo .page-px .page-link {
+    background-color: #fff1e8;
+    color: #000000;
+    border: 0;
+    border-radius: 0;
+    font-family: "Press Start 2P", "Courier New", monospace;
+    font-size: 9px;
+    box-shadow:
+        -3px 0 0 0 #000000,
+        3px 0 0 0 #000000,
+        0 -3px 0 0 #000000,
+        0 3px 0 0 #000000,
+        6px 6px 0 0 #000000;
+}
+.catalogo .page-px .page-link:hover { background-color: #ffec27; }
+.catalogo .page-px .active > .page-link { background-color: #ff004d; color: #fff1e8; }
+.catalogo .page-px .disabled > .page-link { background-color: #c2c3c7; color: #5f574f; }
+
+/* ----- linhas de lista (carrinho, resumo, quadro final) ----- */
+.catalogo .px-row { border-bottom: 3px dashed #c2c3c7; }
+.catalogo .px-row:last-child { border-bottom: 0; }
+
+/* ----- painel lateral do carrinho ----- */
+.offcanvas.offcanvas-px {
+    background-color: #fff1e8;
+    color: #000000;
+    border: 0;
+    box-shadow:
+        -4px 0 0 0 #000000,
+        -12px 0 0 0 #1d2b53;
+}
+.offcanvas-px .offcanvas-header {
+    background-color: #ffec27;
+    border-bottom: 4px solid #000000;
+}
+/* miniatura do produto (a cor vem das classes .art-...) */
+.catalogo .px-thumb {
+    width: 48px;
+    height: 48px;
+    font-size: 26px;
+    box-shadow: 0 0 0 3px #000000;
+    text-shadow: 2px 2px 0 #000000;
+}
+/* botão do caixote do lixo */
+.catalogo .icon-link-px {
+    background: none;
+    border: 0;
+    color: #000000;
+    font-size: 19px;
+}
+.catalogo .icon-link-px:hover { color: #ff004d; }
+.catalogo .carrinho-vazio .bi { font-size: 48px; color: #c2c3c7; }
+
+/* fundo escuro atrás do painel e dos modais */
+.offcanvas-backdrop, .modal-backdrop { background-color: #1d2b53; }
+.offcanvas-backdrop.show { opacity: .8; }
+.modal-backdrop.show { opacity: .85; }
+
+/* ----- modal de checkout ----- */
+.modal-px .modal-content {
+    background-color: #fff1e8;
+    color: #000000;
+    border: 0;
+    border-radius: 0;
+    box-shadow:
+        -4px 0 0 0 #000000,
+        4px 0 0 0 #000000,
+        0 -4px 0 0 #000000,
+        0 4px 0 0 #000000,
+        12px 12px 0 0 #000000;
+}
+.modal-px .modal-header {
+    background-color: #29adff;
+    border-bottom: 4px solid #000000;
+    border-radius: 0;
+}
+.modal-px .modal-footer { border-top: 4px solid #000000; }
+/* caixa do resumo */
+.catalogo .px-tile {
+    background-color: #fff1e8;
+    color: #000000;
+    box-shadow:
+        -4px 0 0 0 #000000,
+        4px 0 0 0 #000000,
+        0 -4px 0 0 #000000,
+        0 4px 0 0 #000000,
+        12px 12px 0 0 #000000;
+}
+
+/* ----- validação: o contorno muda de cor ----- */
+.catalogo .form-control.is-invalid,
+.catalogo .form-control.is-invalid:focus {
+    box-shadow:
+        -4px 0 0 0 #ff004d,
+        4px 0 0 0 #ff004d,
+        0 -4px 0 0 #ff004d,
+        0 4px 0 0 #ff004d,
+        12px 12px 0 0 #000000;
+}
+.catalogo .form-control.is-valid,
+.catalogo .form-control.is-valid:focus {
+    box-shadow:
+        -4px 0 0 0 #008751,
+        4px 0 0 0 #008751,
+        0 -4px 0 0 #008751,
+        0 4px 0 0 #008751,
+        12px 12px 0 0 #000000;
+}
+.catalogo .invalid-feedback, .catalogo .valid-feedback {
+    font-size: 18px;
+    margin-top: 10px;
+}
+.catalogo .invalid-feedback { color: #ff004d; }
+.catalogo .valid-feedback { color: #008751; }
+
+/* ----- modal "Level Complete!" ----- */
+.modal-level .modal-content {
+    background-color: #000000;
+    color: #fff1e8;
+    border: 0;
+    border-radius: 0;
+    box-shadow:
+        -4px 0 0 0 #ffec27,
+        4px 0 0 0 #ffec27,
+        0 -4px 0 0 #ffec27,
+        0 4px 0 0 #ffec27,
+        12px 12px 0 0 #ff004d;
+}
+.modal-level .lc-title {
+    color: #ffec27;
+    text-shadow: 4px 4px 0 #ff004d;
+}
+.modal-level .lc-trophy {
+    color: #ffec27;
+    text-shadow: 6px 6px 0 #ab5236;
+    animation: px-salto .8s steps(2, start) infinite;
+}
+/* o troféu sobe 10px e volta, aos saltos (steps), como num jogo antigo */
+@keyframes px-salto {
+    50% { transform: translateY(-10px); }
+}
+/* quem pediu ao sistema menos movimento não vê a animação */
+@media (prefers-reduced-motion: reduce) {
+    .modal-level .lc-trophy { animation: none; }
+}
+.modal-level .lc-board {
+    background-color: #1d2b53;
+    border: 4px solid #5f574f;
+}
+.modal-level .px-row { border-bottom-color: #5f574f; }
+.modal-level .lc-value { color: #00e436; }
+.modal-level .product-meta { color: #c2c3c7; }
 /* xx==xx==xx==xx==xx== (DAYANE (fim da seção) xx==xx==xx==xx==xx== */
 
 
