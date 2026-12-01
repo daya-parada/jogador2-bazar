@@ -55,14 +55,13 @@
     <!-- ===== main (DAYANE) ===== -->
     <main class="container py-5 flex-grow-1 catalogo">
 
-        <!-- título da página -->
         <header class="mb-4 mb-md-5">
             <p class="text-mini text-green mb-2"><i class="bi bi-play-fill" aria-hidden="true"></i> World 1-1</p>
             <h1 class="mb-2">Catálogo</h1>
             <p class="lead mb-0">Usados com história, prontos para o próximo jogador.</p>
         </header>
 
-        <!-- F2: pesquisa por texto + botões de categoria -->
+        <!-- busca e botoes de categoria -->
         <section id="pesquisa" class="mb-4" aria-label="Pesquisar produtos">
             <form id="form-busca" class="d-flex flex-column flex-sm-row gap-3 mb-4" role="search">
                 <label class="visually-hidden" for="busca">Pesquisar</label>
@@ -81,7 +80,7 @@
 
         <div class="row g-4 g-lg-5 pt-3">
 
-            <!-- coluna dos filtros -->
+            <!-- menu dos filtros -->
             <aside class="col-12 col-lg-3">
                 <!-- em ecrã pequeno os filtros ficam escondidos atrás deste botão -->
                 <button class="btn btn-px btn-filtros w-100 d-lg-none d-flex align-items-center justify-content-center gap-2" type="button" data-bs-toggle="collapse" data-bs-target="#filtros" aria-expanded="false" aria-controls="filtros">
@@ -150,7 +149,7 @@
                 </div>
             </aside>
 
-            <!-- F1: cartões criados por JS a partir de um array -->
+            <!-- CARTOES DOS PRODUTOS -->
             <section id="produtos" class="col-12 col-lg-9" aria-labelledby="produtos-titulo">
                 <h2 id="produtos-titulo" class="visually-hidden">Produtos</h2>
                 <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mb-4">
@@ -166,40 +165,52 @@
                     </div>
                 </div>
 
-                <!-- grelha vazia: o script.js cria os cartões aqui -->
-                <div id="catalogo-grelha" class="row row-cols-1 row-cols-sm-2 row-cols-xl-3 g-4 g-md-5"></div>
+                <!-- cartao temporario de produto (teste)-->
+                <div id="catalogo-grelha" class="row row-cols-1 row-cols-sm-2 row-cols-xl-3 g-4 g-md-5">
+                    <!-- TEMPORÁRIO: apagar depois do javascript -->
+                    <div class="col">
+                        <article class="card card-px h-100">
+                            <div class="ratio ratio-4x3">
+                                <div class="product-art art-yellow d-flex align-items-center justify-content-center">
+                                    <span class="px-badge badge-novo position-absolute top-0 start-0 m-3">Novidade</span>
+                                    <i class="bi bi-book" aria-hidden="true"></i>
+                                </div>
+                            </div>
+                            <div class="card-body d-flex flex-column gap-2 p-3">
+                                <div class="d-flex justify-content-between align-items-center gap-2">
+                                    <span class="px-badge badge-livro">Livro</span>
+                                    <span class="stars d-inline-flex gap-1" role="img" aria-label="Estado: como novo"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></span>
+                                </div>
+                                <h3 class="card-title mb-0 mt-1">Nome do Brinquedo</h3>
+                                <p class="product-meta mb-0">Capa dura · 6+ anos<br><i class="bi bi-geo-alt" aria-hidden="true"></i> Marta · Lisboa</p>
+                                <div class="mt-auto pt-2 d-flex justify-content-between align-items-end gap-2">
+                                    <div>
+                                        <span class="price-old d-block">novo €15,90</span>
+                                        <span class="price">€4,50</span>
+                                    </div>
+                                    <button class="btn btn-px btn-px-green btn-sm" type="button" aria-label="Adicionar O Principezinho ao carrinho"><i class="bi bi-cart-plus-fill" aria-hidden="true"></i></button>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                    <!-- FIM TEMPORÁRIO -->
+                </div>
 
                 <nav class="mt-5 d-flex justify-content-center" aria-label="Paginação">
-                    <ul id="catalogo-paginas" class="pagination gap-3 flex-wrap justify-content-center mb-0"></ul>
+                    <ul id="catalogo-paginas" class="pagination page-px gap-3 flex-wrap justify-content-center mb-0">
+                        <!-- TEMPORARIO: apagar DEPOIS DOS TESTES -->
+                        <li class="page-item disabled"><a class="page-link" href="#" aria-label="Anterior"><i class="bi bi-caret-left-fill" aria-hidden="true"></i></a></li>
+                        <li class="page-item active" aria-current="page"><a class="page-link" href="#">1</a></li>
+                        <li class="page-item"><a class="page-link" href="#">2</a></li>
+                        <li class="page-item"><a class="page-link" href="#" aria-label="Seguinte"><i class="bi bi-caret-right-fill" aria-hidden="true"></i></a></li>
+                        <!-- FIM TEMPORÁRIO -->
+                    </ul>
                 </nav>
             </section>
         </div>
 
     </main> <!-- xx==xx== FIM do main (DAYANE) xx==xx== -->
 
-    <!-- ===== footer (POSSÍVEL CONFLITO, CUIDADO AO ALTERAR!) ===== -->
-    <footer class="footer-px mt-6 pt-5 pb-4">
-        <div class="container">
-            <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4 text-center">
-                <div class="col">
-                    <i class="bi bi-recycle fs-1 text-success d-block mb-3" aria-hidden="true"></i>
-                    <p class="mb-0">Dê uma segunda vida aos brinquedos, livros e utilidades.</p>
-                </div>
-                <div class="col">
-                    <i class="bi bi-people-fill fs-1 text-warning d-block mb-3" aria-hidden="true"></i>
-                    <p class="mb-0">Feito por famílias, para famílias da vizinhança.</p>
-                </div>
-                <div class="col">
-                    <i class="bi bi-truck fs-1 text-info d-block mb-3" aria-hidden="true"></i>
-                    <p class="mb-0">Recolha em mão ou envio por correio.</p>
-                </div>
-                <div class="col">
-                    <i class="bi bi-heart-fill fs-1 text-danger d-block mb-3" aria-hidden="true"></i>
-                    <p class="mb-0">© 2026 Jogador 2 Bazar · Feito com amor em Portugal.</p>
-                </div>
-            </div>
-        </div>
-    </footer> <!-- xx==xx== FIM do footer xx==xx== -->
 
     <!-- ===== (DAYANE) carrinho: painel lateral ===== -->
     <aside class="offcanvas offcanvas-end catalogo" tabindex="-1" id="carrinho" aria-labelledby="carrinho-titulo">
@@ -311,7 +322,11 @@
                 </div>
             </div>
         </div>
-    </div>
-    <!-- xx==xx== FIM carrinho (DAYANE) xx==xx== -->
+    </div> <!-- xx==xx== FIM carrinho (DAYANE) xx==xx== -->
+
+    <!-- ===== footer (POSSÍVEL CONFLITO, CUIDADO AO ALTERAR!) ===== -->
+    <footer class="footer-px mt-6 pt-5 pb-4">
+       
+    </footer> <!-- xx==xx== FIM do footer xx==xx== -->
 </body>
 </html>

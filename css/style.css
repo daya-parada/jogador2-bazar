@@ -156,7 +156,7 @@ h1 {
 
 .btn-px-blue   { --bs-btn-bg: #29adff; --bs-btn-active-bg: #1d2b53; --bs-btn-active-color: #fff1e8; }
 .btn-px-yellow { --bs-btn-bg: #ffec27; --bs-btn-hover-bg: #ffa300; --bs-btn-active-bg: #ab5236; --bs-btn-active-color: #fff1e8; }
-
+/* xx==xx==xx==xx==xx== (CSS GLOBAL - POSSÍVEL CONFLITO, CUIDADO AO ALTERAR!) xx==xx==xx==xx==xx==  */
 
 
 /* ==================== (DAYANE) =================== */
@@ -334,6 +334,102 @@ main.catalogo { color: #fff1e8; }
     font-family: "Press Start 2P", "Courier New", monospace;
     font-size: 10px;
 }
+
+/* ----- cartão de produto ----- */
+.catalogo .card-px {
+    background-color: #fff1e8;
+    color: #000000;
+    border: 0;
+    border-radius: 0;
+    box-shadow:
+        -4px 0 0 0 #000000,
+        4px 0 0 0 #000000,
+        0 -4px 0 0 #000000,
+        0 4px 0 0 #000000,
+        12px 12px 0 0 #000000;
+}
+.catalogo .card-px .card-title { font-size: 10px; }
+
+/* "fotografia" do produto: fundo colorido + ícone grande */
+.catalogo .product-art { border-bottom: 4px solid #000000; }
+.catalogo .product-art .bi {
+    font-size: 48px;
+    text-shadow: 4px 4px 0 #000000;
+}
+@media (min-width: 768px) {
+    .catalogo .product-art .bi { font-size: 68px; }
+}
+/* cores de fundo e do ícone (servem também para as miniaturas do carrinho) */
+.catalogo .art-yellow { background-color: #ffec27; color: #ffa300; }
+.catalogo .art-blue   { background-color: #29adff; color: #fff1e8; }
+.catalogo .art-pink   { background-color: #ff77a8; color: #fff1e8; }
+.catalogo .art-green  { background-color: #00e436; color: #008751; }
+.catalogo .art-orange { background-color: #ffa300; color: #ffec27; }
+.catalogo .art-lilac  { background-color: #83769c; color: #ffccaa; }
+.catalogo .art-peach  { background-color: #ffccaa; color: #ff004d; }
+
+/* etiquetas (categoria e "Novidade") */
+.catalogo .px-badge {
+    display: inline-block;
+    background-color: #ffec27;
+    color: #000000;
+    font-family: "Press Start 2P", "Courier New", monospace;
+    font-size: 7px;
+    line-height: 1.4;
+    text-transform: uppercase;
+    padding: 6px 8px;
+    box-shadow:
+        -2px 0 0 0 #000000,
+        2px 0 0 0 #000000,
+        0 -2px 0 0 #000000,
+        0 2px 0 0 #000000,
+        2px 2px 0 0 #000000;
+}
+.catalogo .badge-livro     { background-color: #29adff; }
+.catalogo .badge-brinquedo { background-color: #ff77a8; }
+.catalogo .badge-util      { background-color: #00e436; }
+.catalogo .badge-novo      { background-color: #ff004d; color: #fff1e8; }
+
+/* preços */
+.catalogo .price { color: #ff004d; }
+.catalogo .price-old {
+    color: #5f574f;
+    font-size: 17px;
+    text-decoration: line-through;
+}
+.catalogo .product-meta { color: #5f574f; }
+
+/* botão do cartão quando o produto já está no carrinho (o JS põe a classe) */
+.catalogo .btn-px.no-carrinho,
+.catalogo .btn-px.no-carrinho:hover { background-color: #c2c3c7; color: #000000; }
+
+/* ----- "nada encontrado" ----- */
+.catalogo .catalogo-vazio {
+    background-color: #000000;
+    color: #fff1e8;
+    border: 4px solid #5f574f;
+}
+.catalogo .catalogo-vazio .bi { font-size: 48px; color: #ffec27; }
+.catalogo .catalogo-vazio .text-mini { color: #ffec27; }
+
+/* ----- paginação ----- */
+.catalogo .page-px .page-link {
+    background-color: #fff1e8;
+    color: #000000;
+    border: 0;
+    border-radius: 0;
+    font-family: "Press Start 2P", "Courier New", monospace;
+    font-size: 9px;
+    box-shadow:
+        -3px 0 0 0 #000000,
+        3px 0 0 0 #000000,
+        0 -3px 0 0 #000000,
+        0 3px 0 0 #000000,
+        6px 6px 0 0 #000000;
+}
+.catalogo .page-px .page-link:hover { background-color: #ffec27; }
+.catalogo .page-px .active > .page-link { background-color: #ff004d; color: #fff1e8; }
+.catalogo .page-px .disabled > .page-link { background-color: #c2c3c7; color: #5f574f; }
 /* xx==xx==xx==xx==xx== (DAYANE (fim da seção) xx==xx==xx==xx==xx== */
 
 
