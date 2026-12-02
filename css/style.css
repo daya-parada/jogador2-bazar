@@ -31,7 +31,7 @@ body {
     background-size: 32px 32px;
 }
 
-/* título principal (um só h1 por página) */
+/* titulo principal */
 h1 {
     font-family: "Press Start 2P", "Courier New", monospace;
     font-size: 17px;
@@ -73,7 +73,7 @@ h1 {
 /* logo */
 .navbar-px .navbar-brand img {
     width: 200px;
-    height: auto; /* faz com que não deforme */
+    height: auto; /* para nao deformar */
 }
 /* abaixo de 768px (tablet) */
 @media (max-width: 767px) {
@@ -106,7 +106,7 @@ h1 {
 }
 
 
-/* bordas especiais: contorno preto com cantos "cortados" + sombra em degrau */
+/* bordas pixel com contorno preto e sombra em degrau */
 /* as 4 primeiras sombras sao o contorno (esquerda, direita, cima, baixo); o último é a sombra degrau */
 .btn-px, .btn-px:hover, .btn-px:focus-visible {
     border: 0;
@@ -179,6 +179,8 @@ h1 {
     padding: 5px 6px;
     box-shadow: 0 0 0 2px #000000;
 }
+/* contador some quando o carrinho esta vazio */
+.px-count:empty { display: none; }
 
 /* ----- catalogo:----- */
 .catalogo {
@@ -345,7 +347,7 @@ main.catalogo { color: #fff1e8; }
     font-size: 10px;
 }
 
-/* ----- cartão de produto ----- */
+/* ----- cartao do produto ----- */
 .catalogo .card-px {
     background-color: #fff1e8;
     color: #000000;
@@ -360,11 +362,11 @@ main.catalogo { color: #fff1e8; }
 }
 .catalogo .card-px .card-title { font-size: 10px; }
 
-/* "fotografia" do produto: fundo colorido + ícone grande */
+/* fundo colorido da imagem do produto */
 .catalogo .product-art { border-bottom: 4px solid #000000; }
-/* imagem PNG: a sombra segue o contorno do desenho (respeita a transparência) */
+/* sombra da imagem png */
 .catalogo .product-img { filter: drop-shadow(4px 4px 10px #000000); }
-/* cores de fundo e do ícone (servem também para as miniaturas do carrinho) */
+/* cores de fundo dos cartoes e do carrinho */
 .catalogo .art-yellow { background-color: #ffec27; color: #ffa300; }
 .catalogo .art-blue   { background-color: #29adff; color: #fff1e8; }
 .catalogo .art-pink   { background-color: #ff77a8; color: #fff1e8; }
@@ -373,7 +375,7 @@ main.catalogo { color: #fff1e8; }
 .catalogo .art-lilac  { background-color: #83769c; color: #ffccaa; }
 .catalogo .art-peach  { background-color: #ffccaa; color: #ff004d; }
 
-/* etiquetas (categoria e "Novidade") */
+/* etiquetas de categoria e novidade */
 .catalogo .px-badge {
     display: inline-block;
     background-color: #ffec27;
@@ -395,7 +397,7 @@ main.catalogo { color: #fff1e8; }
 .catalogo .badge-util      { background-color: #00e436; }
 .catalogo .badge-novo      { background-color: #ff004d; color: #fff1e8; }
 
-/* preços */
+/* precos */
 .catalogo .price { color: #ff004d; }
 .catalogo .price-old {
     color: #5f574f;
@@ -404,20 +406,20 @@ main.catalogo { color: #fff1e8; }
 }
 .catalogo .product-meta { color: #5f574f; }
 
-/* botão do cartão quando o produto já está no carrinho (o JS põe a classe) */
+/* botao cinzento quando o produto ja esta no carrinho */
 .catalogo .btn-px.no-carrinho,
 .catalogo .btn-px.no-carrinho:hover { background-color: #c2c3c7; color: #000000; }
 
-/* ----- "nada encontrado" ----- */
+/* ----- nada encontrado ----- */
 .catalogo .catalogo-vazio {
     background-color: #000000;
     color: #fff1e8;
     border: 4px solid #5f574f;
 }
-.catalogo .catalogo-vazio > .bi { font-size: 48px; color: #ffec27; } /* > só o ícone grande, não o do botão */
+.catalogo .catalogo-vazio > .bi { font-size: 48px; color: #ffec27; } /* so o icone grande */
 .catalogo .catalogo-vazio .text-mini { color: #ffec27; }
 
-/* ----- paginação ----- */
+/* ----- paginacao ----- */
 .catalogo .page-px .page-link {
     background-color: #fff1e8;
     color: #000000;
@@ -436,11 +438,11 @@ main.catalogo { color: #fff1e8; }
 .catalogo .page-px .active > .page-link { background-color: #ff004d; color: #fff1e8; }
 .catalogo .page-px .disabled > .page-link { background-color: #c2c3c7; color: #5f574f; }
 
-/* ----- linhas de lista (carrinho, resumo, quadro final) ----- */
+/* ----- linhas das listas ----- */
 .catalogo .px-row { border-bottom: 3px dashed #c2c3c7; }
 .catalogo .px-row:last-child { border-bottom: 0; }
 
-/* ----- painel lateral do carrinho ----- */
+/* ----- carrinho lateral ----- */
 .offcanvas.offcanvas-px {
     background-color: #fff1e8;
     color: #000000;
@@ -453,7 +455,7 @@ main.catalogo { color: #fff1e8; }
     background-color: #ffec27;
     border-bottom: 4px solid #000000;
 }
-/* miniatura do produto (a cor vem das classes .art-...) */
+/* miniatura do produto no carrinho */
 .catalogo .px-thumb {
     width: 48px;
     height: 48px;
@@ -461,7 +463,7 @@ main.catalogo { color: #fff1e8; }
     box-shadow: 0 0 0 3px #000000;
     text-shadow: 2px 2px 0 #000000;
 }
-/* botão do caixote do lixo */
+/* botao do lixo */
 .catalogo .icon-link-px {
     background: none;
     border: 0;
@@ -471,12 +473,12 @@ main.catalogo { color: #fff1e8; }
 .catalogo .icon-link-px:hover { color: #ff004d; }
 .catalogo .carrinho-vazio .bi { font-size: 48px; color: #c2c3c7; }
 
-/* fundo escuro atrás do painel e dos modais */
+/* fundo escuro atras do carrinho e dos modais */
 .offcanvas-backdrop, .modal-backdrop { background-color: #1d2b53; }
 .offcanvas-backdrop.show { opacity: .8; }
 .modal-backdrop.show { opacity: .85; }
 
-/* ----- modal de checkout ----- */
+/* ----- modal do checkout ----- */
 .modal-px .modal-content {
     background-color: #fff1e8;
     color: #000000;
@@ -507,7 +509,7 @@ main.catalogo { color: #fff1e8; }
         12px 12px 0 0 #000000;
 }
 
-/* ----- validação: o contorno muda de cor ----- */
+/* ----- validacao do formulario ----- */
 .catalogo .form-control.is-invalid,
 .catalogo .form-control.is-invalid:focus {
     box-shadow:
@@ -533,7 +535,7 @@ main.catalogo { color: #fff1e8; }
 .catalogo .invalid-feedback { color: #ff004d; }
 .catalogo .valid-feedback { color: #008751; }
 
-/* ----- modal "Level Complete!" ----- */
+/* ----- modal level complete ----- */
 .modal-level .modal-content {
     background-color: #000000;
     color: #fff1e8;
@@ -555,11 +557,11 @@ main.catalogo { color: #fff1e8; }
     text-shadow: 6px 6px 0 #ab5236;
     animation: px-salto .8s steps(2, start) infinite;
 }
-/* o troféu sobe 10px e volta, aos saltos (steps), como num jogo antigo */
+/* animacao do trofeu aos saltos */
 @keyframes px-salto {
     50% { transform: translateY(-10px); }
 }
-/* quem pediu ao sistema menos movimento não vê a animação */
+/* sem animacao para quem pediu menos movimento */
 @media (prefers-reduced-motion: reduce) {
     .modal-level .lc-trophy { animation: none; }
 }
