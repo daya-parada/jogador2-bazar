@@ -17,8 +17,8 @@
   peach: #ffccaa; */
 
 /* ===== (CSS GLOBAL - POSSÍVEL CONFLITO, CUIDADO AO ALTERAR!) ===== */
-/* barra de scroll sempre visível: assim as páginas curtas e as longas
-   têm a mesma largura e o site não "salta" ao mudar de página */
+/* barra de scroll sempre visivel, assim as paginas curtas e as longas
+   tem a mesma largura e o site não "salta" ao mudar de pagina */
 html {
     overflow-y: scroll;
 }
@@ -363,7 +363,7 @@ main.catalogo { color: #fff1e8; }
 /* "fotografia" do produto: fundo colorido + ícone grande */
 .catalogo .product-art { border-bottom: 4px solid #000000; }
 /* imagem PNG: a sombra segue o contorno do desenho (respeita a transparência) */
-.catalogo .product-img { filter: drop-shadow(4px 4px 0 #000000); }
+.catalogo .product-img { filter: drop-shadow(4px 4px 10px #000000); }
 /* cores de fundo e do ícone (servem também para as miniaturas do carrinho) */
 .catalogo .art-yellow { background-color: #ffec27; color: #ffa300; }
 .catalogo .art-blue   { background-color: #29adff; color: #fff1e8; }
@@ -414,7 +414,7 @@ main.catalogo { color: #fff1e8; }
     color: #fff1e8;
     border: 4px solid #5f574f;
 }
-.catalogo .catalogo-vazio .bi { font-size: 48px; color: #ffec27; }
+.catalogo .catalogo-vazio > .bi { font-size: 48px; color: #ffec27; } /* > só o ícone grande, não o do botão */
 .catalogo .catalogo-vazio .text-mini { color: #ffec27; }
 
 /* ----- paginação ----- */

@@ -170,6 +170,16 @@
                 <!-- F1: grelha vazia, o script.js cria os cartões aqui -->
                 <div id="catalogo-grelha" class="row row-cols-1 row-cols-sm-2 row-cols-xl-3 g-4 g-md-5"></div>
 
+                <!-- caixa "nada encontrado": escondida (d-none), o script.js mostra-a quando não há resultados -->
+                <div id="catalogo-vazio" class="catalogo-vazio text-center p-4 p-md-5 d-none">
+                    <i class="bi bi-emoji-frown d-block mb-3" aria-hidden="true"></i>
+                    <p class="text-mini mb-3">Nada encontrado</p>
+                    <p class="mb-4">Experimenta outra palavra ou limpa os filtros.</p>
+                    <button id="vazio-limpar" class="btn btn-px btn-px-yellow" type="button">
+                        <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Mostrar tudo
+                    </button>
+                </div>
+
                 <nav class="mt-5 d-flex justify-content-center" aria-label="Paginação">
                     <!-- o script.js cria aqui os botões das páginas -->
                     <ul id="catalogo-paginas" class="pagination page-px gap-3 flex-wrap justify-content-center mb-0"></ul>
