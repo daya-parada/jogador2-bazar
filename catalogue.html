@@ -80,7 +80,7 @@
 
         <div class="row g-4 gx-lg-5 pt-3">
 
-            <!-- contagem + ordenar: em ecrã grande fica por cima dos cartões (offset-lg-3 salta a coluna dos filtros) -->
+            <!-- contagem e ordenar -->
             <div class="col-12 col-lg-9 offset-lg-3 d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3">
                 <p id="catalogo-contagem" class="text-mini mb-0" aria-live="polite"></p>
                 <div class="d-flex align-items-center gap-3">
@@ -94,9 +94,9 @@
                 </div>
             </div>
 
-            <!-- menu dos filtros (order-first: em ecrã pequeno aparece antes do "Ordenar") -->
+            <!-- menu dos filtros -->
             <aside class="col-12 col-lg-3 order-first order-lg-0">
-                <!-- em ecrã pequeno os filtros ficam escondidos atrás deste botão -->
+                <!-- botao que abre os filtros em ecra pequeno -->
                 <button class="btn btn-px btn-filtros w-100 d-lg-none d-flex align-items-center justify-content-center gap-2" type="button" data-bs-toggle="collapse" data-bs-target="#filtros" aria-expanded="false" aria-controls="filtros">
                     <i class="bi bi-sliders" aria-hidden="true"></i> Filtros
                 </button>
@@ -167,10 +167,10 @@
             <section id="produtos" class="col-12 col-lg-9" aria-labelledby="produtos-titulo">
                 <h2 id="produtos-titulo" class="visually-hidden">Produtos</h2>
 
-                <!-- F1: grelha vazia, o script.js cria os cartões aqui -->
+                <!-- F1 o script.js cria os cartoes aqui -->
                 <div id="catalogo-grelha" class="row row-cols-1 row-cols-sm-2 row-cols-xl-3 g-4 g-md-5"></div>
 
-                <!-- caixa "nada encontrado": escondida (d-none), o script.js mostra-a quando não há resultados -->
+                <!-- caixa nada encontrado que o script.js mostra quando nao ha resultados -->
                 <div id="catalogo-vazio" class="catalogo-vazio text-center p-4 p-md-5 d-none">
                     <i class="bi bi-emoji-frown d-block mb-3" aria-hidden="true"></i>
                     <p class="text-mini mb-3">Nada encontrado</p>
@@ -181,7 +181,7 @@
                 </div>
 
                 <nav class="mt-5 d-flex justify-content-center" aria-label="Paginação">
-                    <!-- o script.js cria aqui os botões das páginas -->
+                    <!-- o script.js cria aqui os botoes das paginas -->
                     <ul id="catalogo-paginas" class="pagination page-px gap-3 flex-wrap justify-content-center mb-0"></ul>
                 </nav>
             </section>
@@ -190,7 +190,7 @@
     </main> <!-- xx==xx== FIM do main (DAYANE) xx==xx== -->
 
 
-    <!-- ===== (DAYANE) carrinho: painel lateral ===== -->
+    <!-- ===== (DAYANE) carrinho lateral ===== -->
     <aside class="offcanvas offcanvas-end offcanvas-px catalogo" tabindex="-1" id="carrinho" aria-labelledby="carrinho-titulo">
         <div class="offcanvas-header justify-content-between gap-3 p-3">
             <h2 class="mb-0 d-flex align-items-center gap-2" id="carrinho-titulo"><i class="bi bi-cart3" aria-hidden="true"></i> Inventário</h2>
@@ -199,21 +199,8 @@
         <div class="offcanvas-body p-4 d-flex flex-column">
             <p id="carrinho-qtd" class="text-mini mb-2"></p>
             
-            <ul id="carrinho-lista" class="list-unstyled mb-4">
-                <!-- TEMPORÁRIO: linha de exemplo para ver o CSS; sai quando o JS criar as linhas -->
-                <li class="px-row d-flex align-items-center gap-3 py-3">
-                    <span class="px-thumb art-yellow d-flex align-items-center justify-content-center flex-shrink-0"><i class="bi bi-book" aria-hidden="true"></i></span>
-                    <div class="flex-grow-1">
-                        <p class="text-mini mb-1">O Principezinho</p>
-                        <p class="product-meta mb-0">Vendido por Marta · Qtd. 1</p>
-                    </div>
-                    <div class="text-end">
-                        <p class="price mb-1">€4,50</p>
-                        <button class="icon-link-px p-0" type="button" aria-label="Remover O Principezinho"><i class="bi bi-trash3" aria-hidden="true"></i></button>
-                    </div>
-                </li>
-                <!-- FIM TEMPORÁRIO -->
-            </ul>
+            <!-- o script.js cria aqui as linhas do carrinho -->
+            <ul id="carrinho-lista" class="list-unstyled mb-4"></ul>
             <div class="mt-auto">
                 <div class="d-flex justify-content-between mb-2"><span>Subtotal</span><span id="carrinho-subtotal">€0,00</span></div>
                 <div class="d-flex justify-content-between mb-3"><span>Entrega</span><span>A escolher</span></div>
@@ -227,7 +214,7 @@
         </div>
     </aside>
 
-    <!-- ===== (DAYANE) carrinho: modal de checkout ===== -->
+    <!-- ===== (DAYANE) modal do checkout ===== -->
     <div class="modal fade modal-px" id="checkout" tabindex="-1" aria-labelledby="checkout-titulo" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
             <form id="form-checkout" class="modal-content catalogo" novalidate>

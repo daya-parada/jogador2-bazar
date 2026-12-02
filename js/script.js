@@ -9,7 +9,7 @@
 
 
 // ==================== (DAYANE) ===================
-// ----- lista de produtos do catálogo -----
+// ----- lista de produtos do catalogo -----
 //   id         serve para o carrinho de compras
 //   nome       nome do produto
 //   categoria  "livro", "brinquedo" ou "utilidade"
@@ -96,7 +96,7 @@ function criarEstrelas(estado) {
     return caixa;
 }
 
-// ----- cria UM cartão a partir de UM produto -----
+// ----- cria um cartao para cada produto -----
 function criarCartao(produto) {
     // --- imagem sobre fundo colorido ---
     const imagem = criarElemento("img", "product-img w-75 h-75 object-fit-contain");
@@ -113,14 +113,14 @@ function criarCartao(produto) {
     const moldura = criarElemento("div", "ratio ratio-4x3");
     moldura.append(arte);
 
-    // --- etiqueta da categoria + estrelas ---
+    // --- etiqueta da categoria e estrelas ---
     const etiqueta = criarElemento("span", "px-badge", nomeCategoria[produto.categoria]);
     etiqueta.classList.add("badge-" + produto.categoria);
 
     const topo = criarElemento("div", "d-flex justify-content-between align-items-center gap-2");
     topo.append(etiqueta, criarEstrelas(produto.estado));
 
-    // --- nome e descrição ---
+    // --- nome e descricao ---
     const titulo = criarElemento("h3", "card-title mb-0 mt-1", produto.nome);
 
     const meta = criarElemento("p", "product-meta mb-0");
@@ -131,24 +131,31 @@ function criarCartao(produto) {
         " " + produto.vendedor + " · " + produto.cidade
     );
 
-    // --- preços ---
+    // --- precos ---
     const precos = criarElemento("div");
     precos.append(
         criarElemento("span", "price-old d-block", "novo " + euros(produto.precoNovo)),
         criarElemento("span", "price", euros(produto.preco))
     );
 
-    // --- botão do carrinho (o clique fica para o passo do carrinho) ---
-    const botao = criarElemento("button", "btn btn-px btn-px-green btn-sm");
+    // --- botao do carrinho verde ou cinzento ---
+    const botao = criarElemento("button", "btn btn-px btn-sm");
     botao.type = "button";
     botao.dataset.id = produto.id;
-    botao.setAttribute("aria-label", "Adicionar " + produto.nome + " ao carrinho");
-    botao.append(criarIcone("cart-plus-fill"));
+    if (carrinho.includes(produto.id)) {
+        botao.classList.add("no-carrinho");
+        botao.setAttribute("aria-label", "Tirar " + produto.nome + " do carrinho");
+        botao.append(criarIcone("cart-check-fill"));
+    } else {
+        botao.classList.add("btn-px-green");
+        botao.setAttribute("aria-label", "Adicionar " + produto.nome + " ao carrinho");
+        botao.append(criarIcone("cart-plus-fill"));
+    }
 
     const rodape = criarElemento("div", "mt-auto pt-2 d-flex justify-content-between align-items-end gap-2");
     rodape.append(precos, botao);
 
-    // --- juntar tudo, de dentro para fora ---
+    // --- junta tudo de dentro para fora ---
     const corpo = criarElemento("div", "card-body d-flex flex-column gap-2 p-3");
     corpo.append(topo, titulo, meta, rodape);
 
@@ -161,31 +168,170 @@ function criarCartao(produto) {
     return coluna;
 }
 
-// ----- paginação: 9 produtos por página -----
+// ----- carrinho guardado no localStorage -----
+// procura um produto pelo id
+function procurarProduto(id) {
+    return produtos.find(function (produto) { return produto.id === id; });
+}
+
+// le o carrinho guardado e se estiver estragado comeca vazio
+function lerCarrinho() {
+    let ids;
+    try {
+        ids = JSON.parse(localStorage.getItem("carrinho"));
+    } catch (erro) {
+        ids = [];
+    }
+    if (!Array.isArray(ids)) {
+        ids = [];
+    }
+    return ids.filter(procurarProduto); // so ficam produtos que existem
+}
+
+function guardarCarrinho() {
+    localStorage.setItem("carrinho", JSON.stringify(carrinho));
+}
+
+let carrinho = lerCarrinho();
+
+// numero vermelho no botao do carrinho
+function atualizarContador() {
+    const conta = document.querySelector(".cart-count");
+    if (!conta) {
+        return;
+    }
+    if (carrinho.length === 0) {
+        conta.textContent = "";        // vazio esconde a bolinha
+    } else {
+        conta.textContent = carrinho.length;
+    }
+}
+
+// adiciona ou tira o produto do carrinho
+function alternarNoCarrinho(id) {
+    if (carrinho.includes(id)) {
+        carrinho = carrinho.filter(function (outro) { return outro !== id; });
+    } else {
+        carrinho.push(id);
+    }
+    guardarCarrinho();
+    atualizarContador();
+    desenharCarrinho();
+}
+
+// ----- painel do carrinho -----
+const listaCarrinho = document.getElementById("carrinho-lista");
+const iconeCategoria = { livro: "book", brinquedo: "puzzle", utilidade: "backpack" };
+
+// cria uma linha do carrinho
+function criarLinhaCarrinho(produto) {
+    const miniatura = criarElemento("span", "px-thumb art-" + produto.arte + " d-flex align-items-center justify-content-center flex-shrink-0");
+    miniatura.append(criarIcone(iconeCategoria[produto.categoria]));
+
+    const info = criarElemento("div", "flex-grow-1");
+    info.append(
+        criarElemento("p", "text-mini mb-1", produto.nome),
+        criarElemento("p", "product-meta mb-0", "Vendido por " + produto.vendedor + " · Qtd. 1")
+    );
+
+    const remover = criarElemento("button", "icon-link-px p-0");
+    remover.type = "button";
+    remover.dataset.id = produto.id;
+    remover.setAttribute("aria-label", "Remover " + produto.nome);
+    remover.append(criarIcone("trash3"));
+
+    const lado = criarElemento("div", "text-end");
+    lado.append(criarElemento("p", "price mb-1", euros(produto.preco)), remover);
+
+    const linha = criarElemento("li", "px-row d-flex align-items-center gap-3 py-3");
+    linha.append(miniatura, info, lado);
+    return linha;
+}
+
+// desenha a lista e soma o total
+function desenharCarrinho() {
+    if (!listaCarrinho) {
+        return; // pagina sem carrinho
+    }
+    listaCarrinho.replaceChildren();
+
+    let total = 0;
+    for (const id of carrinho) {
+        const produto = procurarProduto(id);
+        total = total + produto.preco;
+        listaCarrinho.append(criarLinhaCarrinho(produto));
+    }
+
+    // mensagem de carrinho vazio
+    if (carrinho.length === 0) {
+        const vazioCarrinho = criarElemento("li", "carrinho-vazio text-center py-5");
+        vazioCarrinho.append(criarIcone("inbox"), criarElemento("p", "text-mini mt-3 mb-0", "Inventário vazio"));
+        listaCarrinho.append(vazioCarrinho);
+    }
+
+    let qtd = carrinho.length + " itens";
+    if (carrinho.length === 1) {
+        qtd = "1 item";
+    }
+    document.getElementById("carrinho-qtd").textContent = qtd;
+    document.getElementById("carrinho-subtotal").textContent = euros(total);
+    document.getElementById("carrinho-total").textContent = euros(total);
+    document.getElementById("carrinho-finalizar").disabled = carrinho.length === 0; // sem produtos nao finaliza
+}
+
+// botao do carrinho abre o painel ou leva ao catalogo
+const botaoCarrinho = document.querySelector(".cart-count");
+if (botaoCarrinho) {
+    botaoCarrinho.closest("button").addEventListener("click", function () {
+        const painel = document.getElementById("carrinho");
+        if (painel) {
+            bootstrap.Offcanvas.getOrCreateInstance(painel).show();
+        } else {
+            window.location.href = "catalogue.html";
+        }
+    });
+}
+
+// botao do lixo tira o produto
+if (listaCarrinho) {
+    listaCarrinho.addEventListener("click", function (evento) {
+        const botao = evento.target.closest("button[data-id]");
+        if (!botao) {
+            return;
+        }
+        alternarNoCarrinho(Number(botao.dataset.id));
+        mostrarPagina(); // botao do cartao volta a verde
+    });
+}
+
+atualizarContador(); // corre em todas as paginas
+desenharCarrinho();
+
+// ----- paginacao com 9 produtos por pagina -----
 const porPagina = 9;
 let paginaAtual = 1;
-let listaAtual = produtos; // a lista que aparece no ecrã (já filtrada pela pesquisa)
+let listaAtual = produtos; // lista que aparece no ecra
 
 const grelha = document.getElementById("catalogo-grelha");
 const paginas = document.getElementById("catalogo-paginas");
 const contagem = document.getElementById("catalogo-contagem");
 const vazio = document.getElementById("catalogo-vazio");
 
-// desenha os cartões da página atual
+// desenha os cartoes da pagina atual
 function mostrarPagina() {
     const totalPaginas = Math.ceil(listaAtual.length / porPagina);
-    const inicio = (paginaAtual - 1) * porPagina;      // página 1 → 0, página 2 → 9
+    const inicio = (paginaAtual - 1) * porPagina;      // pagina 1 comeca no 0 e pagina 2 no 9
     const visiveis = listaAtual.slice(inicio, inicio + porPagina);
 
-    grelha.replaceChildren(); // apaga os cartões antigos
+    grelha.replaceChildren(); // apaga os cartoes antigos
     for (const produto of visiveis) {
         grelha.append(criarCartao(produto));
     }
 
-    // nenhum resultado: mostra a caixa "nada encontrado" em vez da contagem "1–0 de 0"
+    // sem resultados mostra a caixa nada encontrado
     if (listaAtual.length === 0) {
         vazio.classList.remove("d-none");
-        grelha.classList.add("d-none"); // a grelha vazia "puxava" a caixa para cima
+        grelha.classList.add("d-none"); // esconde a grelha vazia
         contagem.textContent = "0 itens";
     } else {
         vazio.classList.add("d-none");
@@ -195,7 +341,7 @@ function mostrarPagina() {
     desenharPaginacao(totalPaginas);
 }
 
-// cria UM botão da paginação
+// cria um botao da paginacao
 function criarBotaoPagina(numero, conteudo, rotulo) {
     const botao = criarElemento("button", "page-link");
     botao.type = "button";
@@ -218,11 +364,11 @@ function criarBotaoPagina(numero, conteudo, rotulo) {
     return item;
 }
 
-// desenha os botões: ◀ 1 2 ▶
+// botoes de passar pagina do catalogo
 function desenharPaginacao(totalPaginas) {
     paginas.replaceChildren();
     if (totalPaginas <= 1) {
-        return; // só uma página: não precisa de botões
+        return; // so uma pagina nao precisa de botoes
     }
     paginas.append(criarBotaoPagina(paginaAtual - 1, criarIcone("caret-left-fill"), "Página anterior"));
     for (let i = 1; i <= totalPaginas; i++) {
@@ -234,10 +380,10 @@ function desenharPaginacao(totalPaginas) {
 // ----- ordenar -----
 const ordenar = document.getElementById("ordenar");
 
-// arruma a listaAtual segundo a opção escolhida no <select>
+// ordena a lista pela opcao escolhida
 function ordenarLista() {
     const ordem = ordenar.value;
-    listaAtual = listaAtual.slice(); // cópia: o array "produtos" fica intacto
+    listaAtual = listaAtual.slice(); // copia para nao estragar o array produtos
 
     if (ordem === "preco-asc") {
         listaAtual.sort(function (a, b) { return a.preco - b.preco; });   // mais barato primeiro
@@ -250,11 +396,11 @@ function ordenarLista() {
     }
 }
 
-// ----- categorias (botões de cima + caixas do menu de filtros) -----
+// ----- categorias -----
 const botoesCategoria = document.querySelectorAll(".cat-btn");
 const caixasCategoria = document.querySelectorAll('input[name="categoria"]');
 
-// devolve as categorias com a caixa marcada, ex.: ["livro", "brinquedo"]
+// devolve as categorias marcadas
 function categoriasEscolhidas() {
     const escolhidas = [];
     for (const caixa of caixasCategoria) {
@@ -265,7 +411,7 @@ function categoriasEscolhidas() {
     return escolhidas;
 }
 
-// pinta de vermelho o botão que corresponde às caixas marcadas
+// pinta de vermelho o botao da categoria escolhida
 function atualizarBotoesCategoria() {
     const escolhidas = categoriasEscolhidas();
     for (const botao of botoesCategoria) {
@@ -273,14 +419,14 @@ function atualizarBotoesCategoria() {
         if (botao.dataset.cat === "todos") {
             ativo = escolhidas.length === caixasCategoria.length;          // todas marcadas
         } else {
-            ativo = escolhidas.length === 1 && escolhidas[0] === botao.dataset.cat; // só esta marcada
+            ativo = escolhidas.length === 1 && escolhidas[0] === botao.dataset.cat; // so esta marcada
         }
         botao.classList.toggle("active", ativo);
         botao.setAttribute("aria-pressed", ativo);
     }
 }
 
-// escreve ao lado de cada caixa quantos produtos há dessa categoria, ex.: (4)
+// conta os produtos de cada categoria
 function contarCategorias() {
     for (const caixa of caixasCategoria) {
         let total = 0;
@@ -294,7 +440,7 @@ function contarCategorias() {
     }
 }
 
-// ----- outros filtros: idade, estado, preço -----
+// ----- filtros de idade estado e preco -----
 const formFiltros = document.getElementById("form-filtros");
 const filtroIdade = document.getElementById("f-idade");
 const filtroPreco = document.getElementById("f-preco");
@@ -304,34 +450,34 @@ const precoValor = document.getElementById("f-preco-valor");
 const formBusca = document.getElementById("form-busca");
 const busca = document.getElementById("busca");
 
-// escolhe os produtos que passam em TODOS os filtros ao mesmo tempo
+// mostra so os produtos que passam em todos os filtros
 function filtrarProdutos() {
     const termo = busca.value.trim().toLowerCase();
     const escolhidas = categoriasEscolhidas();
-    const idade = filtroIdade.value;                       // "todas", "2", "5"...
-    const estadoMin = Number(document.querySelector('input[name="estado"]:checked').value); // 0, 2 ou 3
+    const idade = filtroIdade.value;                       // todas ou idade maxima
+    const estadoMin = Number(document.querySelector('input[name="estado"]:checked').value); // estado minimo
     const precoMax = Number(filtroPreco.value);
 
-    precoValor.textContent = "€" + precoMax; // atualiza o "Preço máximo: €50"
+    precoValor.textContent = "€" + precoMax; // atualiza o texto do preco maximo
 
     listaAtual = produtos.filter(function (produto) {
         const texto = (produto.nome + " " + produto.descricao).toLowerCase();
         return escolhidas.includes(produto.categoria)                     // categoria marcada?
-            && texto.includes(termo)                                       // texto vazio "" está sempre incluído → mostra tudo
+            && texto.includes(termo)                                       // texto vazio mostra tudo
             && (idade === "todas" || produto.idadeMin <= Number(idade))    // serve para essa idade?
             && produto.estado >= estadoMin                                 // estado igual ou melhor?
-            && produto.preco <= precoMax;                                  // até ao preço máximo?
+            && produto.preco <= precoMax;                                  // ate ao preco maximo?
     });
 
     atualizarBotoesCategoria();
-    ordenarLista();  // mantém a ordem escolhida no "Ordenar"
+    ordenarLista();  // mantem a ordem escolhida
     paginaAtual = 1;
     mostrarPagina();
 }
 
 // ----- exclusivo para a pagina catalogo -----
 if (grelha) {
-    // um só "ouvinte" para todos os botões da paginação
+    // um so ouvinte para os botoes da paginacao
     paginas.addEventListener("click", function (evento) {
         const botao = evento.target.closest("button");
         if (!botao || botao.disabled) {
@@ -339,25 +485,35 @@ if (grelha) {
         }
         paginaAtual = Number(botao.dataset.pagina);
         mostrarPagina();
-        window.scrollTo({ top: 0, behavior: "smooth" }); // volta ao topo para ver os cartões novos
+        window.scrollTo({ top: 0, behavior: "smooth" }); // volta ao topo
     });
 
-    // quando se escolhe outra opção no "Ordenar"
+    // botoes do carrinho nos cartoes
+    grelha.addEventListener("click", function (evento) {
+        const botao = evento.target.closest("button[data-id]");
+        if (!botao) {
+            return; // clique fora do botao
+        }
+        alternarNoCarrinho(Number(botao.dataset.id));
+        mostrarPagina(); // redesenha os cartoes
+    });
+
+    // quando muda o ordenar
     ordenar.addEventListener("change", function () {
         ordenarLista();
-        paginaAtual = 1; // nova ordem: volta à primeira página
+        paginaAtual = 1; // volta a primeira pagina
         mostrarPagina();
     });
 
-    // pesquisa: ao carregar em "Buscar" (ou Enter)...
+    // pesquisa ao clicar em buscar ou enter
     formBusca.addEventListener("submit", function (evento) {
-        evento.preventDefault(); // impede o formulário de recarregar a página
+        evento.preventDefault(); // nao recarrega a pagina
         filtrarProdutos();
     });
-    // ...e também enquanto se escreve (apagar o texto repõe a lista)
+    // pesquisa enquanto se escreve
     busca.addEventListener("input", filtrarProdutos);
 
-    // botões de categoria: marcam só a caixa dessa categoria ("Tudo" marca todas)
+    // botoes de categoria marcam as caixas
     for (const botao of botoesCategoria) {
         botao.addEventListener("click", function () {
             const cat = botao.dataset.cat;
@@ -372,21 +528,21 @@ if (grelha) {
         caixa.addEventListener("change", filtrarProdutos);
     }
 
-    // idade e estado: quando se escolhe outra opção
+    // filtros de idade e estado
     filtroIdade.addEventListener("change", filtrarProdutos);
     for (const radio of document.querySelectorAll('input[name="estado"]')) {
         radio.addEventListener("change", filtrarProdutos);
     }
-    // preço: enquanto se arrasta a barra
+    // preco enquanto se arrasta a barra
     filtroPreco.addEventListener("input", filtrarProdutos);
 
-    // "Limpar filtros": o reset() volta a pôr o formulário como estava no HTML
+    // limpar filtros volta ao formulario original
     document.getElementById("limpar-filtros").addEventListener("click", function () {
         formFiltros.reset();
         filtrarProdutos();
     });
 
-    // "Mostrar tudo" (caixa nada encontrado): limpa a pesquisa E os filtros
+    // mostrar tudo limpa a pesquisa e os filtros
     document.getElementById("vazio-limpar").addEventListener("click", function () {
         formBusca.reset();
         formFiltros.reset();
@@ -394,7 +550,7 @@ if (grelha) {
     });
 
     contarCategorias();
-    filtrarProdutos(); // primeira vez: lista completa, já ordenada
+    filtrarProdutos(); // primeira vez mostra a lista completa
 }
 
 // xx==xx==xx==xx==xx== (DAYANE) xx==xx==xx==xx==xx==
