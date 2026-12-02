@@ -164,11 +164,12 @@ function criarCartao(produto) {
 // ----- paginação: 9 produtos por página -----
 const porPagina = 9;
 let paginaAtual = 1;
-let listaAtual = produtos; // mais tarde: a lista já filtrada pela pesquisa
+let listaAtual = produtos; // a lista que aparece no ecrã (já filtrada pela pesquisa)
 
 const grelha = document.getElementById("catalogo-grelha");
 const paginas = document.getElementById("catalogo-paginas");
 const contagem = document.getElementById("catalogo-contagem");
+const vazio = document.getElementById("catalogo-vazio");
 
 // desenha os cartões da página atual
 function mostrarPagina() {
@@ -181,7 +182,16 @@ function mostrarPagina() {
         grelha.append(criarCartao(produto));
     }
 
-    contagem.textContent = (inicio + 1) + "–" + (inicio + visiveis.length) + " de " + listaAtual.length + " itens";
+    // nenhum resultado: mostra a caixa "nada encontrado" em vez da contagem "1–0 de 0"
+    if (listaAtual.length === 0) {
+        vazio.classList.remove("d-none");
+        grelha.classList.add("d-none"); // a grelha vazia "puxava" a caixa para cima
+        contagem.textContent = "0 itens";
+    } else {
+        vazio.classList.add("d-none");
+        grelha.classList.remove("d-none");
+        contagem.textContent = (inicio + 1) + "–" + (inicio + visiveis.length) + " de " + listaAtual.length + " itens";
+    }
     desenharPaginacao(totalPaginas);
 }
 
@@ -221,6 +231,104 @@ function desenharPaginacao(totalPaginas) {
     paginas.append(criarBotaoPagina(paginaAtual + 1, criarIcone("caret-right-fill"), "Página seguinte"));
 }
 
+// ----- ordenar -----
+const ordenar = document.getElementById("ordenar");
+
+// arruma a listaAtual segundo a opção escolhida no <select>
+function ordenarLista() {
+    const ordem = ordenar.value;
+    listaAtual = listaAtual.slice(); // cópia: o array "produtos" fica intacto
+
+    if (ordem === "preco-asc") {
+        listaAtual.sort(function (a, b) { return a.preco - b.preco; });   // mais barato primeiro
+    } else if (ordem === "preco-desc") {
+        listaAtual.sort(function (a, b) { return b.preco - a.preco; });   // mais caro primeiro
+    } else if (ordem === "estado") {
+        listaAtual.sort(function (a, b) { return b.estado - a.estado; }); // 3 estrelas primeiro
+    } else {
+        listaAtual.sort(function (a, b) { return a.id - b.id; });         // ordem original do array
+    }
+}
+
+// ----- categorias (botões de cima + caixas do menu de filtros) -----
+const botoesCategoria = document.querySelectorAll(".cat-btn");
+const caixasCategoria = document.querySelectorAll('input[name="categoria"]');
+
+// devolve as categorias com a caixa marcada, ex.: ["livro", "brinquedo"]
+function categoriasEscolhidas() {
+    const escolhidas = [];
+    for (const caixa of caixasCategoria) {
+        if (caixa.checked) {
+            escolhidas.push(caixa.value);
+        }
+    }
+    return escolhidas;
+}
+
+// pinta de vermelho o botão que corresponde às caixas marcadas
+function atualizarBotoesCategoria() {
+    const escolhidas = categoriasEscolhidas();
+    for (const botao of botoesCategoria) {
+        let ativo;
+        if (botao.dataset.cat === "todos") {
+            ativo = escolhidas.length === caixasCategoria.length;          // todas marcadas
+        } else {
+            ativo = escolhidas.length === 1 && escolhidas[0] === botao.dataset.cat; // só esta marcada
+        }
+        botao.classList.toggle("active", ativo);
+        botao.setAttribute("aria-pressed", ativo);
+    }
+}
+
+// escreve ao lado de cada caixa quantos produtos há dessa categoria, ex.: (4)
+function contarCategorias() {
+    for (const caixa of caixasCategoria) {
+        let total = 0;
+        for (const produto of produtos) {
+            if (produto.categoria === caixa.value) {
+                total++;
+            }
+        }
+        const conta = document.querySelector('[data-conta="' + caixa.value + '"]');
+        conta.textContent = "(" + total + ")";
+    }
+}
+
+// ----- outros filtros: idade, estado, preço -----
+const formFiltros = document.getElementById("form-filtros");
+const filtroIdade = document.getElementById("f-idade");
+const filtroPreco = document.getElementById("f-preco");
+const precoValor = document.getElementById("f-preco-valor");
+
+// ----- pesquisa por texto -----
+const formBusca = document.getElementById("form-busca");
+const busca = document.getElementById("busca");
+
+// escolhe os produtos que passam em TODOS os filtros ao mesmo tempo
+function filtrarProdutos() {
+    const termo = busca.value.trim().toLowerCase();
+    const escolhidas = categoriasEscolhidas();
+    const idade = filtroIdade.value;                       // "todas", "2", "5"...
+    const estadoMin = Number(document.querySelector('input[name="estado"]:checked').value); // 0, 2 ou 3
+    const precoMax = Number(filtroPreco.value);
+
+    precoValor.textContent = "€" + precoMax; // atualiza o "Preço máximo: €50"
+
+    listaAtual = produtos.filter(function (produto) {
+        const texto = (produto.nome + " " + produto.descricao).toLowerCase();
+        return escolhidas.includes(produto.categoria)                     // categoria marcada?
+            && texto.includes(termo)                                       // texto vazio "" está sempre incluído → mostra tudo
+            && (idade === "todas" || produto.idadeMin <= Number(idade))    // serve para essa idade?
+            && produto.estado >= estadoMin                                 // estado igual ou melhor?
+            && produto.preco <= precoMax;                                  // até ao preço máximo?
+    });
+
+    atualizarBotoesCategoria();
+    ordenarLista();  // mantém a ordem escolhida no "Ordenar"
+    paginaAtual = 1;
+    mostrarPagina();
+}
+
 // ----- exclusivo para a pagina catalogo -----
 if (grelha) {
     // um só "ouvinte" para todos os botões da paginação
@@ -234,7 +342,59 @@ if (grelha) {
         window.scrollTo({ top: 0, behavior: "smooth" }); // volta ao topo para ver os cartões novos
     });
 
-    mostrarPagina();
+    // quando se escolhe outra opção no "Ordenar"
+    ordenar.addEventListener("change", function () {
+        ordenarLista();
+        paginaAtual = 1; // nova ordem: volta à primeira página
+        mostrarPagina();
+    });
+
+    // pesquisa: ao carregar em "Buscar" (ou Enter)...
+    formBusca.addEventListener("submit", function (evento) {
+        evento.preventDefault(); // impede o formulário de recarregar a página
+        filtrarProdutos();
+    });
+    // ...e também enquanto se escreve (apagar o texto repõe a lista)
+    busca.addEventListener("input", filtrarProdutos);
+
+    // botões de categoria: marcam só a caixa dessa categoria ("Tudo" marca todas)
+    for (const botao of botoesCategoria) {
+        botao.addEventListener("click", function () {
+            const cat = botao.dataset.cat;
+            for (const caixa of caixasCategoria) {
+                caixa.checked = cat === "todos" || caixa.value === cat;
+            }
+            filtrarProdutos();
+        });
+    }
+    // caixas de categoria do menu de filtros
+    for (const caixa of caixasCategoria) {
+        caixa.addEventListener("change", filtrarProdutos);
+    }
+
+    // idade e estado: quando se escolhe outra opção
+    filtroIdade.addEventListener("change", filtrarProdutos);
+    for (const radio of document.querySelectorAll('input[name="estado"]')) {
+        radio.addEventListener("change", filtrarProdutos);
+    }
+    // preço: enquanto se arrasta a barra
+    filtroPreco.addEventListener("input", filtrarProdutos);
+
+    // "Limpar filtros": o reset() volta a pôr o formulário como estava no HTML
+    document.getElementById("limpar-filtros").addEventListener("click", function () {
+        formFiltros.reset();
+        filtrarProdutos();
+    });
+
+    // "Mostrar tudo" (caixa nada encontrado): limpa a pesquisa E os filtros
+    document.getElementById("vazio-limpar").addEventListener("click", function () {
+        formBusca.reset();
+        formFiltros.reset();
+        filtrarProdutos();
+    });
+
+    contarCategorias();
+    filtrarProdutos(); // primeira vez: lista completa, já ordenada
 }
 
 // xx==xx==xx==xx==xx== (DAYANE) xx==xx==xx==xx==xx==
