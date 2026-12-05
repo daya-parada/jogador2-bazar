@@ -248,19 +248,26 @@ function criarLinhaCarrinho(produto) {
     return linha;
 }
 
-// desenha a lista e soma o total
+// soma os precos do carrinho
+function totalCarrinho() {
+    let total = 0;
+    for (const id of carrinho) {
+        total = total + procurarProduto(id).preco;
+    }
+    return total;
+}
+
+// desenha a lista e o total
 function desenharCarrinho() {
     if (!listaCarrinho) {
         return; // pagina sem carrinho
     }
     listaCarrinho.replaceChildren();
 
-    let total = 0;
     for (const id of carrinho) {
-        const produto = procurarProduto(id);
-        total = total + produto.preco;
-        listaCarrinho.append(criarLinhaCarrinho(produto));
+        listaCarrinho.append(criarLinhaCarrinho(procurarProduto(id)));
     }
+    const total = totalCarrinho();
 
     // mensagem de carrinho vazio
     if (carrinho.length === 0) {
@@ -302,6 +309,46 @@ if (listaCarrinho) {
         alternarNoCarrinho(Number(botao.dataset.id));
         mostrarPagina(); // botao do cartao volta a verde
     });
+
+    // finalizar compra fecha o carrinho e abre o checkout
+    document.getElementById("carrinho-finalizar").addEventListener("click", function () {
+        bootstrap.Offcanvas.getOrCreateInstance(document.getElementById("carrinho")).hide();
+        desenharResumo();
+        bootstrap.Modal.getOrCreateInstance(document.getElementById("checkout")).show();
+    });
+
+    // mudar a entrega atualiza os portes
+    for (const radio of document.querySelectorAll('input[name="entrega"]')) {
+        radio.addEventListener("change", desenharResumo);
+    }
+}
+
+// ----- checkout -----
+const portesCorreio = 3.90;
+
+// resumo da compra no checkout
+function desenharResumo() {
+    const resumo = document.getElementById("co-resumo");
+    resumo.replaceChildren();
+
+    for (const id of carrinho) {
+        const produto = procurarProduto(id);
+        const linha = criarElemento("div", "d-flex justify-content-between gap-3 mb-1");
+        linha.append(criarElemento("span", "", produto.nome), criarElemento("span", "", euros(produto.preco)));
+        resumo.append(linha);
+    }
+
+    // portes so no correio
+    let portes = 0;
+    if (document.querySelector('input[name="entrega"]:checked').value === "correio") {
+        portes = portesCorreio;
+    }
+    if (portes === 0) {
+        document.getElementById("co-portes").textContent = "Grátis";
+    } else {
+        document.getElementById("co-portes").textContent = euros(portes);
+    }
+    document.getElementById("co-total").textContent = euros(totalCarrinho() + portes);
 }
 
 atualizarContador(); // corre em todas as paginas
