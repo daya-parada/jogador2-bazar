@@ -248,19 +248,26 @@ function criarLinhaCarrinho(produto) {
     return linha;
 }
 
-// desenha a lista e soma o total
+// soma os precos do carrinho
+function totalCarrinho() {
+    let total = 0;
+    for (const id of carrinho) {
+        total = total + procurarProduto(id).preco;
+    }
+    return total;
+}
+
+// desenha a lista e o total
 function desenharCarrinho() {
     if (!listaCarrinho) {
         return; // pagina sem carrinho
     }
     listaCarrinho.replaceChildren();
 
-    let total = 0;
     for (const id of carrinho) {
-        const produto = procurarProduto(id);
-        total = total + produto.preco;
-        listaCarrinho.append(criarLinhaCarrinho(produto));
+        listaCarrinho.append(criarLinhaCarrinho(procurarProduto(id)));
     }
+    const total = totalCarrinho();
 
     // mensagem de carrinho vazio
     if (carrinho.length === 0) {
@@ -301,6 +308,124 @@ if (listaCarrinho) {
         }
         alternarNoCarrinho(Number(botao.dataset.id));
         mostrarPagina(); // botao do cartao volta a verde
+    });
+
+    // finalizar compra fecha o carrinho e abre o checkout
+    document.getElementById("carrinho-finalizar").addEventListener("click", function () {
+        bootstrap.Offcanvas.getOrCreateInstance(document.getElementById("carrinho")).hide();
+        desenharResumo();
+        bootstrap.Modal.getOrCreateInstance(document.getElementById("checkout")).show();
+    });
+
+    // mudar a entrega atualiza os portes
+    for (const radio of document.querySelectorAll('input[name="entrega"]')) {
+        radio.addEventListener("change", desenharResumo);
+    }
+}
+
+// ----- checkout -----
+const portesCorreio = 3.90;
+
+// resumo da compra no checkout
+function desenharResumo() {
+    const resumo = document.getElementById("co-resumo");
+    resumo.replaceChildren();
+
+    for (const id of carrinho) {
+        const produto = procurarProduto(id);
+        const linha = criarElemento("div", "d-flex justify-content-between gap-3 mb-1");
+        linha.append(criarElemento("span", "", produto.nome), criarElemento("span", "", euros(produto.preco)));
+        resumo.append(linha);
+    }
+
+    // portes so no correio
+    let portes = 0;
+    if (document.querySelector('input[name="entrega"]:checked').value === "correio") {
+        portes = portesCorreio;
+    }
+    if (portes === 0) {
+        document.getElementById("co-portes").textContent = "Grátis";
+    } else {
+        document.getElementById("co-portes").textContent = euros(portes);
+    }
+    document.getElementById("co-total").textContent = euros(totalCarrinho() + portes);
+}
+
+// pinta o campo de verde ou vermelho
+function marcarCampo(campo, erro) {
+    const feedback = campo.nextElementSibling; // o div .invalid-feedback
+    if (erro) {
+        campo.classList.remove("is-valid");
+        campo.classList.add("is-invalid");
+        feedback.textContent = erro;
+        return false;
+    }
+    campo.classList.remove("is-invalid");
+    campo.classList.add("is-valid");
+    feedback.textContent = "";
+    return true;
+}
+
+// verifica os tres campos
+function validarCheckout() {
+    const nome = document.getElementById("co-nome");
+    const email = document.getElementById("co-email");
+    const tel = document.getElementById("co-tel");
+
+    let erroNome = "";
+    if (nome.value.trim() === "") {
+        erroNome = "Escreve o teu nome.";
+    }
+
+    let erroEmail = "";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) {
+        erroEmail = "Escreve um email válido, por exemplo ana@mail.pt.";
+    }
+
+    let erroTel = "";
+    if (!/^9[1236]\d{7}$/.test(tel.value.replaceAll(" ", ""))) {
+        erroTel = "Escreve um telemóvel português com 9 dígitos, começado por 91, 92, 93 ou 96.";
+    }
+
+    // corre os tres para marcar todos os campos
+    const okNome = marcarCampo(nome, erroNome);
+    const okEmail = marcarCampo(email, erroEmail);
+    const okTel = marcarCampo(tel, erroTel);
+    return okNome && okEmail && okTel;
+}
+
+const formCheckout = document.getElementById("form-checkout");
+if (formCheckout) {
+    formCheckout.addEventListener("submit", function (evento) {
+        evento.preventDefault(); // a pagina nao recarrega
+        if (!validarCheckout()) {
+            return; // ha erros e o modal fica aberto
+        }
+
+        // preenche o level complete antes de esvaziar
+        document.getElementById("lc-itens").textContent = carrinho.length;
+        document.getElementById("lc-total").textContent = document.getElementById("co-total").textContent;
+        document.getElementById("lc-pedido").textContent = "#" + Math.floor(1000 + Math.random() * 9000);
+
+        // esvazia o carrinho
+        carrinho = [];
+        guardarCarrinho();
+        atualizarContador();
+        desenharCarrinho();
+        mostrarPagina(); // botoes dos cartoes voltam a verde
+
+        // limpa o formulario para a proxima compra
+        formCheckout.reset();
+        for (const campo of formCheckout.querySelectorAll(".is-valid")) {
+            campo.classList.remove("is-valid");
+        }
+
+        // fecha o checkout e so depois abre o level complete
+        const checkout = document.getElementById("checkout");
+        checkout.addEventListener("hidden.bs.modal", function () {
+            bootstrap.Modal.getOrCreateInstance(document.getElementById("levelComplete")).show();
+        }, { once: true });
+        bootstrap.Modal.getOrCreateInstance(checkout).hide();
     });
 }
 
