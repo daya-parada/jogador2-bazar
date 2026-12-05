@@ -61,35 +61,70 @@
 
     <!-- ===== footer (POSSÍVEL CONFLITO, CUIDADO AO ALTERAR!) ===== -->
 
-<footer class="bg-light border-top mt-auto pt-4 pb-3">
+<!-- FOOTER RETRO CLEAN - JOGADOR 2 BAZAR -->
+
+<footer class="pixel-footer mt-auto pt-5 pb-4">
     <div class="container">
-        <!-- Grelha responsiva de 4 colunas -->
-        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4 text-center mb-4">
+
+        <!-- 4 Cartões Pixelizados e Dinâmicos -->
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4 text-center">
+            
             <div class="col">
-                <i class="bi bi-recycle fs-1 text-success d-block mb-2"></i>
-                <p class="mb-0 small">Dê uma segunda vida aos brinquedos, livros e utilidades.</p>
+                <div class="pixel-card h-100 p-3">
+                    <div class="pixel-icon-box bg-success-subtle mb-3">
+                        <i class="bi bi-recycle fs-1 text-success"></i>
+                    </div>
+                    <h6 class="fw-bold text-uppercase mb-2">Reutilizar</h6>
+                    <p class="mb-0 small text-muted">Dê uma segunda vida a brinquedos, livros e utilidades.</p>
+                </div>
             </div>
+
             <div class="col">
-                <i class="bi bi-people-fill fs-1 text-warning d-block mb-2"></i>
-                <p class="mb-0 small">Feito por famílias, para famílias da vizinhança.</p>
+                <div class="pixel-card h-100 p-3">
+                    <div class="pixel-icon-box bg-warning-subtle mb-3">
+                        <i class="bi bi-people-fill fs-1 text-warning"></i>
+                    </div>
+                    <h6 class="fw-bold text-uppercase mb-2">Comunidade</h6>
+                    <p class="mb-0 small text-muted">Feito por famílias, para famílias da vizinhança.</p>
+                </div>
             </div>
+
             <div class="col">
-                <i class="bi bi-truck fs-1 text-info d-block mb-2"></i>
-                <p class="mb-0 small">Recolha em mão ou envio por correio.</p>
+                <div class="pixel-card h-100 p-3">
+                    <div class="pixel-icon-box bg-info-subtle mb-3">
+                        <i class="bi bi-truck fs-1 text-info"></i>
+                    </div>
+                    <h6 class="fw-bold text-uppercase mb-2">Entregas</h6>
+                    <p class="mb-0 small text-muted">Recolha em mão ou envio fácil por correio.</p>
+                </div>
             </div>
+
             <div class="col">
-                <i class="bi bi-heart-fill fs-1 text-danger d-block mb-2"></i>
-                <p class="mb-0 small fw-bold">Jogador 2 Bazar</p>
+                <div class="pixel-card h-100 p-3 highlight-card">
+                    <div class="pixel-icon-box bg-danger-subtle mb-3">
+                        <i class="bi bi-controller fs-1 text-danger"></i>
+                    </div>
+                    <h6 class="fw-bold text-uppercase mb-2">Jogador 2</h6>
+                    <p class="mb-0 small text-muted">Sem desperdício. Mais diversão para todos!</p>
+                </div>
             </div>
+
         </div>
 
-        <!-- Linha de Copyright com data dinâmica -->
-        <div class="border-top pt-3 text-center text-muted small">
-            © <span id="ano-atual"></span> Jogador 2 Bazar · Todos os direitos reservados.
+        <!-- Linha do Copyright e Botão Voltar ao Topo -->
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-center mt-5 pt-3 border-top border-2 border-dark">
+            <p class="mb-2 mb-md-0 small fw-bold">
+                © <span id="ano-atual"></span> JOGADOR 2 BAZAR · Feito com <i class="bi bi-heart-fill text-danger"></i> em Portugal.
+            </p>
+            
+            <button id="btnTopo" class="btn btn-pixel btn-sm fw-bold">
+                <i class="bi bi-arrow-up-square-fill me-1"></i> TOP
+            </button>
         </div>
+
     </div>
 </footer>
-</footer>
+
    
 <!-- 1. BOTÃO FLUTUANTE NA DIREITA -->
     <button type="button" 
