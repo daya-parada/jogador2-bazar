@@ -401,7 +401,31 @@ if (formCheckout) {
         if (!validarCheckout()) {
             return; // ha erros e o modal fica aberto
         }
-        // passo 8d entra aqui
+
+        // preenche o level complete antes de esvaziar
+        document.getElementById("lc-itens").textContent = carrinho.length;
+        document.getElementById("lc-total").textContent = document.getElementById("co-total").textContent;
+        document.getElementById("lc-pedido").textContent = "#" + Math.floor(1000 + Math.random() * 9000);
+
+        // esvazia o carrinho
+        carrinho = [];
+        guardarCarrinho();
+        atualizarContador();
+        desenharCarrinho();
+        mostrarPagina(); // botoes dos cartoes voltam a verde
+
+        // limpa o formulario para a proxima compra
+        formCheckout.reset();
+        for (const campo of formCheckout.querySelectorAll(".is-valid")) {
+            campo.classList.remove("is-valid");
+        }
+
+        // fecha o checkout e so depois abre o level complete
+        const checkout = document.getElementById("checkout");
+        checkout.addEventListener("hidden.bs.modal", function () {
+            bootstrap.Modal.getOrCreateInstance(document.getElementById("levelComplete")).show();
+        }, { once: true });
+        bootstrap.Modal.getOrCreateInstance(checkout).hide();
     });
 }
 
