@@ -137,11 +137,88 @@ body {
 
 /* ==================== (IGOR) =================== */
     /* CSS do igor aqui */
+/* ==================== COMPONENTES PIXEL ==================== */
+
+.font-pixel {
+    font-family: "Press Start 2P", "Courier New", monospace;
+}
+
+.text-mini {
+    font-family: "Press Start 2P", "Courier New", monospace;
+    font-size: 9px;
+    line-height: 1.8;
+    text-transform: uppercase;
+}
+
+.text-pink   { color: #ff77a8; }
+.text-blue   { color: #29adff; }
+.text-green  { color: #00e436; }
+.text-yellow { color: #ffec27; }
+
+.px-window {
+    background-color: #fff1e8;
+    color: #000000;
+
+    box-shadow:
+        -4px 0 0 0 #000000,
+        4px 0 0 0 #000000,
+        0 -4px 0 0 #000000,
+        0 4px 0 0 #000000,
+        12px 12px 0 0 #000000;
+}
+
+.px-window-bar {
+    border-bottom: 4px solid #000000;
+}
+
+.bar-pink {
+    background-color: #ff77a8;
+    color: #000000;
+}
+
+.px-dot {
+    display: block;
+    width: 12px;
+    height: 12px;
+    border: 2px solid #000000;
+}
+
+.dot-yellow { background-color: #ffec27; }
+.dot-green  { background-color: #00e436; }
+.dot-red    { background-color: #ff004d; }
+
+.px-screen {
+    background-color: #1d2b53;
+    color: #fff1e8;
+
+    border: 4px solid #000000;
+
+    box-shadow:
+        inset 0 0 0 4px #5f574f;
+}
+
+.px-tile {
+    background-color: #fff1e8;
+    color: #000000;
+
+    box-shadow:
+        -4px 0 0 0 #000000,
+        4px 0 0 0 #000000,
+        0 -4px 0 0 #000000,
+        0 4px 0 0 #000000,
+        12px 12px 0 0 #000000;
+}
+
+.px-tile:hover {
+    transform: translateY(-4px);
+    transition: transform .15s ease;
+}
+
+
 
     /* HERO */
 
-/* ==================== (IGOR - HERO) =================== */
-/* ======================= (IGOR) ====================== */
+
 
 .btn-px-green {
     --bs-btn-bg: #00e436;
@@ -269,7 +346,7 @@ body {
 
 /* ==================== SOBRE (IGOR) ==================== */
 
-/* cabeçalho */
+/*SOBRE*/
 
 .stage-title {
     color: #fff1e8;
@@ -283,28 +360,26 @@ body {
     color: #ffec27;
 }
 
-.stage-title h1 {
-    margin-bottom: 12px;
-}
-
 .stage-title .lead {
     font-family: "VT323", "Courier New", monospace;
-    font-size: 24px;
-    color: #c2c3c7;
+    font-size: 25px;
     line-height: 1.3;
+    color: #c2c3c7;
 }
 
-/* títulos das secções */
+/* TÍTULOS DE SECÇÃO*/
 
 .secao-titulo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
     font-family: "Press Start 2P", "Courier New", monospace;
     font-size: 14px;
     line-height: 1.6;
     text-transform: uppercase;
+
     color: #fff1e8;
-    display: flex;
-    align-items: center;
-    gap: 10px;
 }
 
 @media (min-width: 768px) {
@@ -313,94 +388,16 @@ body {
     }
 }
 
-/* janelas */
-
-.px-window {
-    background-color: #fff1e8;
-    color: #000000;
-    box-shadow:
-        -4px 0 0 0 #000000,
-        4px 0 0 0 #000000,
-        0 -4px 0 0 #000000,
-        0 4px 0 0 #000000,
-        12px 12px 0 0 #000000;
-}
-
-.px-window-bar {
-    border-bottom: 4px solid #000000;
-}
-
-.bar-pink {
-    background-color: #ff77a8;
-    color: #000000;
-}
-
-.px-window-bar h2 {
-    font-family: "Press Start 2P", "Courier New", monospace;
-    font-size: 10px;
-    line-height: 1.6;
-    text-transform: uppercase;
-}
-
-/* pontos decorativos */
-
-.px-dot {
-    display: block;
-    width: 12px;
-    height: 12px;
-    border: 2px solid #000000;
-}
-
-.dot-yellow { background-color: #ffec27; }
-.dot-green { background-color: #00e436; }
-.dot-red { background-color: #ff004d; }
-
-/* ecrã retro */
-
-.px-screen {
-    background-color: #1d2b53;
-    color: #fff1e8;
-    border: 4px solid #000000;
-    box-shadow:
-        inset 0 0 0 4px #5f574f;
-}
+/* HISTÓRIA*/
 
 .ecra-icone {
     font-size: 72px;
 }
 
-.text-yellow {
-    color: #ffec27;
-}
-
-.text-lime {
-    color: #00e436;
-}
-
-/* cartões */
-
-.px-tile {
-    background-color: #fff1e8;
-    color: #000000;
-    box-shadow:
-        -4px 0 0 0 #000000,
-        4px 0 0 0 #000000,
-        0 -4px 0 0 #000000,
-        0 4px 0 0 #000000,
-        12px 12px 0 0 #000000;
-
-    transition: transform .15s ease;
-}
-
-.px-tile:hover {
-    transform: translateY(-4px);
-}
-
-/* ícones */
+/* POWER-UPS */
 
 .tile-icon {
     font-size: 60px;
-    display: inline-block;
 }
 
 .tile-sm {
@@ -408,12 +405,12 @@ body {
 }
 
 .tile-yellow { color: #ffec27; }
-.tile-blue { color: #29adff; }
-.tile-green { color: #00e436; }
-.tile-pink { color: #ff77a8; }
+.tile-blue   { color: #29adff; }
+.tile-green  { color: #00e436; }
+.tile-pink   { color: #ff77a8; }
 .tile-orange { color: #ffa300; }
 
-/* títulos dos cartões */
+/* TÍTULOS NOS CARTÕES*/
 
 .px-tile h3 {
     font-family: "Press Start 2P", "Courier New", monospace;
@@ -428,28 +425,23 @@ body {
     }
 }
 
-/* texto normal */
-
-.px-tile p,
-.px-window p {
-    font-family: "VT323", "Courier New", monospace;
-    font-size: 21px;
-    line-height: 1.3;
-}
-
-/* equipa */
+/* EQUIPA*/
 
 .avatar-px {
     width: 96px;
     height: 96px;
 
-    font-size: 48px;
     color: #fff1e8;
+    font-size: 48px;
 
     border: 4px solid #000000;
 
     box-shadow:
-        6px 6px 0 0 #000000;
+        -4px 0 0 0 #000000,
+        4px 0 0 0 #000000,
+        0 -4px 0 0 #000000,
+        0 4px 0 0 #000000,
+        8px 8px 0 0 #000000;
 }
 
 .avatar-red {
@@ -469,11 +461,14 @@ body {
 }
 
 .badge-lider {
+    display: inline-block;
+
     background-color: #ffec27;
     color: #000000;
 
     font-family: "Press Start 2P", "Courier New", monospace;
     font-size: 7px;
+    line-height: 1.4;
 
     padding: 6px 8px;
 
@@ -481,20 +476,25 @@ body {
         -2px 0 0 0 #000000,
         2px 0 0 0 #000000,
         0 -2px 0 0 #000000,
-        0 2px 0 0 #000000;
+        0 2px 0 0 #000000,
+        2px 2px 0 0 #000000;
 }
 
 .equipa-papel {
     color: #5f574f;
 }
 
-/* estatísticas */
+/* ESTATÍSTICAS*/
 
 .stat-number {
     font-family: "Press Start 2P", "Courier New", monospace;
     font-size: 18px;
+
     color: #ffec27;
-    text-shadow: 3px 3px 0 #000000;
+
+    text-shadow:
+        2px 2px 0 #ff004d,
+        4px 4px 0 #000000;
 }
 
 @media (min-width: 768px) {
@@ -505,8 +505,10 @@ body {
 
 /* xx==xx==xx==xx==xx== (IGOR - HERO) xx==xx==xx==xx==xx== */
 
-    
-/* ===== HERO ===== */
+/* xx==xx==xx==xx==xx== (IGOR - Atalhos) xx==xx==xx==xx==xx== */
+
+
+   
 
 
 
