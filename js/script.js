@@ -351,6 +351,60 @@ function desenharResumo() {
     document.getElementById("co-total").textContent = euros(totalCarrinho() + portes);
 }
 
+// pinta o campo de verde ou vermelho
+function marcarCampo(campo, erro) {
+    const feedback = campo.nextElementSibling; // o div .invalid-feedback
+    if (erro) {
+        campo.classList.remove("is-valid");
+        campo.classList.add("is-invalid");
+        feedback.textContent = erro;
+        return false;
+    }
+    campo.classList.remove("is-invalid");
+    campo.classList.add("is-valid");
+    feedback.textContent = "";
+    return true;
+}
+
+// verifica os tres campos
+function validarCheckout() {
+    const nome = document.getElementById("co-nome");
+    const email = document.getElementById("co-email");
+    const tel = document.getElementById("co-tel");
+
+    let erroNome = "";
+    if (nome.value.trim() === "") {
+        erroNome = "Escreve o teu nome.";
+    }
+
+    let erroEmail = "";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) {
+        erroEmail = "Escreve um email válido, por exemplo ana@mail.pt.";
+    }
+
+    let erroTel = "";
+    if (!/^9[1236]\d{7}$/.test(tel.value.replaceAll(" ", ""))) {
+        erroTel = "Escreve um telemóvel português com 9 dígitos, começado por 91, 92, 93 ou 96.";
+    }
+
+    // corre os tres para marcar todos os campos
+    const okNome = marcarCampo(nome, erroNome);
+    const okEmail = marcarCampo(email, erroEmail);
+    const okTel = marcarCampo(tel, erroTel);
+    return okNome && okEmail && okTel;
+}
+
+const formCheckout = document.getElementById("form-checkout");
+if (formCheckout) {
+    formCheckout.addEventListener("submit", function (evento) {
+        evento.preventDefault(); // a pagina nao recarrega
+        if (!validarCheckout()) {
+            return; // ha erros e o modal fica aberto
+        }
+        // passo 8d entra aqui
+    });
+}
+
 atualizarContador(); // corre em todas as paginas
 desenharCarrinho();
 
