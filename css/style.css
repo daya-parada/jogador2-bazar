@@ -141,6 +141,8 @@ body {
     /* HERO */
 
 /* ==================== (IGOR - HERO) =================== */
+/* ======================= (IGOR) ====================== */
+
 .btn-px-green {
     --bs-btn-bg: #00e436;
     --bs-btn-hover-bg: #ffec27;
@@ -148,76 +150,359 @@ body {
     --bs-btn-active-color: #fff1e8;
 }
 
+/* caixa principal */
+
 .hero-box {
     background-color: #fff1e8;
     color: #000000;
     border: 4px solid #000000;
-    box-shadow: 10px 10px 0 0 #000000;
+    box-shadow:
+        -4px 0 0 0 #000000,
+        4px 0 0 0 #000000,
+        0 -4px 0 0 #000000,
+        0 4px 0 0 #000000,
+        12px 12px 0 0 #000000;
 }
 
+/* etiqueta superior */
+
 .hero-tag {
+    display: inline-block;
     background-color: #ff004d;
     color: #fff1e8;
     font-family: "Press Start 2P", "Courier New", monospace;
-    font-size: .55rem;
-    line-height: 1.5;
-    padding: .45rem .65rem;
-    border: 2px solid #000000;
+    font-size: 8px;
+    line-height: 1.6;
     text-transform: uppercase;
+    padding: 6px 8px;
+    box-shadow:
+        -2px 0 0 0 #000000,
+        2px 0 0 0 #000000,
+        0 -2px 0 0 #000000,
+        0 2px 0 0 #000000,
+        2px 2px 0 0 #000000;
 }
+
+/* título principal */
 
 .hero-title {
     font-family: "Press Start 2P", "Courier New", monospace;
-    font-size: clamp(1.1rem, 2.4vw, 1.75rem);
-    line-height: 1.55;
+    font-size: 18px;
+    line-height: 1.6;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
     color: #000000;
 }
 
-.hero-hl-yellow {
-    background-color: #ffec27;
-    padding: 0 .25rem;
-    box-shadow: 0 -2px 0 #ffec27, 0 2px 0 #ffec27;
+@media (min-width: 768px) {
+    .hero-title {
+        font-size: 24px;
+    }
 }
 
+/* destaque amarelo */
+
+.hero-hl-yellow {
+    background-color: #ffec27;
+    padding: 0 4px;
+}
+
+/* texto */
+
 .hero-lead {
-    font-family: "Courier New", Courier, monospace;
-    font-size: 1.05rem;
-    line-height: 1.55;
+    font-family: "VT323", "Courier New", monospace;
+    font-size: 24px;
+    line-height: 1.3;
     color: #1d2b53;
     max-width: 58ch;
 }
 
+/* card lateral */
+
 .hero-card {
     background-color: #1d2b53;
     color: #fff1e8;
-    border: 3px solid #000000;
-    box-shadow: 6px 6px 0 0 #ffa300;
+    border: 0;
+    border-radius: 0;
+    box-shadow:
+        -4px 0 0 0 #000000,
+        4px 0 0 0 #000000,
+        0 -4px 0 0 #000000,
+        0 4px 0 0 #000000,
+        12px 12px 0 0 #000000;
 }
 
 .hero-card-header {
     font-family: "Press Start 2P", "Courier New", monospace;
-    font-size: .62rem;
+    font-size: 8px;
+    line-height: 1.8;
+    text-transform: uppercase;
     color: #ffec27;
-    letter-spacing: .04em;
-    border-bottom: 2px solid #5f574f;
-    padding-bottom: .6rem;
+    border-bottom: 4px solid #5f574f;
+    padding-bottom: 10px;
 }
 
 .hero-modes {
-    font-family: "Courier New", Courier, monospace;
-    font-size: .95rem;
-    line-height: 1.45;
+    font-family: "VT323", "Courier New", monospace;
+    font-size: 21px;
+    line-height: 1.3;
 }
 
 .hero-modes .bi {
-    font-size: 1.1rem;
-    margin-top: .1rem;
+    font-size: 18px;
     flex-shrink: 0;
 }
 
-.text-pink  { color: #ff77a8; }
-.text-blue  { color: #29adff; }
-.text-green { color: #00e436; }
+/* cores auxiliares */
+
+.text-pink {
+    color: #ff77a8;
+}
+
+.text-blue {
+    color: #29adff;
+}
+
+.text-green {
+    color: #00e436;
+}
+
+/* ==================== SOBRE (IGOR) ==================== */
+
+/* cabeçalho */
+
+.stage-title {
+    color: #fff1e8;
+}
+
+.stage-num {
+    font-family: "Press Start 2P", "Courier New", monospace;
+    font-size: 9px;
+    line-height: 1.8;
+    text-transform: uppercase;
+    color: #ffec27;
+}
+
+.stage-title h1 {
+    margin-bottom: 12px;
+}
+
+.stage-title .lead {
+    font-family: "VT323", "Courier New", monospace;
+    font-size: 24px;
+    color: #c2c3c7;
+    line-height: 1.3;
+}
+
+/* títulos das secções */
+
+.secao-titulo {
+    font-family: "Press Start 2P", "Courier New", monospace;
+    font-size: 14px;
+    line-height: 1.6;
+    text-transform: uppercase;
+    color: #fff1e8;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+@media (min-width: 768px) {
+    .secao-titulo {
+        font-size: 19px;
+    }
+}
+
+/* janelas */
+
+.px-window {
+    background-color: #fff1e8;
+    color: #000000;
+    box-shadow:
+        -4px 0 0 0 #000000,
+        4px 0 0 0 #000000,
+        0 -4px 0 0 #000000,
+        0 4px 0 0 #000000,
+        12px 12px 0 0 #000000;
+}
+
+.px-window-bar {
+    border-bottom: 4px solid #000000;
+}
+
+.bar-pink {
+    background-color: #ff77a8;
+    color: #000000;
+}
+
+.px-window-bar h2 {
+    font-family: "Press Start 2P", "Courier New", monospace;
+    font-size: 10px;
+    line-height: 1.6;
+    text-transform: uppercase;
+}
+
+/* pontos decorativos */
+
+.px-dot {
+    display: block;
+    width: 12px;
+    height: 12px;
+    border: 2px solid #000000;
+}
+
+.dot-yellow { background-color: #ffec27; }
+.dot-green { background-color: #00e436; }
+.dot-red { background-color: #ff004d; }
+
+/* ecrã retro */
+
+.px-screen {
+    background-color: #1d2b53;
+    color: #fff1e8;
+    border: 4px solid #000000;
+    box-shadow:
+        inset 0 0 0 4px #5f574f;
+}
+
+.ecra-icone {
+    font-size: 72px;
+}
+
+.text-yellow {
+    color: #ffec27;
+}
+
+.text-lime {
+    color: #00e436;
+}
+
+/* cartões */
+
+.px-tile {
+    background-color: #fff1e8;
+    color: #000000;
+    box-shadow:
+        -4px 0 0 0 #000000,
+        4px 0 0 0 #000000,
+        0 -4px 0 0 #000000,
+        0 4px 0 0 #000000,
+        12px 12px 0 0 #000000;
+
+    transition: transform .15s ease;
+}
+
+.px-tile:hover {
+    transform: translateY(-4px);
+}
+
+/* ícones */
+
+.tile-icon {
+    font-size: 60px;
+    display: inline-block;
+}
+
+.tile-sm {
+    font-size: 40px;
+}
+
+.tile-yellow { color: #ffec27; }
+.tile-blue { color: #29adff; }
+.tile-green { color: #00e436; }
+.tile-pink { color: #ff77a8; }
+.tile-orange { color: #ffa300; }
+
+/* títulos dos cartões */
+
+.px-tile h3 {
+    font-family: "Press Start 2P", "Courier New", monospace;
+    font-size: 10px;
+    line-height: 1.6;
+    text-transform: uppercase;
+}
+
+@media (min-width: 768px) {
+    .px-tile h3 {
+        font-size: 12px;
+    }
+}
+
+/* texto normal */
+
+.px-tile p,
+.px-window p {
+    font-family: "VT323", "Courier New", monospace;
+    font-size: 21px;
+    line-height: 1.3;
+}
+
+/* equipa */
+
+.avatar-px {
+    width: 96px;
+    height: 96px;
+
+    font-size: 48px;
+    color: #fff1e8;
+
+    border: 4px solid #000000;
+
+    box-shadow:
+        6px 6px 0 0 #000000;
+}
+
+.avatar-red {
+    background-color: #ff004d;
+}
+
+.avatar-blue {
+    background-color: #29adff;
+}
+
+.avatar-green {
+    background-color: #00e436;
+}
+
+.avatar-lilac {
+    background-color: #83769c;
+}
+
+.badge-lider {
+    background-color: #ffec27;
+    color: #000000;
+
+    font-family: "Press Start 2P", "Courier New", monospace;
+    font-size: 7px;
+
+    padding: 6px 8px;
+
+    box-shadow:
+        -2px 0 0 0 #000000,
+        2px 0 0 0 #000000,
+        0 -2px 0 0 #000000,
+        0 2px 0 0 #000000;
+}
+
+.equipa-papel {
+    color: #5f574f;
+}
+
+/* estatísticas */
+
+.stat-number {
+    font-family: "Press Start 2P", "Courier New", monospace;
+    font-size: 18px;
+    color: #ffec27;
+    text-shadow: 3px 3px 0 #000000;
+}
+
+@media (min-width: 768px) {
+    .stat-number {
+        font-size: 24px;
+    }
+}
+
 /* xx==xx==xx==xx==xx== (IGOR - HERO) xx==xx==xx==xx==xx== */
 
     
