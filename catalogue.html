@@ -189,14 +189,23 @@
 
     </main> <!-- xx==xx== FIM do main (DAYANE) xx==xx== -->
 
-    <!-- ===== footer (POSSÍVEL CONFLITO, CUIDADO AO ALTERAR!) ===== -->
 
-    <footer class="footer-px mt-5 pt-5 pb-4">
-        <div class="container">
-            <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4 text-center">
-                <div class="col">
-                    <i class="bi bi-recycle fs-1 text-success d-block mb-3" aria-hidden="true"></i>
-                    <p class="mb-0">Dê uma segunda vida aos brinquedos, livros e utilidades.</p>
+    <!-- ===== (DAYANE) carrinho lateral ===== -->
+    <aside class="offcanvas offcanvas-end offcanvas-px catalogo" tabindex="-1" id="carrinho" aria-labelledby="carrinho-titulo">
+        <div class="offcanvas-header justify-content-between gap-3 p-3">
+            <h2 class="mb-0 d-flex align-items-center gap-2" id="carrinho-titulo"><i class="bi bi-cart3" aria-hidden="true"></i> Inventário</h2>
+            <button class="btn btn-px btn-sm" type="button" data-bs-dismiss="offcanvas" aria-label="Fechar"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+        </div>
+        <div class="offcanvas-body p-4 d-flex flex-column">
+            <p id="carrinho-qtd" class="text-mini mb-2"></p>
+            
+            <!-- o script.js cria aqui as linhas do carrinho -->
+            <ul id="carrinho-lista" class="list-unstyled mb-4"></ul>
+            <div class="mt-auto">
+                <div class="d-flex justify-content-between mb-2"><span>Subtotal</span><span id="carrinho-subtotal">€0,00</span></div>
+                <div class="d-flex justify-content-between mb-3"><span>Entrega</span><span>A escolher</span></div>
+                <div class="d-flex justify-content-between align-items-center px-row pt-3 mb-4">
+                    <span class="text-mini">Total</span><span id="carrinho-total" class="price">€0,00</span>
                 </div>
                 <button id="carrinho-finalizar" class="btn btn-px btn-px-green btn-lg w-100 d-flex align-items-center justify-content-center gap-2" type="button">
                     <i class="bi bi-flag-fill" aria-hidden="true"></i> Finalizar compra
@@ -206,7 +215,7 @@
     </aside>
 
     <!-- ===== (DAYANE) modal do checkout ===== -->
-    <div class="modal fade modal-px" id="checkout" tabindex="-1" aria-labelledby="checkout-titulo" aria-hidden="true">
+    <div class="modal fade modal-px" id="checkout" tabindex="-1" role="dialog" aria-labelledby="checkout-titulo" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
             <form id="form-checkout" class="modal-content catalogo" novalidate>
                 <div class="modal-header justify-content-between gap-3 p-3">
@@ -270,7 +279,7 @@
     </div>
 
     <!-- ===== (DAYANE) carrinho ===== -->
-    <div class="modal fade modal-level" id="levelComplete" tabindex="-1" aria-labelledby="lc-titulo" aria-hidden="true">
+    <div class="modal fade modal-level" id="levelComplete" tabindex="-1" role="dialog" aria-labelledby="lc-titulo" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content catalogo text-center">
                 <div class="modal-body p-4 p-md-5">
@@ -291,6 +300,76 @@
                     <button class="btn btn-px btn-px-yellow" type="button" data-bs-dismiss="modal">Continuar a jogar</button>
                 </div>
             </div>
+        </div>
+    </div> <!-- xx==xx== FIM carrinho (DAYANE) xx==xx== -->
+
+   
+    <!-- ================== formulario de contato sidebar (JOAO) ================== -->
+
+                <!-- ===== em construcao ===== -->
+
+    <!-- xx==xx== FIM do formulario de contato sidebar (JOAO) xx==xx== -->
+
+    <!-- ========================================= footer (JOAO) ========================================= -->
+    <footer class="pixel-footer mt-4 py-3">
+        <div class="container">
+
+            <!-- Grelha de 4 colunas -->
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-2 text-center">
+
+                <div class="col">
+                    <div class="pixel-card h-100 p-2 d-flex flex-column justify-content-center align-items-center">
+                        <div class="d-flex align-items-center gap-2 mb-1">
+                            <i class="bi bi-recycle fs-4 text-success"></i>
+                            <span class="fw-bold text-uppercase small">Reutilizar</span>
+                        </div>
+                        <p class="mb-0 text-muted extra-small">Dê 2ª vida a brinquedos e livros.</p>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="pixel-card h-100 p-2 d-flex flex-column justify-content-center align-items-center">
+                        <div class="d-flex align-items-center gap-2 mb-1">
+                            <i class="bi bi-people-fill fs-4 text-warning"></i>
+                            <span class="fw-bold text-uppercase small">Comunidade</span>
+                        </div>
+                        <p class="mb-0 text-muted extra-small">Feito por e para a vizinhança.</p>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="pixel-card h-100 p-2 d-flex flex-column justify-content-center align-items-center">
+                        <div class="d-flex align-items-center gap-2 mb-1">
+                            <i class="bi bi-truck fs-4 text-info"></i>
+                            <span class="fw-bold text-uppercase small">Entregas</span>
+                        </div>
+                        <p class="mb-0 text-muted extra-small">Recolha em mão ou envio por correio.</p>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="pixel-card h-100 p-2 highlight-card d-flex flex-column justify-content-center align-items-center">
+                        <div class="d-flex align-items-center gap-2 mb-1">
+                            <i class="bi bi-controller fs-4 text-danger"></i>
+                            <span class="fw-bold text-uppercase small">Jogador 2</span>
+                        </div>
+                        <p class="mb-0 text-muted extra-small">Sem desperdício. Mais diversão!</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Linha do Copyright e Botão TOP em tamanho reduzido -->
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-center mt-3 pt-2 border-top border-2 border-dark">
+                <p class="mb-1 mb-md-0 extra-small fw-bold">
+                    © <span id="ano-atual"></span> JOGADOR 2 BAZAR · Feito com <i class="bi bi-heart-fill text-danger"></i> em Portugal.
+                </p>
+
+                <button id="btnTopo" class="btn btn-pixel btn-sm py-0 px-2 extra-small fw-bold">
+                    <i class="bi bi-arrow-up-square-fill me-1"></i> TOP
+                </button>
+            </div>
+
         </div>
     </footer> <!-- xx==xx== FIM do footer xx==xx== -->
     
