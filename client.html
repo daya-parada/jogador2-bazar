@@ -20,6 +20,7 @@
     <script src="js/customer-area/validation.js" defer></script>
     <script src="js/customer-area/session.js" defer></script>
     <script src="js/customer-area/login.js" defer></script>
+    <script src="js/customer-area/register.js" defer></script>
     <script src="js/customer-area/startup.js" defer></script>
 </head>
 
@@ -84,14 +85,21 @@
         </header>
 
         <section class="col-12 col-lg-8 order-1 order-lg-2" aria-label="A minha conta">
-            <ul class="nav nav-pills nav-px flex-wrap gap-3 mb-5" id="abasCliente" role="tablist">
-
+            <ul class="nav nav-pills nav-px flex-wrap gap-3 mb-5" id="customerTabs" role="tablist">
                 <!-- Botão Entrar -->
-                <li class="nav-item" role="presentation" data-area="publica">
+                <li class="nav-item" role="presentation" data-area="public">
                     <button class="nav-link active d-flex align-items-center gap-2" id="tab-login" data-bs-toggle="pill"
                         data-bs-target="#pane-login" type="button" role="tab" aria-controls="pane-login"
                         aria-selected="true">
                         Entrar
+                    </button>
+                </li>
+                <!-- Botão Registar -->
+                <li class="nav-item" role="presentation" data-area="public">
+                    <button class="nav-link d-flex align-items-center gap-2" id="tab-register" data-bs-toggle="pill"
+                        data-bs-target="#pane-register" type="button" role="tab" aria-controls="pane-register"
+                        aria-selected="false">
+                        Registar
                     </button>
                 </li>
             </ul>
@@ -100,9 +108,9 @@
                 <!-- ENTRAR -->
                 <div class="tab-pane fade show active" id="pane-login" role="tabpanel" aria-labelledby="tab-login"
                     tabindex="0">
-                    <section class="px-window" aria-labelledby="login-titulo">
+                    <section class="px-window" aria-labelledby="login-title">
                         <div class="px-window-bar d-flex justify-content-between align-items-center gap-2 px-3 py-2">
-                            <h2 class="h6 mb-0 d-flex align-items-center gap-2" id="login-titulo">Entrar</h2>
+                            <h2 class="h6 mb-0 d-flex align-items-center gap-2" id="login-title">Entrar</h2>
                             <span class="d-flex gap-2" aria-hidden="true">
                                 <span class="px-dot dot-yellow"></span>
                                 <span class="px-dot dot-green"></span>
@@ -128,15 +136,84 @@
                                         aria-describedby="loginPasswordError">
                                     <div class="invalid-feedback" id="loginPasswordError"></div>
                                 </div>
+                                <!-- Lembrar-me e Recuperar palavra-passe -->
                                 <div class="d-flex flex-column flex-sm-row justify-content-between gap-3 mb-4">
                                     <div class="form-check">
-                                        <input class="form-check-input" type="checkbox" id="loginLembrar">
-                                        <label class="form-check-label" for="loginLembrar">Guardar.</label>
+                                        <input class="form-check-input" type="checkbox" id="loginRemember"
+                                            aria-describedby="loginRememberError">
+                                        <label class="form-check-label" for="loginRemember">Guardar.</label>
                                     </div>
                                     <a href="faq.html">Recuperar palavra-passe.</a>
                                 </div>
                                 <button class="btn btn-px btn-px-blue btn-lg w-100" type="submit">Entrar</button>
                                 <p class="mt-3 mb-0" id="loginFeedback" role="status"></p>
+                            </form>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- REGISTAR -->
+                <div class="tab-pane fade" id="pane-register" role="tabpanel" aria-labelledby="tab-register"
+                    tabindex="0">
+                    <section class="px-window" aria-labelledby="register-title">
+                        <div
+                            class="px-window-bar bar-green d-flex justify-content-between align-items-center gap-2 px-3 py-2">
+                            <h2 class="h6 mb-0 d-flex align-items-center gap-2" id="register-title">
+                                Novo Jogador
+                            </h2>
+                            <span class="d-flex gap-2" aria-hidden="true">
+                                <span class="px-dot dot-yellow"></span>
+                                <span class="px-dot dot-green"></span>
+                                <span class="px-dot dot-red"></span>
+                            </span>
+                        </div>
+                        <div class="p-3 p-md-4">
+                            <!-- Formulário de Registo -->
+                            <form id="registerForm" novalidate>
+                                <div class="row g-4 mb-4">
+                                    <!-- Nome -->
+                                    <div class="col-12 col-md-6">
+                                        <label class="form-label" for="regName">Nome</label>
+                                        <input class="form-control" id="regName" type="text"
+                                            placeholder="Josefina Mendes" autocomplete="name"
+                                            aria-describedby="regNameError">
+                                        <div class="invalid-feedback" id="regNameError"></div>
+                                    </div>
+                                    <!-- Morada -->
+                                    <div class="col-12 col-md-6">
+                                        <label class="form-label" for="regLocation">Concelho</label>
+                                        <input class="form-control" id="regLocation" type="text" placeholder="Atães"
+                                            autocomplete="address-level2" aria-describedby="regLocationError">
+                                        <div class="invalid-feedback" id="regLocationError"></div>
+                                    </div>
+                                    <!-- Email -->
+                                    <div class="col-12 col-md-6">
+                                        <label class="form-label" for="regEmail">Email</label>
+                                        <input class="form-control" id="regEmail" type="email"
+                                            placeholder="o.seu@email.com" autocomplete="email"
+                                            aria-describedby="regEmailError">
+                                        <div class="invalid-feedback" id="regEmailError"></div>
+                                    </div>
+                                    <!-- Palavra-passe -->
+                                    <div class="col-12 col-md-6">
+                                        <label class="form-label" for="regPassword">Palavra-passe</label>
+                                        <input class="form-control" id="regPassword" type="password"
+                                            placeholder="Mínimo 8 caracteres." autocomplete="new-password"
+                                            aria-describedby="regPasswordError">
+                                        <div class="invalid-feedback" id="regPasswordError"></div>
+                                    </div>
+                                </div>
+                                <!-- Termos de Segurança -->
+                                <div class="form-check mb-4">
+                                    <input class="form-check-input" type="checkbox" id="regTerms"
+                                        aria-describedby="regTermsError">
+                                    <label class="form-check-label" for="regTerms">Aceito os termos de
+                                        segurança.
+                                    </label>
+                                    <div class="invalid-feedback" id="regTermsError"></div>
+                                </div>
+                                <button class="btn btn-px btn-px-green btn-lg w-100" type="submit">Criar Jogador</button>
+                                <p class="mt-3 mb-0" id="registerFeedback" role="status"></p>
                             </form>
                         </div>
                     </section>
