@@ -899,6 +899,77 @@ main.catalogo { color: #fff1e8; }
 
 /* ==================== (JOÃO) =================== */
     /* CSS do joão aqui */
+    /* ===== FOOTER ===== */
+
+/* Classe para texto mais compacto no footer */
+.extra-small {
+    font-size: 0.75rem;
+    line-height: 1.2;
+}
+
+.pixel-footer {
+    background-color: #f7f7f9;
+    border-top: 3px solid #000000 !important;
+}
+
+/* Cartões mais finos e proporcionais */
+.pixel-card {
+    background-color: #ffffff;
+    border: 2px solid #000000;
+    box-shadow: 3px 3px 0px #000000;
+    border-radius: 6px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.pixel-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 4px 4px 0px #000000;
+}
+
+.highlight-card {
+    background-color: #fffde6;
+}
+
+.btn-pixel {
+    background-color: #ffe600;
+    color: #000000;
+    border: 2px solid #000000;
+    box-shadow: 2px 2px 0px #000000;
+    border-radius: 4px;
+}
+
+/* ==========================================================================
+   2. BOTÃO FLUTUANTE & MODAL DO FORMULÁRIO DE CONTACTO
+   ========================================================================== */
+
+/* Sombras quadradas estilo retro para a caixa do modal */
+.shadow-pixel {
+    box-shadow: 6px 6px 0px #1a1a1a !important;
+}
+
+/* Efeito de hover no botão de enviar */
+.shadow-pixel-btn:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 4px 4px 0px #1a1a1a;
+}
+
+/* Garante que o botão flutuante fica sempre visível no canto direito */
+.position-fixed.top-50.end-0 {
+    z-index: 1050;
+}
+
+/* Personalização e foco dos campos do formulário de contacto */
+#formContacto .form-control,
+#formContacto .form-select {
+    border-radius: 6px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#formContacto .form-control:focus,
+#formContacto .form-select:focus {
+    border-color: #1a1a1a;
+    box-shadow: 0 0 0 0.25rem rgba(26, 26, 26, 0.15);
+}
 /* xx==xx==xx==xx==xx== (JOÃO) xx==xx==xx==xx==xx== */
 
 
