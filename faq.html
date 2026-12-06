@@ -54,13 +54,471 @@
     </header> <!-- xx==xx== FIM do header xx==xx== -->
 
     <!-- ===== main (IGOR) ===== -->
-    <main class="container py-5 flex-grow-1 catalogo">
-        
-        <header class="mb-4 mb-md-5">
-            <h1 class="mb-2">Perguntas Frequentes</h1>
-        </header>
 
-    </main> <!-- xx==xx== FIM do main (IGOR) xx==xx== -->
+        <main class="container py-5 flex-grow-1">
+
+<header class="stage-title mb-4 mb-md-5">
+
+    <h1 class="mb-2">
+        Perguntas Frequentes
+    </h1>
+
+    <p class="lead mb-0">
+        As respostas mais rápidas para continuar a jogar.
+    </p>
+
+</header>
+        <p class="lead mb-0">
+            As respostas mais rápidas para continuar a jogar.
+        </p>
+        
+        <!-- Botões FAQ -->
+            <div class="row g-4 g-lg-5">
+        <section class="col-12 col-lg-8" aria-label="Perguntas frequentes">
+            <ul class="nav nav-pills nav-px flex-wrap gap-3 mb-5" id="faq-tabs" role="tablist">
+
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link d-flex align-items-center gap-2 active"
+                            id="tab-comprar"
+                            type="button"
+                            role="tab"
+                            data-bs-toggle="tab"
+                            data-bs-target="#painel-comprar"
+                            aria-controls="painel-comprar"
+                            aria-selected="true">
+
+                        <i class="bi bi-cart3" aria-hidden="true"></i>
+                        Comprar
+
+                    </button>
+                </li>
+
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link d-flex align-items-center gap-2"
+                            id="tab-vender"
+                            type="button"
+                            role="tab"
+                            data-bs-toggle="tab"
+                            data-bs-target="#painel-vender"
+                            aria-controls="painel-vender"
+                            aria-selected="false">
+
+                        <i class="bi bi-plus-square" aria-hidden="true"></i>
+                        Vender
+
+                    </button>
+                </li>
+
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link d-flex align-items-center gap-2"
+                            id="tab-conta"
+                            type="button"
+                            role="tab"
+                            data-bs-toggle="tab"
+                            data-bs-target="#painel-conta"
+                            aria-controls="painel-conta"
+                            aria-selected="false">
+
+                        <i class="bi bi-person-square" aria-hidden="true"></i>
+                        Conta
+
+                    </button>
+                </li>
+
+            </ul>
+
+            <div class="tab-content">
+
+
+
+                
+                <!-- perguntas existentes -->
+                 
+               <!-- COMPRAR -->
+
+<div class="tab-pane fade show active"
+     id="painel-comprar"
+     role="tabpanel"
+     aria-labelledby="tab-comprar">
+
+    <div class="accordion accordion-px" id="acc-comprar">
+
+        <!-- FAQ 1 -->
+
+        <div class="accordion-item mb-4">
+
+            <h3 class="accordion-header">
+
+                <button class="accordion-button collapsed gap-3"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#faq1"
+                        aria-expanded="false"
+                        aria-controls="faq1">
+
+                    <i class="bi bi-question-square-fill text-red" aria-hidden="true"></i>
+                    Preciso de conta para comprar?
+
+                </button>
+
+            </h3>
+
+            <div id="faq1"
+                 class="accordion-collapse collapse"
+                 data-bs-parent="#acc-comprar">
+
+                <div class="accordion-body">
+                    Pode explorar o catálogo sem conta, mas para finalizar
+                    uma compra pedimos um registo rápido. Assim o vendedor
+                    sabe com quem fala.
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- FAQ 2 -->
+
+        <div class="accordion-item mb-4">
+
+            <h3 class="accordion-header">
+
+                <button class="accordion-button collapsed gap-3"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#faq2"
+                        aria-expanded="false"
+                        aria-controls="faq2">
+
+                    <i class="bi bi-question-square-fill text-red" aria-hidden="true"></i>
+                    Como pago os itens?
+
+                </button>
+
+            </h3>
+
+            <div id="faq2"
+                 class="accordion-collapse collapse"
+                 data-bs-parent="#acc-comprar">
+
+                <div class="accordion-body">
+                    O pagamento é combinado diretamente com o vendedor
+                    (MB Way, transferência ou em mão). O Jogador 2 Bazar
+                    não guarda dados de pagamento.
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- FAQ 3 -->
+
+        <div class="accordion-item mb-4">
+
+            <h3 class="accordion-header">
+
+                <button class="accordion-button collapsed gap-3"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#faq3"
+                        aria-expanded="false"
+                        aria-controls="faq3">
+
+                    <i class="bi bi-question-square-fill text-red" aria-hidden="true"></i>
+                    Posso devolver um item?
+                </button>
+
+            </h3>
+
+            <div id="faq3"
+                 class="accordion-collapse collapse"
+                 data-bs-parent="#acc-comprar">
+
+                <div class="accordion-body">
+
+                    Se o item não corresponder à descrição,
+                    tem 48 horas para abrir uma reclamação
+                    na Área do Cliente.
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+                <!-- VENDER -->
+<!-- perguntas existentes -->
+
+<div class="tab-pane fade"
+     id="painel-vender"
+     role="tabpanel"
+     aria-labelledby="tab-vender">
+
+    <div class="accordion accordion-px" id="acc-vender">
+
+        <div class="accordion-item mb-4">
+
+            <h3 class="accordion-header">
+
+                <button class="accordion-button collapsed gap-3"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#faq4"
+                        aria-expanded="false"
+                        aria-controls="faq4">
+
+                    <i class="bi bi-question-square-fill text-red"></i>
+                    O que posso vender?
+
+                </button>
+
+            </h3>
+
+            <div id="faq4"
+                 class="accordion-collapse collapse"
+                 data-bs-parent="#acc-vender">
+
+                <div class="accordion-body">
+                    Livros, brinquedos e utilidades para crianças em bom estado.
+                    Consulte as regras de segurança na página
+                    <a href="info.html">Info</a>.
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="accordion-item mb-4">
+
+            <h3 class="accordion-header">
+
+                <button class="accordion-button collapsed gap-3"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#faq5"
+                        aria-expanded="false"
+                        aria-controls="faq5">
+
+                    <i class="bi bi-question-square-fill text-red"></i>
+                    Quanto custa vender?
+
+                </button>
+
+            </h3>
+
+            <div id="faq5"
+                 class="accordion-collapse collapse"
+                 data-bs-parent="#acc-vender">
+
+                <div class="accordion-body">
+                    Nada!
+                    Durante 2026 a comissão é de 0%.
+                    O valor da venda é todo seu.
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="accordion-item mb-4">
+
+            <h3 class="accordion-header">
+
+                <button class="accordion-button collapsed gap-3"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#faq6"
+                        aria-expanded="false"
+                        aria-controls="faq6">
+
+                    <i class="bi bi-question-square-fill text-red"></i>
+                    Como defino o preço?
+
+                </button>
+
+            </h3>
+
+            <div id="faq6"
+                 class="accordion-collapse collapse"
+                 data-bs-parent="#acc-vender">
+
+                <div class="accordion-body">
+                    Sugerimos entre 30% e 50% do preço de novo,
+                    conforme o estado.
+                    Itens bem fotografados vendem mais depressa.
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+<!-- perguntas existentes -->
+                       <!-- CONTA -->
+
+        <div class="tab-pane fade"
+             id="painel-conta"
+             role="tabpanel"
+             aria-labelledby="tab-conta">
+
+            <div class="accordion accordion-px" id="acc-conta">
+
+                <div class="accordion-item mb-4">
+
+                    <h3 class="accordion-header">
+
+                        <button class="accordion-button collapsed gap-3"
+                                type="button"
+                                data-bs-toggle="collapse"
+                                data-bs-target="#faq7"
+                                aria-expanded="false"
+                                aria-controls="faq7">
+
+                            <i class="bi bi-question-square-fill text-red"></i>
+
+                            Esqueci-me da palavra-passe.
+
+                        </button>
+
+                    </h3>
+
+                    <div id="faq7"
+                         class="accordion-collapse collapse"
+                         data-bs-parent="#acc-conta">
+
+                        <div class="accordion-body">
+
+                            Na página Área do Cliente clique em
+                            "Esqueci-me da palavra-passe"
+                            e enviamos um link para o seu email.
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="accordion-item mb-4">
+
+                    <h3 class="accordion-header">
+
+                        <button class="accordion-button collapsed gap-3"
+                                type="button"
+                                data-bs-toggle="collapse"
+                                data-bs-target="#faq8"
+                                aria-expanded="false"
+                                aria-controls="#faq8">
+
+                            <i class="bi bi-question-square-fill text-red"></i>
+
+                            Os meus dados estão seguros?
+
+                        </button>
+
+                    </h3>
+
+                    <div id="faq8"
+                         class="accordion-collapse collapse"
+                         data-bs-parent="#acc-conta">
+
+                        <div class="accordion-body">
+
+                            Sim. Só partilhamos o seu nome e zona com quem compra
+                            ou vende consigo. Pode apagar a conta a qualquer momento.
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>      <!-- FAQ -->
+
+<!-- HELP DESK -->
+
+<aside class="col-12 col-lg-4">
+
+    <section class="px-window faq-helpdesk" aria-labelledby="helpdesk-titulo">
+
+        <div class="px-window-bar bar-blue d-flex justify-content-between align-items-center gap-2 px-3 py-2">
+
+            <h2 class="font-pixel text-mini mb-0 d-flex align-items-center gap-2"
+                id="helpdesk-titulo">
+
+                <i class="bi bi-chat-dots-fill"></i>
+
+                Help Desk
+
+            </h2>
+
+            <span class="d-flex gap-2">
+
+                <span class="px-dot dot-yellow"></span>
+                <span class="px-dot dot-green"></span>
+                <span class="px-dot dot-red"></span>
+
+            </span>
+
+        </div>
+
+        <div class="p-3 p-md-4">
+
+            <div class="px-screen helpdesk-screen p-3 mb-4">
+
+                <p class="mb-2">
+                    &gt; Olá jogador!
+                </p>
+
+                <p class="mb-2">
+                    &gt; Não encontraste a resposta?
+                </p>
+
+                <p class="mb-2">
+                    &gt; Consulta as FAQs acima.
+                </p>
+
+                <p class="mb-0">
+                    &gt; A nossa equipa responde em menos de 24 horas.
+                </p>
+
+            </div>
+
+            <a href="mailto:jogador2bazar@pixelbau.pt"
+               class="btn btn-px btn-px-blue w-100 d-flex align-items-center justify-content-center gap-2">
+
+                <i class="bi bi-envelope-fill"></i>
+
+                Enviar mensagem
+
+            </a>
+
+        </div>
+
+    </section>
+
+</aside>
+
+</div>        <!-- row -->
+
+</main>
+    <!-- xx==xx== FIM do main (IGOR) xx==xx== -->
 
 
     <!-- ================== painel modal do carrinho (DAYANE) ================== -->

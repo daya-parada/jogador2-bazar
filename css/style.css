@@ -830,7 +830,20 @@ main.catalogo { color: #fff1e8; }
 .info-entrega .tile-icon {
     font-size: 30px;
     line-height: 1;
-    text-shadow: 3px 3px 0 #000000;
+    /*text-shadow: 3px 3px 0 #000000;*/
+}
+
+/* Cores dos ícones de entrega */
+.hand-icon {
+    color: #55d85a; /* verde */
+}
+
+.mail-icon {
+    color: #f0a52b; /* laranja */
+}
+
+.transport-icon {
+    color: #4c9aff; /* azul */
 }
 
 .info-entrega h3 {
@@ -878,6 +891,185 @@ main.catalogo { color: #fff1e8; }
 
 .text-lime {
     color: #00e436;
+}
+
+
+
+/* ==================== FAQ ==================== */
+
+/* Cabeçalho */
+
+.stage-title {
+    color: #fff1e8;
+}
+
+.stage-title .lead {
+    font-family: "VT323", "Courier New", monospace;
+    font-size: 25px;
+    line-height: 1.3;
+    color: #c2c3c7;
+}
+
+/* Tabs */
+
+.nav-px .nav-link {
+    background-color: #fff1e8;
+    color: #000000;
+
+    font-family: "Press Start 2P", "Courier New", monospace;
+    font-size: 9px;
+    line-height: 1.6;
+    text-transform: uppercase;
+
+    border: 0;
+
+    box-shadow:
+        -3px 0 0 0 #000000,
+        3px 0 0 0 #000000,
+        0 -3px 0 0 #000000,
+        0 3px 0 0 #000000,
+        6px 6px 0 0 #000000;
+}
+
+.nav-px .nav-link:hover {
+    background-color: #ffec27;
+    color: #000000;
+}
+
+.nav-px .nav-link.active {
+    background-color: #29adff;
+    color: #000000;
+}
+
+.nav-px .nav-link .bi {
+    font-size: 14px;
+}
+
+/* Accordion */
+
+/* ==================== Accordion ==================== */
+
+.accordion-px {
+    --bs-accordion-bg: #fff1e8;
+    --bs-accordion-color: #000000;
+    --bs-accordion-border-width: 0;
+    --bs-accordion-btn-bg: #fff1e8;
+    --bs-accordion-btn-color: #000000;
+    --bs-accordion-active-bg: #ffec27;
+    --bs-accordion-active-color: #000000;
+    --bs-accordion-btn-focus-box-shadow: none;
+}
+
+.accordion-px .accordion-item {
+    border: 0;
+    background-color: #fff1e8;
+
+    box-shadow:
+        -4px 0 0 0 #000000,
+        4px 0 0 0 #000000,
+        0 -4px 0 0 #000000,
+        0 4px 0 0 #000000,
+        12px 12px 0 0 #000000;
+
+    margin-bottom: 28px;
+}
+
+.accordion-px .accordion-button {
+    min-height: 90px;
+
+    background-color: #fff1e8;
+
+    font-family: "Press Start 2P", "Courier New", monospace;
+    font-size: 9px;
+    line-height: 1.8;
+    text-transform: uppercase;
+}
+
+.accordion-px .accordion-button:not(.collapsed) {
+
+    background-color: #ffec27;
+    color: #000000;
+
+}
+
+.accordion-px .accordion-button .bi {
+    color: #ff004d;
+}
+
+.accordion-px .accordion-collapse {
+    background-color: #fff1e8;
+}
+
+.accordion-px .accordion-body {
+
+    background-color: #fff1e8;
+    color: #000000;
+
+    font-family: "VT323", "Courier New", monospace;
+    font-size: 24px;
+    line-height: 1.5;
+
+    padding: 2rem;
+}
+
+.accordion-px .accordion-button:focus-visible {
+    outline: 2px dashed #29adff;
+    outline-offset: -6px;
+}
+
+.nav-px .nav-link {
+    min-width: 180px;
+}
+
+/* Ícones das perguntas */
+
+.text-red {
+    color: #ff004d;
+}
+
+/* Barras coloridas */
+
+.bar-blue {
+    background-color: #29adff;
+    color: #000000;
+}
+
+.bar-red {
+    background-color: #ff004d;
+    color: #fff1e8;
+}
+
+
+
+/* ======================= Help Desk ====================== */
+
+.faq-helpdesk {
+    position: sticky;
+    top: 140px;
+}
+
+.helpdesk-screen {
+    min-height: 320px;
+}
+
+.helpdesk-screen p {
+    font-family: "VT323", "Courier New", monospace;
+    font-size: 26px;
+    line-height: 1.6;
+}
+
+.helpdesk-screen p:last-child {
+    margin-bottom: 0;
+}
+
+@media (min-width: 992px) {
+
+    .faq-helpdesk {
+        position: sticky;
+        top: 140px;
+        width: 100%;
+    }
+
 }
 
 /* xx==xx==xx==xx==xx== (IGOR - HERO) xx==xx==xx==xx==xx== */
