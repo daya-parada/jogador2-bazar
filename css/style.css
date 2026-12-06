@@ -589,6 +589,7 @@ main.catalogo { color: #fff1e8; }
     text-transform: uppercase;
     overflow-wrap: anywhere;
     color: #000000;
+    text-shadow: none; /* tira a sombra do h1 geral */
 }
 
 @media (min-width: 768px) {
@@ -655,6 +656,11 @@ main.catalogo { color: #fff1e8; }
     line-height: 1.8;
     text-transform: uppercase;
     color: #ffec27;
+}
+
+/* nos cartoes claros o amarelo nao se le */
+.px-tile .stage-num {
+    color: #7e2553;
 }
 
 .stage-title .lead {
