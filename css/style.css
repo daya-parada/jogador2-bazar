@@ -16,13 +16,37 @@
   pink: #ff77a8;
   peach: #ffccaa; */
 
-/* ===== (POSSÍVEL CONFLITO, CUIDADO AO ALTERAR!) ===== */
-body { 
+/* ===== (CSS GLOBAL - POSSÍVEL CONFLITO, CUIDADO AO ALTERAR!) ===== */
+/* barra de scroll sempre visivel, assim as paginas curtas e as longas
+   tem a mesma largura e o site não "salta" ao mudar de pagina */
+html {
+    overflow-y: scroll;
+}
+
+body {
     background-color: #1d2b53;
     background-image:
         linear-gradient(#000000 2px, transparent 2px),
         linear-gradient(90deg, #000000 2px, transparent 2px);
     background-size: 32px 32px;
+}
+
+/* titulo principal */
+h1 {
+    font-family: "Press Start 2P", "Courier New", monospace;
+    font-size: 17px;
+    line-height: 1.6;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+    color: #ffffff;
+    text-shadow:
+        2px 2px 0 #4c072b,
+        3px 3px 0 #ff004d,
+        5px 5px 0 #29adff,
+        8px 8px 0 #000000;
+}
+@media (min-width: 768px) {
+    h1 { font-size: 28px; }
 }
 
 /* HUD (barra preta do topo) */
@@ -40,25 +64,31 @@ body {
  /* navbar */
 .navbar-px {
     background-color: #fff1e8;
-    border-bottom: 4px solid #000000;
     box-shadow:
-        0 4px 0 0 #ff004d,
-        0 8px 0 0 #ffa300,
-        0 12px 0 0 #ffec27,
-        0 16px 0 0 #00e436,
-        0 20px 0 0 #29adff;
+        0 2px 0 0 #5f574f,
+        0 6px 0 0 #ff004d,
+        0 8px 0 0 #29adff,
+        0 12px 0 0 #000000;
 }
+/* logo */
 .navbar-px .navbar-brand img {
-    height: 28px;
-    width: auto;
-    max-width: 50vw;
+    width: 200px;
+    height: auto; /* para nao deformar */
+}
+/* abaixo de 768px (tablet) */
+@media (max-width: 767px) {
+    .navbar-px .navbar-brand img { width: 200px; }
+}
+/* acima de 768px (tablet) */
+@media (min-width: 768px) {
+    .navbar-px .navbar-brand img { width: 300px; }
 }
 .navbar-px .nav-link {
     color: #000000;
     font-family: "Press Start 2P", "Courier New", monospace;
-    font-size: .58rem;
+    font-size: 9px;
     text-transform: uppercase;
-    padding: .8rem .75rem;
+    padding: 13px 12px;
 }
 .navbar-px .nav-link:hover,
 .navbar-px .nav-link:focus { background-color: #ffec27; color: #000000; }
@@ -66,8 +96,8 @@ body {
 .navbar-px .navbar-toggler {
     background-color: #ffec27;
     color: #000000;
-    font-size: 1.4rem;
-    padding: .2rem .55rem;
+    font-size: 22px;
+    padding: 3px 9px;
 }
 
 .form-px {
@@ -76,22 +106,39 @@ body {
 }
 
 
-/* bordas especiais: contorno preto com cantos "cortados" + sombra em degrau */
-.btn-px, .btn-px:hover, .btn-px:focus-visible,
-.navbar-px .navbar-toggler, .navbar-px .navbar-toggler:focus {
-    --px: 4px;
-    --drop: 8px;
+/* bordas pixel com contorno preto e sombra em degrau */
+/* as 4 primeiras sombras sao o contorno (esquerda, direita, cima, baixo); o último é a sombra degrau */
+.btn-px, .btn-px:hover, .btn-px:focus-visible {
     border: 0;
     border-radius: 0;
     box-shadow:
-        calc(var(--px) * -1) 0 0 0 #000000,
-        var(--px) 0 0 0 #000000,
-        0 calc(var(--px) * -1) 0 0 #000000,
-        0 var(--px) 0 0 #000000,
-        var(--drop) var(--drop) 0 0 #000000;
+        -4px 0 0 0 #000000,
+        4px 0 0 0 #000000,
+        0 -4px 0 0 #000000,
+        0 4px 0 0 #000000,
+        8px 8px 0 0 #000000;
 }
-.navbar-px .navbar-toggler, .navbar-px .navbar-toggler:focus { --px: 3px; --drop: 6px; }
-.btn-px:active { --drop: 4px; transform: translate(4px, 4px); }
+/* menu hamburguer */
+.navbar-px .navbar-toggler, .navbar-px .navbar-toggler:focus {
+    border: 0;
+    border-radius: 0;
+    box-shadow:
+        -3px 0 0 0 #000000,
+        3px 0 0 0 #000000,
+        0 -3px 0 0 #000000,
+        0 3px 0 0 #000000,
+        6px 6px 0 0 #000000;
+}
+/* botao */
+.btn-px:active {
+    box-shadow:
+        -4px 0 0 0 #000000,
+        4px 0 0 0 #000000,
+        0 -4px 0 0 #000000,
+        0 4px 0 0 #000000,
+        4px 4px 0 0 #000000;
+    transform: translate(4px, 4px);
+}
 .btn-px:focus-visible, .navbar-px .navbar-toggler:focus-visible {
     outline: 2px dashed #ffec27;
     outline-offset: 8px;
@@ -100,10 +147,10 @@ body {
 /* botoes */
 .btn-px {
     --bs-btn-font-family: "Press Start 2P", "Courier New", monospace;
-    --bs-btn-font-size: .62rem;
+    --bs-btn-font-size: 10px;
     --bs-btn-line-height: 1.5;
-    --bs-btn-padding-x: 1rem;
-    --bs-btn-padding-y: .8rem;
+    --bs-btn-padding-x: 16px;
+    --bs-btn-padding-y: 13px;
     --bs-btn-bg: #fff1e8;
     --bs-btn-color: #000000;
     --bs-btn-hover-bg: #ffec27;
@@ -113,27 +160,283 @@ body {
     text-transform: uppercase;
     transition: none;
 }
-.btn-px.btn-sm { --bs-btn-font-size: .52rem; --bs-btn-padding-x: .7rem; --bs-btn-padding-y: .6rem; }
-.btn-px .bi { font-size: 1rem; line-height: 1; vertical-align: -.15em; }
-.btn-px.btn-sm .bi { font-size: .9rem; }
+.btn-px.btn-sm { --bs-btn-font-size: 8px; --bs-btn-padding-x: 11px; --bs-btn-padding-y: 10px; }
+.btn-px .bi { font-size: 16px; line-height: 1; vertical-align: -2px; }
+.btn-px.btn-sm .bi { font-size: 14px; }
 
 .btn-px-blue   { --bs-btn-bg: #29adff; --bs-btn-active-bg: #1d2b53; --bs-btn-active-color: #fff1e8; }
 .btn-px-yellow { --bs-btn-bg: #ffec27; --bs-btn-hover-bg: #ffa300; --bs-btn-active-bg: #ab5236; --bs-btn-active-color: #fff1e8; }
-
+/* xx==xx==xx==xx==xx== (CSS GLOBAL - POSSÍVEL CONFLITO, CUIDADO AO ALTERAR!) xx==xx==xx==xx==xx==  */
 
 
 /* ==================== (DAYANE) =================== */
-/* Contador do carrinho */
+/* contador do carrinho */
 .px-count {
     background-color: #ff004d;
     color: #fff1e8;
     font-family: "Press Start 2P", "Courier New", monospace;
-    font-size: .5rem;
-    padding: .3rem .4rem;
+    font-size: 8px;
+    padding: 5px 6px;
     box-shadow: 0 0 0 2px #000000;
 }
-/* xx==xx==xx==xx==xx== (DAYANE) xx==xx==xx==xx==xx== */
+/* contador some quando o carrinho esta vazio */
+.px-count:empty { display: none; }
 
+/* ----- catalogo:----- */
+.catalogo {
+    font-family: "VT323", "Courier New", monospace;
+    font-size: 21px;
+    line-height: 1.3;
+}
+
+main.catalogo { color: #fff1e8; }
+
+/* campos de texto e selects javascript */
+.catalogo .form-control, .catalogo .form-select {
+    background-color: #fff1e8;
+    color: #000000;
+    border: 0;
+    border-radius: 0;
+    transition: none;
+    box-shadow:
+        -4px 0 0 0 #000000,
+        4px 0 0 0 #000000,
+        0 -4px 0 0 #000000,
+        0 4px 0 0 #000000,
+        12px 12px 0 0 #000000;
+}
+/* hover faz o contorno ficar azul */
+.catalogo .form-control:focus, .catalogo .form-select:focus {
+    background-color: #fff1e8;
+    color: #000000;
+    box-shadow:
+        -4px 0 0 0 #29adff,
+        4px 0 0 0 #29adff,
+        0 -4px 0 0 #29adff,
+        0 4px 0 0 #29adff,
+        12px 12px 0 0 #000000;
+}
+.catalogo .form-control::placeholder { color: #5f574f; }
+
+/* botao de categoria escolhida (o JS põe/tira a classe "active") */
+.catalogo .cat-btn.active {
+    background-color: #ff004d;
+    color: #fff1e8;
+}
+.catalogo .cat-btn.active:hover { background-color: #ff77a8; }
+
+/* botao "filtros" (apenas em ecrã pequeno) */
+.catalogo .btn-filtros {
+    background-color: #1d2b53;
+    color: #fff1e8;
+}
+.catalogo .btn-filtros:hover { background-color: #83769c; color: #fff1e8; }
+.catalogo .btn-filtros:active { background-color: #000000; color: #ffec27; }
+
+/* menu dos filtros */
+.catalogo .px-window {
+    background-color: #fff1e8;
+    color: #000000;
+    box-shadow:
+        -4px 0 0 0 #000000,
+        4px 0 0 0 #000000,
+        0 -4px 0 0 #000000,
+        0 4px 0 0 #000000,
+        12px 12px 0 0 #000000;
+}
+/* barra de titulo do menu de filtros */
+.catalogo .px-window-bar {
+    background-color: #ffec27;
+    color: #000000;
+    border-bottom: 4px solid #000000;
+}
+.catalogo .filtro-conta { color: #5f574f; }
+.catalogo .stars .bi { color: #ffa300; }
+
+/* checkbox */
+.catalogo .form-check-input {
+    background-color: #fff1e8;
+    border: 3px solid #000000;
+    border-radius: 0;
+}
+.catalogo .form-check-input:checked {
+    background-color: #ff004d;
+    border-color: #000000;
+}
+.catalogo .form-check-input:focus {
+    box-shadow: none;
+    outline: 2px dashed #29adff;
+    outline-offset: 2px;
+}
+
+/* slider do preço: (-webkit- é para o chrome/Edge, -moz- é para o firefox) */
+.catalogo .form-range::-webkit-slider-runnable-track {
+    background-color: #c2c3c7;
+    border-radius: 0;
+    box-shadow: 0 0 0 3px #000000;
+}
+.catalogo .form-range::-moz-range-track {
+    background-color: #c2c3c7;
+    border-radius: 0;
+    box-shadow: 0 0 0 3px #000000;
+}
+.catalogo .form-range::-webkit-slider-thumb,
+.catalogo .form-range::-webkit-slider-thumb:active {
+    background-color: #ff004d;
+    border-radius: 0;
+    box-shadow: 0 0 0 3px #000000;
+}
+.catalogo .form-range::-moz-range-thumb,
+.catalogo .form-range::-moz-range-thumb:active {
+    background-color: #ff004d;
+    border: 0;
+    border-radius: 0;
+    box-shadow: 0 0 0 3px #000000;
+}
+.catalogo .form-range:focus::-webkit-slider-thumb { box-shadow: 0 0 0 3px #000000, 0 0 0 6px #29adff; }
+.catalogo .form-range:focus::-moz-range-thumb { box-shadow: 0 0 0 3px #000000, 0 0 0 6px #29adff; }
+.catalogo h2, .catalogo h3, .catalogo .font-pixel {
+    font-family: "Press Start 2P", "Courier New", monospace;
+    line-height: 1.6;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+}
+/* titulos */
+.catalogo h2 { font-size: 14px; }
+.catalogo h3 { font-size: 12px; }
+
+/* (tablet e pc) */
+@media (min-width: 768px) {
+    .catalogo h2 { font-size: 19px; }
+    .catalogo h3 { font-size: 14px; }
+}
+.catalogo .text-mini {
+    font-family: "Press Start 2P", "Courier New", monospace;
+    font-size: 9px;
+    line-height: 1.8;
+    text-transform: uppercase;
+}
+.catalogo .lead { font-size: 25px; }
+.catalogo .form-control, .catalogo .form-select {
+    font-family: "VT323", "Courier New", monospace;
+    font-size: 21px;
+    line-height: 1.2;
+}
+.catalogo .form-label {
+    font-family: "Press Start 2P", "Courier New", monospace;
+    font-size: 8px;
+    line-height: 1.8;
+    text-transform: uppercase;
+}
+.catalogo .stars .bi { font-size: 14px; }
+
+/* carrinho*/
+.catalogo .price {
+    font-family: "Press Start 2P", "Courier New", monospace;
+    font-size: 13px;
+}
+.catalogo .product-meta { font-size: 18px; }
+.catalogo .lc-title { font-size: 16px; }
+.catalogo .lc-trophy { font-size: 72px; }
+@media (min-width: 768px) {
+    .catalogo .lc-title { font-size: 26px; }
+    .catalogo .lc-trophy { font-size: 104px; }
+}
+.catalogo .lc-value {
+    font-family: "Press Start 2P", "Courier New", monospace;
+    font-size: 10px;
+}
+
+/* ----- cartao do produto ----- */
+.catalogo .card-px {
+    background-color: #fff1e8;
+    color: #000000;
+    border: 0;
+    border-radius: 0;
+    box-shadow:
+        -4px 0 0 0 #000000,
+        4px 0 0 0 #000000,
+        0 -4px 0 0 #000000,
+        0 4px 0 0 #000000,
+        12px 12px 0 0 #000000;
+}
+.catalogo .card-px .card-title { font-size: 10px; }
+
+/* fundo colorido da imagem do produto */
+.catalogo .product-art { border-bottom: 4px solid #000000; }
+/* sombra da imagem png */
+.catalogo .product-img { filter: drop-shadow(4px 4px 10px #000000); }
+/* cores de fundo dos cartoes e do carrinho */
+.catalogo .art-yellow { background-color: #ffec27; color: #ffa300; }
+.catalogo .art-blue   { background-color: #29adff; color: #fff1e8; }
+.catalogo .art-pink   { background-color: #ff77a8; color: #fff1e8; }
+.catalogo .art-green  { background-color: #00e436; color: #008751; }
+.catalogo .art-orange { background-color: #ffa300; color: #ffec27; }
+.catalogo .art-lilac  { background-color: #83769c; color: #ffccaa; }
+.catalogo .art-peach  { background-color: #ffccaa; color: #ff004d; }
+
+/* etiquetas de categoria e novidade */
+.catalogo .px-badge {
+    display: inline-block;
+    background-color: #ffec27;
+    color: #000000;
+    font-family: "Press Start 2P", "Courier New", monospace;
+    font-size: 7px;
+    line-height: 1.4;
+    text-transform: uppercase;
+    padding: 6px 8px;
+    box-shadow:
+        -2px 0 0 0 #000000,
+        2px 0 0 0 #000000,
+        0 -2px 0 0 #000000,
+        0 2px 0 0 #000000,
+        2px 2px 0 0 #000000;
+}
+.catalogo .badge-livro     { background-color: #29adff; }
+.catalogo .badge-brinquedo { background-color: #ff77a8; }
+.catalogo .badge-util      { background-color: #00e436; }
+.catalogo .badge-novo      { background-color: #ff004d; color: #fff1e8; }
+
+/* precos */
+.catalogo .price { color: #ff004d; }
+.catalogo .price-old {
+    color: #5f574f;
+    font-size: 17px;
+    text-decoration: line-through;
+}
+.catalogo .product-meta { color: #5f574f; }
+
+/* botao cinzento quando o produto ja esta no carrinho */
+.catalogo .btn-px.no-carrinho,
+.catalogo .btn-px.no-carrinho:hover { background-color: #c2c3c7; color: #000000; }
+
+/* ----- nada encontrado ----- */
+.catalogo .catalogo-vazio {
+    background-color: #000000;
+    color: #fff1e8;
+    border: 4px solid #5f574f;
+}
+.catalogo .catalogo-vazio > .bi { font-size: 48px; color: #ffec27; } /* so o icone grande */
+.catalogo .catalogo-vazio .text-mini { color: #ffec27; }
+
+/* ----- paginacao ----- */
+.catalogo .page-px .page-link {
+    background-color: #fff1e8;
+    color: #000000;
+    border: 0;
+    border-radius: 0;
+    font-family: "Press Start 2P", "Courier New", monospace;
+    font-size: 9px;
+    box-shadow:
+        -3px 0 0 0 #000000,
+        3px 0 0 0 #000000,
+        0 -3px 0 0 #000000,
+        0 3px 0 0 #000000,
+        6px 6px 0 0 #000000;
+}
+.catalogo .page-px .page-link:hover { background-color: #ffec27; }
+.catalogo .page-px .active > .page-link { background-color: #ff004d; color: #fff1e8; }
+.catalogo .page-px .disabled > .page-link { background-color: #c2c3c7; color: #5f574f; }
 
 /* ==================== (IGOR) =================== */
     /* CSS do igor aqui */
@@ -216,7 +519,36 @@ body {
 
 
 
-    /* HERO */
+/* ----- carrinho lateral ----- */
+.offcanvas.offcanvas-px {
+    background-color: #fff1e8;
+    color: #000000;
+    border: 0;
+    box-shadow:
+        -4px 0 0 0 #000000,
+        -12px 0 0 0 #1d2b53;
+}
+.offcanvas-px .offcanvas-header {
+    background-color: #ffec27;
+    border-bottom: 4px solid #000000;
+}
+/* miniatura do produto no carrinho */
+.catalogo .px-thumb {
+    width: 48px;
+    height: 48px;
+    font-size: 26px;
+    box-shadow: 0 0 0 3px #000000;
+    text-shadow: 2px 2px 0 #000000;
+}
+/* botao do lixo */
+.catalogo .icon-link-px {
+    background: none;
+    border: 0;
+    color: #000000;
+    font-size: 19px;
+}
+.catalogo .icon-link-px:hover { color: #ff004d; }
+.catalogo .carrinho-vazio .bi { font-size: 48px; color: #c2c3c7; }
 
 
 
@@ -557,7 +889,7 @@ body {
 
 
 
-/* xx==xx==xx==xx==xx== (IGOR) xx==xx==xx==xx==xx== */
+/* xx==xx==xx==xx==xx==xx== (IGOR) xx==xx==xx==xx==xx==xx== */
 
 
 /* ==================== (DANIEL) =================== */
@@ -575,6 +907,9 @@ body {
 .footer-px {
     background-color: #000000;
     color: #c2c3c7;
-    border-top: 4px solid #5f574f;
-    box-shadow: 0 -8px 0 0 #7f395d;
+    box-shadow:         
+        0 -3px 0 0 #5f574f,
+        0 -6px 0 0 #ff004d,
+        0 -8px 0 0 #29adff,
+        0 -10px 0 0 #000000;           
 }
