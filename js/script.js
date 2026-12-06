@@ -695,6 +695,32 @@ if (grelha) {
     filtrarProdutos(); // primeira vez mostra a lista completa
 }
 
+// ----- novidades na pagina inicial -----
+const grelhaDestaques = document.getElementById("destaques-grelha");
+
+// desenha os 4 primeiros produtos com novidade
+function mostrarDestaques() {
+    const novidades = produtos.filter(function (produto) { return produto.novidade; });
+    grelhaDestaques.replaceChildren();
+    for (const produto of novidades.slice(0, 4)) {
+        grelhaDestaques.append(criarCartao(produto));
+    }
+}
+
+if (grelhaDestaques) {
+    // botao do cartao adiciona ou tira do carrinho
+    grelhaDestaques.addEventListener("click", function (evento) {
+        const botao = evento.target.closest("button[data-id]");
+        if (!botao) {
+            return;
+        }
+        alternarNoCarrinho(Number(botao.dataset.id));
+        mostrarDestaques(); // o botao muda de cor
+    });
+
+    mostrarDestaques();
+}
+
 // xx==xx==xx==xx==xx== (DAYANE) xx==xx==xx==xx==xx==
 
 
