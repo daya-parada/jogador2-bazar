@@ -1208,7 +1208,7 @@ body.modal-open {
 
 /* xx==xx==xx==xx==xx== (JOÃO) xx==xx==xx==xx==xx== */
 
-/* ===== COLOCAR TIPOGRAFIA EM RETRO  / PIXELADO  ===== */
+/* ===== COLOCAR TIPOGRAFIA EM RETRO  / PIXELADO =====  */
 
 .pixel-footer,
 #modalContacto,
@@ -1228,4 +1228,19 @@ body.modal-open {
 #modalContacto .btn {
     font-family: 'Pixelify Sans', 'Courier New', monospace;
     letter-spacing: 0.5px;
+}
+
+/* =====  CARTÕES DE CONTACTO (LOCALIZAÇÃO, HORÁRIO, EMAIL) ===== */
+
+.pixel-card,
+.pixel-card h6,
+.pixel-card p,
+.pixel-card span,
+.pixel-card div,
+.pixel-card label,
+.pixel-card input,
+.pixel-card select,
+.pixel-card textarea {
+    font-family: 'Pixelify Sans', 'Courier New', monospace !important;
+    letter-spacing: 0.9px;
 }
