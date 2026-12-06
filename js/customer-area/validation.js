@@ -59,8 +59,8 @@
      * @returns {string} Mensagem de erro, ou `""` se for válida.
      */
     function passwordRule(value) {
-        if (value === "") return "Escreva a palavra-passe.";
-        if (value.length < 8) return "A palavra-passe tem de possuir pelo menos 8 caracteres.";
+        if (value === "") return "Escreva a sua palavra-passe.";
+        if (value.length < 8) return "A palavra-passe tem de ter pelo menos 8 caracteres.";
         return "";
     }
 

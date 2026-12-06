@@ -149,7 +149,7 @@
 
     /**
      * Escreve uma mensagem de feedback num elemento e aplica-lhe estilo de sucesso ou de erro.
-     * Utiliza as classes CSS `msg-ok` e `msg-erro` (definidas em `cliente.css`).
+     * Utiliza as classes CSS `msg-success` e `msg-error` (definidas em `cliente.css`).
      *
      * @param {HTMLElement} element - Elemento que apresenta a mensagem.
      * @param {string} text - Texto da mensagem.
@@ -158,7 +158,7 @@
      */
     JB.showMessage = function (element, text, isSuccess) {
         element.textContent = text;
-        element.classList.toggle("msg-ok", isSuccess);
-        element.classList.toggle("msg-erro", !isSuccess);
+        element.classList.toggle("msg-success", isSuccess);
+        element.classList.toggle("msg-error", !isSuccess);
     };
 })();

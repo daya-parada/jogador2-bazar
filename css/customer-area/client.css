@@ -1,10 +1,43 @@
 /* =========================================================
-   ÁREA DO CLIENTE — ficha do jogador, tabs, listas de itens
-   e de pedidos, zona das fotos.
-   Depende de: base.css · Tamanhos de letra em px.
+   CLIENT.CSS — Estilos da Área do Cliente
+   =========================================================
+   Propósito:
+     Estilos específicos da página client.html: título da página,
+     separadores (tabs), ficha do utilizador, miniaturas, listas de
+     itens e de pedidos, zona das fotos e mensagens dos formulários.
+
+   Depende de:
+     base.css (variáveis --c0…--c15, --px, --font-pixel e componentes
+     "px-"). Carregar DEPOIS dele.
+
+   Usado por:
+     client.html. As classes "msg-*", "empty-list" e "order-details"
+     são também usadas pelos ficheiros JavaScript (utils.js, items.js,
+     orders.js, sell.js), que as acrescentam aos elementos que criam.
+
+   Convenções:
+     - Tamanhos de letra em px.
+     - Nomes de classes em inglês; textos visíveis em português.
+
+   Índice:
+     1. Título da página
+     2. Separadores (tabs)
+     3. Ficha do utilizador
+     4. Barra de XP
+     5. Miniaturas
+     6. Texto de listas
+     7. Lista vazia
+     8. Detalhes de um pedido
+     9. Zona das fotos
+    10. Mensagens dos formulários
    ========================================================= */
 
-/* ---------- Título da página ---------- */
+
+/* =========================================================
+   1. TÍTULO DA PÁGINA
+   ========================================================= */
+
+/* Etiqueta pequena por cima do título (ex.: "World 1-5"). */
 .stage-num {
     font-family: var(--font-pixel);
     font-size: 9px;
@@ -12,14 +45,21 @@
     text-transform: uppercase;
 }
 
+/* Título principal: amarelo com sombra vermelha em degrau. */
 .stage-title h1 {
     color: var(--c10);
     text-shadow: var(--px) var(--px) 0 var(--c8);
 }
 
-/* ---------- Tabs ---------- */
+
+/* =========================================================
+   2. SEPARADORES (TABS)
+   Estilo dos botões ".nav-pills.nav-px" (Entrar, Criar conta, …).
+   O contorno de pixel vem de base.css (secção "Forma").
+   ========================================================= */
 .nav-px .nav-link {
     --px: 3px;
+    /* contorno e sombra mais finos do que o normal */
     --drop: 6px;
     background: var(--c7);
     color: var(--c0);
@@ -30,11 +70,13 @@
     padding: 13px 16px;
 }
 
+/* Rato por cima. */
 .nav-px .nav-link:hover {
     background: var(--c10);
     color: var(--c0);
 }
 
+/* Separador atualmente aberto. */
 .nav-px .nav-link.active {
     background: var(--c12);
     color: var(--c0);
@@ -44,12 +86,22 @@
     font-size: 14px;
 }
 
-/* ---------- Ficha do jogador ---------- */
-.ficha-valor {
+
+/* =========================================================
+   3. FICHA DO UTILIZADOR
+   ========================================================= */
+
+/* Números da ficha (vendas, compras, nota). */
+.profile-value {
     font-size: 14px;
 }
 
-/* Barra de XP */
+
+/* =========================================================
+   4. BARRA DE XP
+   Barra de progresso às riscas, como a vida num jogo.
+   Uso: <div class="progress progress-px"><div class="progress-bar w-75"></div></div>
+   ========================================================= */
 .progress-px {
     --px: 3px;
     --drop: 6px;
@@ -57,12 +109,18 @@
     --bs-progress-bg: var(--c7);
 }
 
+/* Riscas verdes: 12px de cor viva + 4px de cor escura, repetidos. */
 .progress-px .progress-bar {
     background-color: var(--c11);
     background-image: repeating-linear-gradient(90deg, var(--c11) 0 12px, var(--c3) 12px 16px);
 }
 
-/* ---------- Miniaturas (avatar e itens) ---------- */
+
+/* =========================================================
+   5. MINIATURAS (avatar e itens)
+   Quadrado com ícone. Cor com ".art-*"; tamanho grande com ".thumb-lg".
+   Uso: <span class="px-thumb art-pink"><i class="bi bi-puzzle"></i></span>
+   ========================================================= */
 .px-thumb {
     width: 48px;
     height: 48px;
@@ -73,12 +131,14 @@
     text-shadow: 2px 2px 0 var(--c0);
 }
 
+/* Miniatura grande (avatar da ficha). */
 .px-thumb.thumb-lg {
     width: 80px;
     height: 80px;
     font-size: 44px;
 }
 
+/* Cores de fundo + ícone ("art" = ilustração do produto). */
 .art-yellow {
     background: var(--c10);
     color: var(--c9);
@@ -104,6 +164,8 @@
     color: var(--c10);
 }
 
+/* Mesmas cores, com mais especificidade, para garantirem prioridade sobre
+   ".px-thumb" mesmo que outra folha de estilos mude a ordem. */
 .px-thumb.art-yellow {
     background: var(--c10);
     color: var(--c9);
@@ -124,18 +186,25 @@
     color: var(--c7);
 }
 
-/* ---------- Texto de listas ---------- */
+
+/* =========================================================
+   6. TEXTO DE LISTAS
+   ========================================================= */
+
+/* Linha de detalhe por baixo do nome (data, estado). */
 .product-meta {
     color: var(--c5);
     font-size: 18px;
 }
 
+/* Preço em letra pixel vermelha. */
 .price {
     font-family: var(--font-pixel);
     font-size: 13px;
     color: var(--c8);
 }
 
+/* Botão só com ícone (apagar, editar) — sem fundo nem contorno. */
 .icon-link-px {
     color: var(--c0);
     font-size: 19px;
@@ -147,28 +216,42 @@
     color: var(--c8);
 }
 
-/* Lista vazia */
-.lista-vazia {
+
+/* =========================================================
+   7. LISTA VAZIA
+   Mensagem mostrada por items.js quando não há itens.
+   ========================================================= */
+.empty-list {
     color: var(--c5);
 }
 
-.lista-vazia .bi {
+.empty-list .bi {
     font-size: 40px;
     color: var(--c6);
 }
 
-/* Detalhes de um pedido (abre e fecha) */
-.pedido-detalhe summary {
+
+/* =========================================================
+   8. DETALHES DE UM PEDIDO
+   Elemento <details> que abre e fecha com os itens comprados
+   (criado por orders.js).
+   ========================================================= */
+.order-details summary {
     cursor: pointer;
     font-size: 18px;
     color: var(--c3);
 }
 
-.pedido-detalhe ul {
+.order-details ul {
     font-size: 18px;
 }
 
-/* ---------- Zona das fotos ---------- */
+
+/* =========================================================
+   9. ZONA DAS FOTOS
+   Área clicável para escolher ficheiros (formulário "Vender item").
+   Uso: <label class="px-dropzone" for="sellPhotos">…</label>
+   ========================================================= */
 .px-dropzone {
     background: var(--c15);
     color: var(--c0);
@@ -185,11 +268,16 @@
     background: var(--c10);
 }
 
-/* Mensagens de resultado dos formulários */
-.msg-ok {
+
+/* =========================================================
+   10. MENSAGENS DOS FORMULÁRIOS
+   Resultado geral de um formulário, escrito por JB.showMessage()
+   (utils.js): verde para sucesso, vermelho para erro.
+   ========================================================= */
+.msg-success {
     color: var(--c3);
 }
 
-.msg-erro {
+.msg-error {
     color: var(--c8);
 }
