@@ -901,59 +901,41 @@ main.catalogo { color: #fff1e8; }
     /* CSS do joão aqui */
     /* ===== FOOTER ===== */
 
+/* Classe para texto mais compacto no footer */
+.extra-small {
+    font-size: 0.75rem;
+    line-height: 1.2;
+}
+
 .pixel-footer {
     background-color: #f7f7f9;
-    border-top: 4px solid #000000 !important; /* Linha superior preta vincada */
+    border-top: 3px solid #000000 !important;
 }
 
-/* Cartões brancos com contorno e sombra estilo 8-bit */
-
+/* Cartões mais finos e proporcionais */
 .pixel-card {
     background-color: #ffffff;
-    border: 3px solid #000000;
-    box-shadow: 4px 4px 0px #000000;
-    border-radius: 8px;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border: 2px solid #000000;
+    box-shadow: 3px 3px 0px #000000;
+    border-radius: 6px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
-
-/* Efeito Dinâmico ao passar o rato (Hover 3D) */
 
 .pixel-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 6px 6px 0px #000000;
+    transform: translateY(-2px);
+    box-shadow: 4px 4px 0px #000000;
 }
-
-/* Caixa para destacar o ícone */
-
-.pixel-icon-box {
-    display: inline-block;
-    padding: 10px 18px;
-    border: 2px solid #000000;
-    border-radius: 6px;
-    box-shadow: 2px 2px 0px #000000;
-}
-
-/* Cartão com fundo especial de destaque (Jogador 2) */
 
 .highlight-card {
     background-color: #fffde6;
 }
 
-/* Botão "TOP" Retro */
 .btn-pixel {
     background-color: #ffe600;
     color: #000000;
     border: 2px solid #000000;
-    box-shadow: 3px 3px 0px #000000;
+    box-shadow: 2px 2px 0px #000000;
     border-radius: 4px;
-    transition: all 0.15s ease;
-}
-
-.btn-pixel:hover {
-    background-color: #1a1a1a;
-    color: #ffffff;
-    transform: translate(-1px, -1px);
-    box-shadow: 4px 4px 0px #000000;
 }
 
 /* ==========================================================================
