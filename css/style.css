@@ -191,7 +191,7 @@ h1 {
 
 main.catalogo { color: #fff1e8; }
 
-/* campos de texto e selects javascript */
+/* campos de texto e selects com contorno pixel */
 .catalogo .form-control, .catalogo .form-select {
     background-color: #fff1e8;
     color: #000000;
@@ -205,7 +205,7 @@ main.catalogo { color: #fff1e8; }
         0 4px 0 0 #000000,
         12px 12px 0 0 #000000;
 }
-/* hover faz o contorno ficar azul */
+/* campo ativo fica com o contorno azul */
 .catalogo .form-control:focus, .catalogo .form-select:focus {
     background-color: #fff1e8;
     color: #000000;
