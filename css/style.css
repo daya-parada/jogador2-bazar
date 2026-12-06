@@ -1125,6 +1125,20 @@ main.catalogo { color: #fff1e8; }
     border: 2px solid #000000;
     box-shadow: 2px 2px 0px #000000;
     border-radius: 4px;
+    trasition: transform 0.15s ease;
+}
+
+.btn-pixel:hover {
+    background-color: #1a1a1a;
+    color: #ffffff;
+    transform: translate(-1px, -1px);
+    box-shadow: 3px 3px 0px #000000;
+}
+
+/* Classe de texto compacto */
+.extra-small {
+    font-size: 0.75rem;
+    line-height: 1.2;
 }
 
 /* ==========================================================================
@@ -1145,31 +1159,47 @@ main.catalogo { color: #fff1e8; }
 /* Garante que o botão flutuante fica sempre visível no canto direito */
 .position-fixed.top-50.end-0 {
     z-index: 1050;
+    right: 0 !important;
+    margin-right: 0 !important;
 }
 
 /* Personalização e foco dos campos do formulário de contacto */
 #formContacto .form-control,
-#formContacto .form-select {
+#formContacto .form-select,
+#modalContacto .form-control,
+#modalContacto .form-select {
     border-radius: 6px;
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-#formContacto .form-control:focus,
-#formContacto .form-select:focus {
-    border-color: #1a1a1a;
-    box-shadow: 0 0 0 0.25rem rgba(26, 26, 26, 0.15);
+/*CORREÇÃO DO SALTO DA PÁGINA (BOOTSTRAP MODAL FIX) */
+
+body.modal-open {
+    padding-right: 0 !important;
+    overflow: auto !important;
 }
+
+
 /* xx==xx==xx==xx==xx== (JOÃO) xx==xx==xx==xx==xx== */
 
+/* ===== COLOCAR TIPOGRAFIA EM RETRO  / PIXELADO  ===== */
 
-/* ===== (POSSÍVEL CONFLITO, CUIDADO AO ALTERAR!) ===== */
-/* ===== FOOTER ===== */
-.footer-px {
-    background-color: #000000;
-    color: #c2c3c7;
-    box-shadow:         
-        0 -3px 0 0 #5f574f,
-        0 -6px 0 0 #ff004d,
-        0 -8px 0 0 #29adff,
-        0 -10px 0 0 #000000;           
+.pixel-footer,
+#modalContacto,
+#formContacto,
+.position-fixed button,
+.btn-pixel {
+    font-family: 'Pixelify Sans', 'Courier New', monospace;
+}
+
+.pixel-footer h6,
+.pixel-footer p,
+.pixel-footer button,
+#modalContacto .modal-title,
+#modalContacto .form-label,
+#modalContacto .form-control,
+#modalContacto .form-select,
+#modalContacto .btn {
+    font-family: 'Pixelify Sans', 'Courier New', monospace;
+    letter-spacing: 0.5px;
 }
