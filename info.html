@@ -57,323 +57,248 @@
 <main class="container py-5 flex-grow-1">
 
     <header class="stage-title mb-4 mb-md-5">
-
+        <p class="stage-num mb-2">
+            <i class="bi bi-play-fill" aria-hidden="true"></i> World 1-3
+        </p>
         <h1 class="mb-2">Info</h1>
-
         <p class="lead mb-0">
             O manual do jogador: tudo o que precisa de saber.
         </p>
-
     </header>
 
     <div class="row row-cols-1 row-cols-md-2 g-4 g-md-5">
 
-        <!--  COMO COMPRAR-->
-
+        <!-- COMO COMPRAR -->
         <div class="col">
-
             <section class="px-window h-100" aria-labelledby="comprar-titulo">
-
                 <div class="px-window-bar bar-green d-flex justify-content-between align-items-center gap-2 px-3 py-2">
-
                     <h2 class="font-pixel text-mini mb-0 d-flex align-items-center gap-2" id="comprar-titulo">
-                        <i class="bi bi-cart3"></i>
+                        <i class="bi bi-cart3" aria-hidden="true"></i>
                         Como comprar
                     </h2>
-
-                    <span class="d-flex gap-2">
+                    <span class="d-flex gap-2" aria-hidden="true">
                         <span class="px-dot dot-yellow"></span>
                         <span class="px-dot dot-green"></span>
                         <span class="px-dot dot-red"></span>
                     </span>
-
-   
-
-        <!-- COMO VENDER -->
-
-        <div class="col">
-
-            <section class="px-window h-100" aria-labelledby="vender-titulo">
-
-                <div class="px-window-bar bar-yellow d-flex justify-content-between align-items-center gap-2 px-3 py-2">
-
-                    <h2 class="font-pixel text-mini mb-0 d-flex align-items-center gap-2" id="vender-titulo">
-                        <i class="bi bi-plus-square"></i>
-                        Como vender
-                    </h2>
-
-                    <span class="d-flex gap-2">
-                        <span class="px-dot dot-yellow"></span>
-                        <span class="px-dot dot-green"></span>
-                        <span class="px-dot dot-red"></span>
-                    </span>
-
                 </div>
 
                 <div class="p-3 p-md-4">
+                    <ol class="info-list d-grid gap-3 ps-4 mb-0">
+                        <li>Procure no catálogo ou use os filtros por idade e estado.</li>
+                        <li>Adicione os itens ao carrinho — pode juntar vários vendedores.</li>
+                        <li>Finalize a compra e escolha a entrega.</li>
+                        <li>O vendedor contacta-o para combinar o pagamento.</li>
+                    </ol>
+                </div>
+            </section>
+        </div>
 
+        <!-- COMO VENDER -->
+        <div class="col">
+            <section class="px-window h-100" aria-labelledby="vender-titulo">
+                <div class="px-window-bar bar-yellow d-flex justify-content-between align-items-center gap-2 px-3 py-2">
+                    <h2 class="font-pixel text-mini mb-0 d-flex align-items-center gap-2" id="vender-titulo">
+                        <i class="bi bi-plus-square" aria-hidden="true"></i>
+                        Como vender
+                    </h2>
+                    <span class="d-flex gap-2" aria-hidden="true">
+                        <span class="px-dot dot-yellow"></span>
+                        <span class="px-dot dot-green"></span>
+                        <span class="px-dot dot-red"></span>
+                    </span>
+                </div>
+
+                <div class="p-3 p-md-4">
                     <ol class="info-list d-grid gap-3 ps-4 mb-0">
                         <li>Crie a sua conta gratuita na Área do Cliente.</li>
                         <li>Clique em <strong>Vender item</strong> e preencha a ficha.</li>
                         <li>Adicione fotos com boa luz e indique o estado real.</li>
                         <li>Quando alguém comprar, recebe uma notificação.</li>
                     </ol>
-
                 </div>
-
             </section>
-
         </div>
 
         <!-- ESTADO DOS ITENS -->
-
         <div class="col">
-
             <section class="px-window h-100" aria-labelledby="estado-titulo">
-
                 <div class="px-window-bar bar-orange d-flex justify-content-between align-items-center gap-2 px-3 py-2">
-
                     <h2 class="font-pixel text-mini mb-0 d-flex align-items-center gap-2" id="estado-titulo">
-                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill" aria-hidden="true"></i>
                         Estado dos itens
                     </h2>
-
-                    <span class="d-flex gap-2">
+                    <span class="d-flex gap-2" aria-hidden="true">
                         <span class="px-dot dot-yellow"></span>
                         <span class="px-dot dot-green"></span>
                         <span class="px-dot dot-red"></span>
                     </span>
-
                 </div>
 
                 <div class="p-3 p-md-4">
-
                     <ul class="list-unstyled mb-0">
-
                         <li class="estado-item d-flex flex-column flex-sm-row gap-2 gap-sm-4 py-3">
-
-                            <span class="stars d-inline-flex gap-1 flex-shrink-0">
+                            <span class="stars d-inline-flex gap-1 flex-shrink-0" aria-hidden="true">
                                 <i class="bi bi-star-fill"></i>
                                 <i class="bi bi-star-fill"></i>
                                 <i class="bi bi-star-fill"></i>
                             </span>
-
                             <div>
                                 <h3 class="mb-1">Como novo</h3>
                                 <p class="mb-0">Sem marcas de uso, completo, pode ter a embalagem.</p>
                             </div>
-
                         </li>
 
                         <li class="estado-item d-flex flex-column flex-sm-row gap-2 gap-sm-4 py-3">
-
-                            <span class="stars d-inline-flex gap-1 flex-shrink-0">
+                            <span class="stars d-inline-flex gap-1 flex-shrink-0" aria-hidden="true">
                                 <i class="bi bi-star-fill"></i>
                                 <i class="bi bi-star-fill"></i>
                                 <i class="bi bi-star"></i>
                             </span>
-
                             <div>
                                 <h3 class="mb-1">Bom estado</h3>
                                 <p class="mb-0">Pequenos sinais de uso, funciona na perfeição.</p>
                             </div>
-
                         </li>
 
                         <li class="estado-item d-flex flex-column flex-sm-row gap-2 gap-sm-4 py-3">
-
-                            <span class="stars d-inline-flex gap-1 flex-shrink-0">
+                            <span class="stars d-inline-flex gap-1 flex-shrink-0" aria-hidden="true">
                                 <i class="bi bi-star-fill"></i>
                                 <i class="bi bi-star"></i>
                                 <i class="bi bi-star"></i>
                             </span>
-
                             <div>
                                 <h3 class="mb-1">Usado</h3>
                                 <p class="mb-0">Marcas visíveis ou peças em falta (descritas no anúncio).</p>
                             </div>
-
                         </li>
-
                     </ul>
-
                 </div>
-
             </section>
-
         </div>
 
         <!-- ENTREGAS -->
-
         <div class="col">
-
             <section class="px-window h-100" aria-labelledby="entregas-titulo">
-
                 <div class="px-window-bar bar-blue d-flex justify-content-between align-items-center gap-2 px-3 py-2">
-
                     <h2 class="font-pixel text-mini mb-0 d-flex align-items-center gap-2" id="entregas-titulo">
-                        <i class="bi bi-truck"></i>
+                        <i class="bi bi-truck" aria-hidden="true"></i>
                         Entregas
                     </h2>
-
-                    <span class="d-flex gap-2">
+                    <span class="d-flex gap-2" aria-hidden="true">
                         <span class="px-dot dot-yellow"></span>
                         <span class="px-dot dot-green"></span>
                         <span class="px-dot dot-red"></span>
                     </span>
-
                 </div>
 
                 <div class="p-3 p-md-4">
-
                     <div class="d-grid gap-4">
-
                         <div class="d-flex gap-3 info-entrega">
-
-                            <i class="bi bi-person-check tile-icon hand-icon flex-shrink-0"></i>
-
+                            <i class="bi bi-person-check tile-icon hand-icon flex-shrink-0" aria-hidden="true"></i>
                             <div>
-                                <h3 class="mb-2 font-pixel">Em mão — grátis</h3>
+                                <h3 class="mb-2">Em mão — grátis</h3>
                                 <p class="mb-0">Combine um ponto de encontro com o vendedor.</p>
                             </div>
-
                         </div>
 
                         <div class="d-flex gap-3 info-entrega">
-
-                            <i class="bi bi-mailbox-flag tile-icon mail-icon flex-shrink-0"></i>
-
+                            <i class="bi bi-mailbox-flag tile-icon mail-icon flex-shrink-0" aria-hidden="true"></i>
                             <div>
-                                <h3 class="mb-2 font-pixel">Correio — Desde €2,99</h3>
+                                <h3 class="mb-2">Correio — Desde €2,99</h3>
                                 <p class="mb-0">Envio registado para todo o país em 2 a 4 dias úteis.</p>
                             </div>
-
                         </div>
 
-
                         <div class="d-flex gap-3 info-entrega">
-
-                            <i class="bi bi-truck tile-icon transport-icon flex-shrink-0"></i>
-                            
+                            <i class="bi bi-truck tile-icon transport-icon flex-shrink-0" aria-hidden="true"></i>
                             <div>
-                                <h3 class="mb-2 font-pixel">Transportadora — Desde €4,99</h3>
+                                <h3 class="mb-2">Transportadora — Desde €4,99</h3>
                                 <p class="mb-0">Envio para todo o país em 24H.</p>
                             </div>
-
+                        </div>
                     </div>
+                </div>
+            </section>
+        </div>
 
+        <!-- SEGURANÇA -->
+        <div class="col">
+            <section class="px-window h-100" aria-labelledby="seguranca-titulo">
+                <div class="px-window-bar bar-red d-flex justify-content-between align-items-center gap-2 px-3 py-2">
+                    <h2 class="font-pixel text-mini mb-0 d-flex align-items-center gap-2" id="seguranca-titulo">
+                        <i class="bi bi-shield-check" aria-hidden="true"></i>
+                        Regras de segurança
+                    </h2>
+                    <span class="d-flex gap-2" aria-hidden="true">
+                        <span class="px-dot dot-yellow"></span>
+                        <span class="px-dot dot-green"></span>
+                        <span class="px-dot dot-red"></span>
+                    </span>
                 </div>
 
+                <div class="p-3 p-md-4">
+                    <ul class="list-unstyled d-grid gap-3 mb-0 info-list">
+                        <li class="d-flex gap-3">
+                            <i class="bi bi-check-square-fill text-lime flex-shrink-0" aria-hidden="true"></i>
+                            <span>Brinquedos limpos e a funcionar.</span>
+                        </li>
+                        <li class="d-flex gap-3">
+                            <i class="bi bi-check-square-fill text-lime flex-shrink-0" aria-hidden="true"></i>
+                            <span>Peças pequenas sinalizadas: não indicado a menores de 3 anos.</span>
+                        </li>
+                        <li class="d-flex gap-3">
+                            <i class="bi bi-check-square-fill text-lime flex-shrink-0" aria-hidden="true"></i>
+                            <span>Livros sem páginas rasgadas ou riscadas.</span>
+                        </li>
+                        <li class="d-flex gap-3">
+                            <i class="bi bi-x-square-fill text-red flex-shrink-0" aria-hidden="true"></i>
+                            <span>Proibido: cadeiras-auto, capacetes e artigos de puericultura com recall.</span>
+                        </li>
+                    </ul>
+                </div>
             </section>
-
         </div>
-            <!-- SEGURANÇA -->
 
-    <div class="col">
+        <!-- APOIO -->
+        <div class="col">
+            <section class="px-window h-100" aria-labelledby="apoio-titulo">
+                <div class="px-window-bar bar-lilac d-flex justify-content-between align-items-center gap-2 px-3 py-2">
+                    <h2 class="font-pixel text-mini mb-0 d-flex align-items-center gap-2" id="apoio-titulo">
+                        <i class="bi bi-headset" aria-hidden="true"></i>
+                        Apoio
+                    </h2>
+                    <span class="d-flex gap-2" aria-hidden="true">
+                        <span class="px-dot dot-yellow"></span>
+                        <span class="px-dot dot-green"></span>
+                        <span class="px-dot dot-red"></span>
+                    </span>
+                </div>
 
-        <section class="px-window h-100" aria-labelledby="seguranca-titulo">
-
-            <div class="px-window-bar bar-red d-flex justify-content-between align-items-center gap-2 px-3 py-2">
-
-                <h2 class="font-pixel text-mini mb-0 d-flex align-items-center gap-2" id="seguranca-titulo">
-                    <i class="bi bi-shield-check"></i>
-                    Regras de segurança
-                </h2>
-
-                <span class="d-flex gap-2">
-                    <span class="px-dot dot-yellow"></span>
-                    <span class="px-dot dot-green"></span>
-                    <span class="px-dot dot-red"></span>
-                </span>
-
-            </div>
-
-            <div class="p-3 p-md-4">
-
-                <ul class="list-unstyled d-grid gap-3 mb-0 info-list">
-
-                    <li class="d-flex gap-3">
-                        <i class="bi bi-check-square-fill text-lime flex-shrink-0"></i>
-                        <span>Brinquedos limpos e a funcionar.</span>
-                    </li>
-
-                    <li class="d-flex gap-3">
-                        <i class="bi bi-check-square-fill text-lime flex-shrink-0"></i>
-                        <span>Peças pequenas sinalizadas: não indicado a menores de 3 anos.</span>
-                    </li>
-
-                    <li class="d-flex gap-3">
-                        <i class="bi bi-check-square-fill text-lime flex-shrink-0"></i>
-                        <span>Livros sem páginas rasgadas ou riscadas.</span>
-                    </li>
-
-                    <li class="d-flex gap-3">
-                        <i class="bi bi-x-square-fill text-red flex-shrink-0"></i>
-                        <span>Proibido: cadeiras-auto, capacetes e artigos de puericultura com recall.</span>
-                    </li>
-
-                </ul>
-
-            </div>
-
-        </section>
+                <div class="p-3 p-md-4">
+                    <ul class="list-unstyled d-grid gap-3 mb-0 info-list">
+                        <li class="d-flex gap-3">
+                            <i class="bi bi-clock-fill text-sky flex-shrink-0" aria-hidden="true"></i>
+                            <span>Seg. a sex. · 9h – 19h</span>
+                        </li>
+                        <li class="d-flex gap-3">
+                            <i class="bi bi-envelope-fill text-sky flex-shrink-0" aria-hidden="true"></i>
+                            <span>jogador2bazar@pixelbau.pt</span>
+                        </li>
+                        <li class="d-flex gap-3">
+                            <i class="bi bi-geo-alt-fill text-sky flex-shrink-0" aria-hidden="true"></i>
+                            <span>Porto, Portugal</span>
+                        </li>
+                        <li class="d-flex gap-3">
+                            <i class="bi bi-percent text-sky flex-shrink-0" aria-hidden="true"></i>
+                            <span>Comissão: 0% durante 2026</span>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+        </div>
 
     </div>
-
-    <!-- APOIO -->
-
-    <div class="col">
-
-        <section class="px-window h-100" aria-labelledby="apoio-titulo">
-
-            <div class="px-window-bar bar-lilac d-flex justify-content-between align-items-center gap-2 px-3 py-2">
-
-                <h2 class="font-pixel text-mini mb-0 d-flex align-items-center gap-2" id="apoio-titulo">
-                    <i class="bi bi-headset"></i>
-                    Apoio
-                </h2>
-
-                <span class="d-flex gap-2">
-                    <span class="px-dot dot-yellow"></span>
-                    <span class="px-dot dot-green"></span>
-                    <span class="px-dot dot-red"></span>
-                </span>
-
-            </div>
-
-            <div class="p-3 p-md-4">
-
-                <ul class="list-unstyled d-grid gap-3 mb-0 info-list">
-
-                    <li class="d-flex gap-3">
-                        <i class="bi bi-clock-fill text-sky flex-shrink-0"></i>
-                        <span>Seg. a sex. · 9h – 19h</span>
-                    </li>
-
-                    <li class="d-flex gap-3">
-                        <i class="bi bi-envelope-fill text-sky flex-shrink-0"></i>
-                        <span>jogador2bazar@pixelbau.pt</span>
-                    </li>
-
-                    <li class="d-flex gap-3">
-                        <i class="bi bi-geo-alt-fill text-sky flex-shrink-0"></i>
-                        <span>Porto, Portugal</span>
-                    </li>
-
-                    <li class="d-flex gap-3">
-                        <i class="bi bi-percent text-sky flex-shrink-0"></i>
-                        <span>Comissão: 0% durante 2026</span>
-                    </li>
-
-                </ul>
-
-            </div>
-
-        </section>
-
-    </div>
-
-</div>
 
 </main>
 
