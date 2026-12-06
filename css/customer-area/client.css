@@ -1,0 +1,195 @@
+/* =========================================================
+   ÁREA DO CLIENTE — ficha do jogador, tabs, listas de itens
+   e de pedidos, zona das fotos.
+   Depende de: base.css · Tamanhos de letra em px.
+   ========================================================= */
+
+/* ---------- Título da página ---------- */
+.stage-num {
+    font-family: var(--font-pixel);
+    font-size: 9px;
+    color: var(--c11);
+    text-transform: uppercase;
+}
+
+.stage-title h1 {
+    color: var(--c10);
+    text-shadow: var(--px) var(--px) 0 var(--c8);
+}
+
+/* ---------- Tabs ---------- */
+.nav-px .nav-link {
+    --px: 3px;
+    --drop: 6px;
+    background: var(--c7);
+    color: var(--c0);
+    font-family: var(--font-pixel);
+    font-size: 9px;
+    text-transform: uppercase;
+    line-height: 1.6;
+    padding: 13px 16px;
+}
+
+.nav-px .nav-link:hover {
+    background: var(--c10);
+    color: var(--c0);
+}
+
+.nav-px .nav-link.active {
+    background: var(--c12);
+    color: var(--c0);
+}
+
+.nav-px .nav-link .bi {
+    font-size: 14px;
+}
+
+/* ---------- Ficha do jogador ---------- */
+.ficha-valor {
+    font-size: 14px;
+}
+
+/* Barra de XP */
+.progress-px {
+    --px: 3px;
+    --drop: 6px;
+    --bs-progress-height: 20px;
+    --bs-progress-bg: var(--c7);
+}
+
+.progress-px .progress-bar {
+    background-color: var(--c11);
+    background-image: repeating-linear-gradient(90deg, var(--c11) 0 12px, var(--c3) 12px 16px);
+}
+
+/* ---------- Miniaturas (avatar e itens) ---------- */
+.px-thumb {
+    width: 48px;
+    height: 48px;
+    background: var(--c12);
+    color: var(--c7);
+    font-size: 26px;
+    box-shadow: 0 0 0 3px var(--c0);
+    text-shadow: 2px 2px 0 var(--c0);
+}
+
+.px-thumb.thumb-lg {
+    width: 80px;
+    height: 80px;
+    font-size: 44px;
+}
+
+.art-yellow {
+    background: var(--c10);
+    color: var(--c9);
+}
+
+.art-blue {
+    background: var(--c12);
+    color: var(--c7);
+}
+
+.art-pink {
+    background: var(--c14);
+    color: var(--c7);
+}
+
+.art-green {
+    background: var(--c11);
+    color: var(--c3);
+}
+
+.art-orange {
+    background: var(--c9);
+    color: var(--c10);
+}
+
+.px-thumb.art-yellow {
+    background: var(--c10);
+    color: var(--c9);
+}
+
+.px-thumb.art-pink {
+    background: var(--c14);
+    color: var(--c7);
+}
+
+.px-thumb.art-green {
+    background: var(--c11);
+    color: var(--c3);
+}
+
+.px-thumb.art-blue {
+    background: var(--c12);
+    color: var(--c7);
+}
+
+/* ---------- Texto de listas ---------- */
+.product-meta {
+    color: var(--c5);
+    font-size: 18px;
+}
+
+.price {
+    font-family: var(--font-pixel);
+    font-size: 13px;
+    color: var(--c8);
+}
+
+.icon-link-px {
+    color: var(--c0);
+    font-size: 19px;
+    background: none;
+    border: 0;
+}
+
+.icon-link-px:hover {
+    color: var(--c8);
+}
+
+/* Lista vazia */
+.lista-vazia {
+    color: var(--c5);
+}
+
+.lista-vazia .bi {
+    font-size: 40px;
+    color: var(--c6);
+}
+
+/* Detalhes de um pedido (abre e fecha) */
+.pedido-detalhe summary {
+    cursor: pointer;
+    font-size: 18px;
+    color: var(--c3);
+}
+
+.pedido-detalhe ul {
+    font-size: 18px;
+}
+
+/* ---------- Zona das fotos ---------- */
+.px-dropzone {
+    background: var(--c15);
+    color: var(--c0);
+    border: var(--px) dashed var(--c0);
+    cursor: pointer;
+}
+
+.px-dropzone .bi {
+    font-size: 35px;
+    color: var(--c8);
+}
+
+.px-dropzone:hover {
+    background: var(--c10);
+}
+
+/* Mensagens de resultado dos formulários */
+.msg-ok {
+    color: var(--c3);
+}
+
+.msg-erro {
+    color: var(--c8);
+}
