@@ -781,6 +781,26 @@ main.catalogo { color: #fff1e8; }
     color: #5f574f;
 }
 
+/* Garante que o container do avatar não deixa a imagem sair fora das bordas */
+.avatar-wrapper {
+    position: relative;
+    overflow: hidden;
+}
+
+/* Estilo para a imagem do avatar */
+.avatar-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Garante que a foto preenche o quadrado sem distorcer */
+    object-position: center top; /* Foca a imagem no rosto/cabeça */
+    display: block;
+
+    /* SEGURANÇA RETRO: Evita que o browser desfoque a pixel art ao redimensionar */
+    image-rendering: pixelated;
+    image-rendering: -moz-pixelated;
+    image-rendering: crisp-edges;
+}
+
 /* ESTATÍSTICAS*/
 
 .stat-number {
