@@ -54,10 +54,12 @@
                         <i class="bi bi-list" aria-hidden="true"></i>
                     </button>
                 </div>
+
                 <div class="collapse navbar-collapse" id="menu">
                     <ul class="navbar-nav mx-auto gap-2 pt-3 pb-2 py-lg-0">
-                        <li class="nav-item"><a class="nav-link d-flex align-items-center gap-2" href="index.html"><i
-                                    class="bi bi-house-heart-fill" aria-hidden="true"></i>Home</a></li>
+                        <li class="nav-item"><a class="nav-link d-flex align-items-center gap-2 active"
+                                aria-current="page" href="index.html"><i class="bi bi-house-heart-fill"
+                                    aria-hidden="true"></i>Home</a></li>
                         <li class="nav-item"><a class="nav-link d-flex align-items-center gap-2"
                                 href="catalogue.html"><i class="bi bi-shop" aria-hidden="true"></i>Catalogo</a></li>
                         <li class="nav-item"><a class="nav-link d-flex align-items-center gap-2" href="about.html"><i
@@ -66,6 +68,8 @@
                                     class="bi bi-info-square" aria-hidden="true"></i>Info</a></li>
                         <li class="nav-item"><a class="nav-link d-flex align-items-center gap-2" href="faq.html"><i
                                     class="bi bi-question-square" aria-hidden="true"></i>FAQ</a></li>
+                        <li class="nav-item"><a class="nav-link d-flex align-items-center gap-2" href="contact.html"><i
+                                    class="bi bi-envelope" aria-hidden="true"></i>Contato</a></li>
                     </ul>
                 </div>
             </div>
@@ -160,7 +164,8 @@
             </div>
 
             <div class="col">
-                <div class="pixel-card h-100 p-2 highlight-card d-flex flex-column justify-content-center align-items-center">
+                <div
+                    class="pixel-card h-100 p-2 highlight-card d-flex flex-column justify-content-center align-items-center">
                     <div class="d-flex align-items-center gap-2 mb-1">
                         <i class="bi bi-controller fs-4 text-danger"></i>
                         <span class="fw-bold text-uppercase small">Jogador 2</span>
@@ -172,87 +177,91 @@
         </div>
 
         <!-- Linha do Copyright e Botão TOP em tamanho reduzido -->
-        <div class="d-flex flex-column flex-md-row justify-content-between align-items-center mt-3 pt-2 border-top border-2 border-dark">
+        <div
+            class="d-flex flex-column flex-md-row justify-content-between align-items-center mt-3 pt-2 border-top border-2 border-dark">
             <p class="mb-1 mb-md-0 extra-small fw-bold">
-                © <span id="ano-atual"></span> JOGADOR 2 BAZAR · Feito com <i class="bi bi-heart-fill text-danger"></i> em Portugal.
+                © <span id="ano-atual"></span> JOGADOR 2 BAZAR · Feito com <i class="bi bi-heart-fill text-danger"></i>
+                em Portugal.
             </p>
-            
+
             <button id="btnTopo" class="btn btn-pixel btn-sm py-0 px-2 extra-small fw-bold">
                 <i class="bi bi-arrow-up-square-fill me-1"></i> TOP
             </button>
         </div>
-
-    </div>
-</footer>
-   
-<!-- 1. BOTÃO FLUTUANTE NA DIREITA -->
-    <button type="button" 
-            class="btn btn-dark position-fixed top-50 end-0 translate-middle-y z-3 shadow-lg rounded-start-4 rounded-end-0 py-3 px-3 border-2 border-end-0 border-light" 
-            data-bs-toggle="modal" 
-            data-bs-target="#modalContacto" 
-            title="Abrir Formulário de Contacto">
-        <i class="bi bi-envelope-paper-fill fs-3 text-warning"></i>
-    </button>
-
-    <!-- 2. JANELA MODAL -->
-    <div class="modal fade" id="modalContacto" tabindex="-1" aria-labelledby="modalContactoLabel" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content border-3 border-dark shadow-lg">
-                
-                <div class="modal-header bg-dark text-white">
-                    <h5 class="modal-title fw-bold" id="modalContactoLabel">
-                        <i class="bi bi-envelope-heart text-warning me-2"></i>Contacto
-                    </h5>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fechar"></button>
-                </div>
-
-                <div class="modal-body p-4">
-
-                    <!-- O FORMULÁRIO FICA DENTRO DO MODAL -->
-
-                    <form id="formContacto" class="needs-validation" novalidate>
-                        
-                        <div class="mb-3">
-                            <label for="nome" class="form-label fw-bold">Nome completo</label>
-                            <input type="text" class="form-control border-2" id="nome" name="nome" placeholder="O teu nome" required>
-                            <div class="invalid-feedback">Por favor, insere o teu nome.</div>
-                        </div>
-
-                        <div class="mb-3">
-                            <label for="email" class="form-label fw-bold">Endereço de Email</label>
-                            <input type="email" class="form-control border-2" id="email" name="email" placeholder="nome@exemplo.com" required>
-                            <div class="invalid-feedback">Por favor, insere um email válido.</div>
-                        </div>
-
-                        <div class="mb-3">
-                            <label for="assunto" class="form-label fw-bold">Assunto</label>
-                            <select class="form-select border-2" id="assunto" name="assunto" required>
-                                <option value="" selected disabled>Escolhe uma opção...</option>
-                                <option value="duvida">Dúvida sobre um produto</option>
-                                <option value="doacao">Doações</option>
-                                <option value="outro">Outro assunto</option>
-                            </select>
-                            <div class="invalid-feedback">Por favor, seleciona um assunto.</div>
-                        </div>
-
-                        <div class="mb-3">
-                            <label for="mensagem" class="form-label fw-bold">Mensagem</label>
-                            <textarea class="form-control border-2" id="mensagem" name="mensagem" rows="4" placeholder="Escreve a tua mensagem aqui..." required></textarea>
-                            <div class="invalid-feedback">Por favor, escreve uma mensagem.</div>
-                        </div>
-
-                        <button type="submit" class="btn btn-dark w-100 fw-bold py-2 border-2">
-                            <i class="bi bi-send-fill me-2"></i>Enviar Mensagem
-                        </button>
-                    </form>
-
-                    <div id="mensagemSucesso" class="alert alert-success mt-3 d-none border-2 border-dark" role="alert">
-                        <i class="bi bi-check-circle-fill me-2"></i>Mensagem enviada com sucesso!
-                    </div>
-                </div>
-
-            </div>
         </div>
+
+        <!-- 1. BOTÃO FLUTUANTE NA DIREITA -->
+        <button type="button"
+            class="btn btn-dark position-fixed top-50 end-0 translate-middle-y z-3 shadow-lg rounded-start-4 rounded-end-0 py-3 px-3 border-2 border-end-0 border-light"
+            data-bs-toggle="modal" data-bs-target="#modalContacto" title="Abrir Formulário de Contacto">
+            <i class="bi bi-envelope-paper-fill fs-3 text-warning"></i>
+        </button>
+
+        <!-- 2. JANELA MODAL -->
+        <div class="modal fade" id="modalContacto" tabindex="-1" aria-labelledby="modalContactoLabel"
+            aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content border-3 border-dark shadow-lg">
+
+                    <div class="modal-header bg-dark text-white">
+                        <h5 class="modal-title fw-bold" id="modalContactoLabel">
+                            <i class="bi bi-envelope-heart text-warning me-2"></i>Contacto
+                        </h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                            aria-label="Fechar"></button>
+                    </div>
+
+                    <div class="modal-body p-4">
+
+                        <!-- O FORMULÁRIO FICA DENTRO DO MODAL -->
+
+                        <form id="formContacto" class="needs-validation" novalidate>
+
+                            <div class="mb-3">
+                                <label for="nome" class="form-label fw-bold">Nome completo</label>
+                                <input type="text" class="form-control border-2" id="nome" name="nome"
+                                    placeholder="O teu nome" required>
+                                <div class="invalid-feedback">Por favor, insere o teu nome.</div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="email" class="form-label fw-bold">Endereço de Email</label>
+                                <input type="email" class="form-control border-2" id="email" name="email"
+                                    placeholder="nome@exemplo.com" required>
+                                <div class="invalid-feedback">Por favor, insere um email válido.</div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="assunto" class="form-label fw-bold">Assunto</label>
+                                <select class="form-select border-2" id="assunto" name="assunto" required>
+                                    <option value="" selected disabled>Escolhe uma opção...</option>
+                                    <option value="duvida">Dúvida sobre um produto</option>
+                                    <option value="doacao">Doações</option>
+                                    <option value="outro">Outro assunto</option>
+                                </select>
+                                <div class="invalid-feedback">Por favor, seleciona um assunto.</div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="mensagem" class="form-label fw-bold">Mensagem</label>
+                                <textarea class="form-control border-2" id="mensagem" name="mensagem" rows="4"
+                                    placeholder="Escreve a tua mensagem aqui..." required></textarea>
+                                <div class="invalid-feedback">Por favor, escreve uma mensagem.</div>
+                            </div>
+
+                            <button type="submit" class="btn btn-dark w-100 fw-bold py-2 border-2">
+                                <i class="bi bi-send-fill me-2"></i>Enviar Mensagem
+                            </button>
+                        </form>
+
+                        <div id="mensagemSucesso" class="alert alert-success mt-3 d-none border-2 border-dark"
+                            role="alert">
+                            <i class="bi bi-check-circle-fill me-2"></i>Mensagem enviada com sucesso!
+                        </div>
+                    </div>
+
+                </div>
+            </div>
     </footer>
 </body>
 
