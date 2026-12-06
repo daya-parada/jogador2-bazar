@@ -468,6 +468,86 @@ body {
     }
 }
 
+/* ==================== INFO (IGOR) ==================== */
+.info-list {
+    font-family: "Press Start 2P", "Courier New", monospace;
+    font-size: 9px;
+    line-height: 2;
+}
+
+.estado-item {
+    border-bottom: 4px dashed #c2c3c7;
+    padding: 20px 0;
+}
+
+.estado-item:last-child {
+    border-bottom: 0;
+}
+
+.estado-item h3 {
+    font-family: "Press Start 2P", "Courier New", monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+}
+
+.stars .bi {
+    color: #ffa300;
+    font-size: 18px;
+}
+
+.info-entrega .tile-icon {
+    font-size: 30px;
+    line-height: 1;
+    text-shadow: 3px 3px 0 #000000;
+}
+
+.info-entrega h3 {
+    font-family: "Press Start 2P", "Courier New", monospace;
+    font-size: 10px;
+    line-height: 1.8;
+    text-transform: uppercase;
+}
+.bar-green {
+    background-color: #00e436;
+   
+}
+
+.bar-blue {
+    background-color: #29adff;
+    
+}
+
+.bar-yellow {
+    background-color: #ffec27;
+}
+
+.bar-orange {
+    background-color: #ffa300;
+    
+}
+
+.bar-red {
+    background-color: #ff004d;
+    color: #fff1e8;
+}
+
+.bar-lilac {
+    background-color: #83769c;
+    color: #fff1e8;
+}
+
+.text-red {
+    color: #ff004d;
+}
+
+.text-sky {
+    color: #29adff;
+}
+
+.text-lime {
+    color: #00e436;
+}
+
 /* xx==xx==xx==xx==xx== (IGOR - HERO) xx==xx==xx==xx==xx== */
 
 /* xx==xx==xx==xx==xx== (IGOR - Atalhos) xx==xx==xx==xx==xx== */

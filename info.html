@@ -54,25 +54,230 @@
     </header> <!-- xx==xx== FIM do header  xx==xx== -->
 
     <!-- ===== main (IGOR) ===== -->
-    <main class="container py-5 flex-grow-1">
+<main class="container py-5 flex-grow-1">
 
-        <header class="mb-4">
-            <h1>Info</h1>
-        </header>
-        
-        <section id="comprar" class="py-5" aria-label="Como comprar">
-            <!-- Passo a passo para comprar -->
-        </section>
+    <header class="stage-title mb-4 mb-md-5">
 
-        <section id="vender" class="py-5" aria-label="Como vender">
-            <!-- Passo a passo para vender -->
-        </section>
+        <h1 class="mb-2">Info</h1>
 
-        <section id="entregas" class="py-5" aria-label="Entregas e pagamentos">
-            <!-- Recolha em mão, envio por correio, pagamento -->
-        </section>
+        <p class="lead mb-0">
+            O manual do jogador: tudo o que precisa de saber.
+        </p>
 
-    </main> <!-- xx==xx== FIM do  main  (IGOR)  xx==xx== -->
+    </header>
+
+    <div class="row row-cols-1 row-cols-md-2 g-4 g-md-5">
+
+        <!-- COMO COMPRAR -->
+
+        <div class="col">
+
+            <section class="px-window h-100" aria-labelledby="comprar-titulo">
+
+                <div class="px-window-bar bar-green d-flex justify-content-between align-items-center gap-2 px-3 py-2">
+
+                    <h2 class="font-pixel text-mini mb-0 d-flex align-items-center gap-2" id="comprar-titulo">
+                        <i class="bi bi-cart3"></i>
+                        Como comprar
+                    </h2>
+
+                    <span class="d-flex gap-2">
+                        <span class="px-dot dot-yellow"></span>
+                        <span class="px-dot dot-green"></span>
+                        <span class="px-dot dot-red"></span>
+                    </span>
+
+                </div>
+
+                <div class="p-3 p-md-4">
+
+                    <ol class="info-list d-grid gap-3 ps-4 mb-0">
+                        <li>Procure no catálogo ou use os filtros por idade e estado.</li>
+                        <li>Adicione os itens ao carrinho — pode juntar vários vendedores.</li>
+                        <li>Finalize a compra e escolha a entrega.</li>
+                        <li>O vendedor contacta-o para combinar o pagamento.</li>
+                    </ol>
+
+                </div>
+
+            </section>
+
+        </div>
+
+        <!-- COMO VENDER -->
+
+        <div class="col">
+
+            <section class="px-window h-100" aria-labelledby="vender-titulo">
+
+                <div class="px-window-bar bar-yellow d-flex justify-content-between align-items-center gap-2 px-3 py-2">
+
+                    <h2 class="font-pixel text-mini mb-0 d-flex align-items-center gap-2" id="vender-titulo">
+                        <i class="bi bi-plus-square"></i>
+                        Como vender
+                    </h2>
+
+                    <span class="d-flex gap-2">
+                        <span class="px-dot dot-yellow"></span>
+                        <span class="px-dot dot-green"></span>
+                        <span class="px-dot dot-red"></span>
+                    </span>
+
+                </div>
+
+                <div class="p-3 p-md-4">
+
+                    <ol class="info-list d-grid gap-3 ps-4 mb-0">
+                        <li>Crie a sua conta gratuita na Área do Cliente.</li>
+                        <li>Clique em <strong>Vender item</strong> e preencha a ficha.</li>
+                        <li>Adicione fotos com boa luz e indique o estado real.</li>
+                        <li>Quando alguém comprar, recebe uma notificação.</li>
+                    </ol>
+
+                </div>
+
+            </section>
+
+        </div>
+
+        <!-- ESTADO DOS ITENS -->
+
+        <div class="col">
+
+            <section class="px-window h-100" aria-labelledby="estado-titulo">
+
+                <div class="px-window-bar bar-orange d-flex justify-content-between align-items-center gap-2 px-3 py-2">
+
+                    <h2 class="font-pixel text-mini mb-0 d-flex align-items-center gap-2" id="estado-titulo">
+                        <i class="bi bi-star-fill"></i>
+                        Estado dos itens
+                    </h2>
+
+                    <span class="d-flex gap-2">
+                        <span class="px-dot dot-yellow"></span>
+                        <span class="px-dot dot-green"></span>
+                        <span class="px-dot dot-red"></span>
+                    </span>
+
+                </div>
+
+                <div class="p-3 p-md-4">
+
+                    <ul class="list-unstyled mb-0">
+
+                        <li class="estado-item d-flex flex-column flex-sm-row gap-2 gap-sm-4 py-3">
+
+                            <span class="stars d-inline-flex gap-1 flex-shrink-0">
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                            </span>
+
+                            <div>
+                                <h3 class="mb-1">Como novo</h3>
+                                <p class="mb-0">Sem marcas de uso, completo, pode ter a embalagem.</p>
+                            </div>
+
+                        </li>
+
+                        <li class="estado-item d-flex flex-column flex-sm-row gap-2 gap-sm-4 py-3">
+
+                            <span class="stars d-inline-flex gap-1 flex-shrink-0">
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star"></i>
+                            </span>
+
+                            <div>
+                                <h3 class="mb-1">Bom estado</h3>
+                                <p class="mb-0">Pequenos sinais de uso, funciona na perfeição.</p>
+                            </div>
+
+                        </li>
+
+                        <li class="estado-item d-flex flex-column flex-sm-row gap-2 gap-sm-4 py-3">
+
+                            <span class="stars d-inline-flex gap-1 flex-shrink-0">
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star"></i>
+                                <i class="bi bi-star"></i>
+                            </span>
+
+                            <div>
+                                <h3 class="mb-1">Usado</h3>
+                                <p class="mb-0">Marcas visíveis ou peças em falta (descritas no anúncio).</p>
+                            </div>
+
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </section>
+
+        </div>
+
+        <!-- ENTREGAS -->
+
+        <div class="col">
+
+            <section class="px-window h-100" aria-labelledby="entregas-titulo">
+
+                <div class="px-window-bar bar-blue d-flex justify-content-between align-items-center gap-2 px-3 py-2">
+
+                    <h2 class="font-pixel text-mini mb-0 d-flex align-items-center gap-2" id="entregas-titulo">
+                        <i class="bi bi-truck"></i>
+                        Entregas
+                    </h2>
+
+                    <span class="d-flex gap-2">
+                        <span class="px-dot dot-yellow"></span>
+                        <span class="px-dot dot-green"></span>
+                        <span class="px-dot dot-red"></span>
+                    </span>
+
+                </div>
+
+                <div class="p-3 p-md-4">
+
+                    <div class="d-grid gap-4">
+
+                        <div class="d-flex gap-3 info-entrega">
+
+                            <i class="bi bi-hand-thumbs-up-fill tile-icon tile-green flex-shrink-0"></i>
+
+                            <div>
+                                <h3 class="mb-2 font-pixel">Em mão — grátis</h3>
+                                <p class="mb-0">Combine um ponto de encontro com o vendedor.</p>
+                            </div>
+
+                        </div>
+
+                        <div class="d-flex gap-3 info-entrega">
+
+                            <i class="bi bi-truck tile-icon tile-orange flex-shrink-0"></i>
+
+                            <div>
+                                <h3 class="mb-2 font-pixel">Correio — Desde €3,90</h3>
+                                <p class="mb-0">Envio registado para todo o país em 2 a 4 dias úteis.</p>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </div>
+
+</main>
+
+    <!-- xx==xx== FIM do  main  (IGOR)  xx==xx== -->
 
     <!-- ===== INICIO footer (POSSÍVEL CONFLITO, CUIDADO AO ALTERAR!) ===== -->
     <footer class="footer-px mt-5 pt-5 pb-4">
