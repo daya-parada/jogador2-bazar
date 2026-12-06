@@ -1,5 +1,22 @@
 // ==================== (JOÃO) ===================
-// javascript do joão aqui
+
+document.addEventListener("DOMContentLoaded", function () {
+    
+    // Seleciona o botão pelo ID
+    const btnTopo = document.getElementById("btnTopo");
+
+    if (btnTopo) {
+        // Quando o utilizador clica no botão:
+        btnTopo.addEventListener("click", function () {
+            // Faz a página subir suavemente até ao topo
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+        });
+    }
+
+});
 // xx==xx==xx==xx==xx== (JOÃO) xx==xx==xx==xx==xx==
 
 
