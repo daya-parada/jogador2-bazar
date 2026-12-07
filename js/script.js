@@ -17,6 +17,64 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 });
+
+// ----- formularios de contacto (modal e pagina contato) -----
+
+// um campo esta certo se nao estiver vazio e o email tiver formato valido
+function campoContactoValido(campo) {
+    if (campo.type === "email") {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(campo.value.trim());
+    }
+    return campo.value.trim() !== "";
+}
+
+// valida um formulario de contacto e mostra a sua mensagem de sucesso
+function ligarFormContacto(form, sucesso) {
+    form.addEventListener("submit", function (evento) {
+        evento.preventDefault(); // a pagina nao recarrega
+        let tudoCerto = true;
+
+        // pinta cada campo de verde ou vermelho
+        for (const campo of form.querySelectorAll("input, select, textarea")) {
+            if (campoContactoValido(campo)) {
+                campo.classList.remove("is-invalid");
+                campo.classList.add("is-valid");
+            } else {
+                campo.classList.remove("is-valid");
+                campo.classList.add("is-invalid");
+                tudoCerto = false;
+            }
+        }
+
+        if (tudoCerto) {
+            sucesso.classList.remove("d-none"); // mostra mensagem enviada
+            form.reset();
+            for (const campo of form.querySelectorAll(".is-valid")) {
+                campo.classList.remove("is-valid");
+            }
+        } else {
+            sucesso.classList.add("d-none");
+        }
+    });
+}
+
+// formulario do modal (todas as paginas)
+const formContacto = document.getElementById("formContacto");
+if (formContacto) {
+    const sucessoModal = document.getElementById("mensagemSucesso");
+    ligarFormContacto(formContacto, sucessoModal);
+
+    // ao fechar o modal esconde a mensagem de sucesso
+    document.getElementById("modalContacto").addEventListener("hidden.bs.modal", function () {
+        sucessoModal.classList.add("d-none");
+    });
+}
+
+// formulario da pagina contato
+const formContactoPagina = document.getElementById("formContactoPage");
+if (formContactoPagina) {
+    ligarFormContacto(formContactoPagina, document.getElementById("sucessoContactoPage"));
+}
 // xx==xx==xx==xx==xx== (JOÃO) xx==xx==xx==xx==xx==
 
 
