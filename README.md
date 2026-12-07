@@ -1,7 +1,6 @@
 # Jogador 2 Bazar
 
-Bazar online de livros, brinquedos e utilidades usados para crianças.
-Projeto escolar feito com HTML, CSS (Bootstrap 5.3) e JavaScript.
+(em construcao)
 
 ## Fontes das imagens
 
@@ -22,5 +21,3 @@ Imagens dos produtos do catálogo (pasta `img/produtos/`), com a página onde ca
 | Trotinete infantil | `trotinete.png` | [Pixabay](https://pixabay.com/illustrations/scooter-children-scooter-locomotion-3128709/) | licença de conteúdo Pixabay |
 | Xilofone arco-íris | `xilofone.png` | [CleanPNG](https://www.cleanpng.com/png-colorful-rainbow-xylophone-with-mallets-4q6huw/download-png.html) | uso pessoal e não comercial |
 | Tamagotchi | `tamagotchi.png` | [CleanPNG](https://www.cleanpng.com/png-blue-tamagotchi-pet-with-ball-chain-cj47y0/) | uso pessoal e não comercial |
-
-As imagens foram reduzidas para no máximo 600 px para o site carregar mais depressa.
