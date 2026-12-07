@@ -511,6 +511,119 @@
 </div>        <!-- row -->
 
 </main>
+
+    <!-- ===== (DAYANE) carrinho lateral ===== -->
+    <aside class="offcanvas offcanvas-end offcanvas-px catalogo" tabindex="-1" id="carrinho" aria-labelledby="carrinho-titulo">
+        <div class="offcanvas-header justify-content-between gap-3 p-3">
+            <h2 class="mb-0 d-flex align-items-center gap-2" id="carrinho-titulo"><i class="bi bi-cart3" aria-hidden="true"></i> Inventário</h2>
+            <button class="btn btn-px btn-sm" type="button" data-bs-dismiss="offcanvas" aria-label="Fechar"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+        </div>
+        <div class="offcanvas-body p-4 d-flex flex-column">
+            <p id="carrinho-qtd" class="text-mini mb-2"></p>
+            
+            <!-- o script.js cria aqui as linhas do carrinho -->
+            <ul id="carrinho-lista" class="list-unstyled mb-4"></ul>
+            <div class="mt-auto">
+                <div class="d-flex justify-content-between mb-2"><span>Subtotal</span><span id="carrinho-subtotal">€0,00</span></div>
+                <div class="d-flex justify-content-between mb-3"><span>Entrega</span><span>A escolher</span></div>
+                <div class="d-flex justify-content-between align-items-center px-row pt-3 mb-4">
+                    <span class="text-mini">Total</span><span id="carrinho-total" class="price">€0,00</span>
+                </div>
+                <button id="carrinho-finalizar" class="btn btn-px btn-px-green btn-lg w-100 d-flex align-items-center justify-content-center gap-2" type="button">
+                    <i class="bi bi-flag-fill" aria-hidden="true"></i> Finalizar compra
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ===== (DAYANE) modal do checkout ===== -->
+    <div class="modal fade modal-px" id="checkout" tabindex="-1" role="dialog" aria-labelledby="checkout-titulo" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+            <form id="form-checkout" class="modal-content catalogo" novalidate>
+                <div class="modal-header justify-content-between gap-3 p-3">
+                    <h2 class="modal-title d-flex align-items-center gap-2" id="checkout-titulo"><i class="bi bi-flag-fill" aria-hidden="true"></i> Último nível: checkout</h2>
+                    <button class="btn btn-px btn-sm" type="button" data-bs-dismiss="modal" aria-label="Fechar"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="row g-4">
+                        <!-- dados cliente -->
+                        <div class="col-12 col-md-7">
+                            <div class="mb-4">
+                                <label class="form-label" for="co-nome">Nome completo</label>
+                                <input class="form-control" id="co-nome" name="nome" type="text" placeholder="Ana Silva" autocomplete="name" aria-describedby="co-nome-erro">
+                                <div class="invalid-feedback" id="co-nome-erro"></div>
+                                <div class="valid-feedback">Tudo certo!</div>
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label" for="co-email">Email</label>
+                                <input class="form-control" id="co-email" name="email" type="email" placeholder="o.seu@email.pt" autocomplete="email" aria-describedby="co-email-erro">
+                                <div class="invalid-feedback" id="co-email-erro"></div>
+                                <div class="valid-feedback">Tudo certo!</div>
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label" for="co-tel">Telemóvel</label>
+                                <input class="form-control" id="co-tel" name="telemovel" type="tel" placeholder="912 345 678" autocomplete="tel" aria-describedby="co-tel-erro">
+                                <div class="invalid-feedback" id="co-tel-erro"></div>
+                                <div class="valid-feedback">Tudo certo!</div>
+                            </div>
+                            <fieldset class="mb-2">
+                                <legend class="form-label">Entrega</legend>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="radio" name="entrega" value="maos" id="co-maos" checked>
+                                    <label class="form-check-label" for="co-maos">Recolha em mão com o vendedor: grátis</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="entrega" value="correio" id="co-ctt">
+                                    <label class="form-check-label" for="co-ctt">Envio por correio: €3,90</label>
+                                </div>
+                            </fieldset>
+                        </div>
+                        <!-- resumo da compra -->
+                        <div class="col-12 col-md-5">
+                            <div class="px-tile p-3">
+                                <p class="text-mini mb-3">Resumo</p>
+                                <div id="co-resumo" class="mb-2"></div>
+                                <div class="d-flex justify-content-between mb-3"><span>Entrega</span><span id="co-portes">Grátis</span></div>
+                                <div class="d-flex justify-content-between align-items-center px-row pt-3">
+                                    <span class="text-mini">Total</span><span id="co-total" class="price">€0,00</span>
+                                </div>
+                            </div>
+                            <p class="product-meta mt-4 mb-0"><i class="bi bi-info-circle" aria-hidden="true"></i> O pagamento é combinado diretamente com quem vende, na entrega.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer p-3 gap-3">
+                    <button class="btn btn-px" type="button" data-bs-dismiss="modal">Voltar</button>
+                    <button class="btn btn-px btn-px-green d-flex align-items-center gap-2" type="submit"><i class="bi bi-check-square-fill" aria-hidden="true"></i> Confirmar compra</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===== (DAYANE) carrinho ===== -->
+    <div class="modal fade modal-level" id="levelComplete" tabindex="-1" role="dialog" aria-labelledby="lc-titulo" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content catalogo text-center">
+                <div class="modal-body p-4 p-md-5">
+                    <h2 class="lc-title mb-4" id="lc-titulo">Level Complete!</h2>
+                    <div class="d-flex justify-content-center align-items-end gap-3 mb-4" aria-hidden="true">
+                        <i class="bi bi-star-fill fs-4 text-blue"></i>
+                        <i class="bi bi-trophy-fill lc-trophy"></i>
+                        <i class="bi bi-star-fill fs-4 text-pink"></i>
+                    </div>
+                    <p class="lead mb-4">A sua compra foi concluída com sucesso!</p>
+                    <div class="lc-board text-start p-3 mb-4">
+                        <div class="px-row d-flex justify-content-between align-items-center py-2"><span>Itens recolhidos</span><span id="lc-itens" class="lc-value"></span></div>
+                        <div class="px-row d-flex justify-content-between align-items-center py-2"><span>Total</span><span id="lc-total" class="lc-value"></span></div>
+                        <div class="px-row d-flex justify-content-between align-items-center py-2"><span>Bónus</span><span class="lc-value">+50 XP</span></div>
+                        <div class="px-row d-flex justify-content-between align-items-center py-2"><span>Pedido</span><span id="lc-pedido" class="lc-value"></span></div>
+                    </div>
+                    <p class="product-meta mb-4"><i class="bi bi-star-fill text-green" aria-hidden="true"></i> Os vendedores vão receber uma mensagem para combinar a entrega.</p>
+                    <button class="btn btn-px btn-px-yellow" type="button" data-bs-dismiss="modal">Continuar a jogar</button>
+                </div>
+            </div>
+        </div>
+    </div> <!-- xx==xx== FIM carrinho (DAYANE) xx==xx== -->
     <!-- xx==xx== FIM do main (IGOR) xx==xx== -->
 
 
