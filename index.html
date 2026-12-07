@@ -20,7 +20,7 @@
         <div class="hud py-3">
             <div class="container d-flex justify-content-between align-items-center gap-3">
                 <span>Game over <span class="hud-hl">para o desperdício!</span></span>
-                <span class="d-none d-md-inline">Hi-score <i class="bi bi-coin hud-coin" aria-hidden="true"></i> <span class="hud-hl">3.522 itens trocados</span></span>
+                <span class="d-none d-md-inline">Hi-score <i class="bi bi-coin hud-coin" aria-hidden="true"></i> <span class="hud-hl">3.522 itens reutilizados</span></span>
             </div>
         </div>
         <!-- navbar -->
@@ -71,7 +71,7 @@
 
             <h2 class="font-pixel text-mini mb-0 d-flex align-items-center gap-2">
                 <i class="bi bi-person-arms-up" aria-hidden="true"></i>
-                Compra • Venda • Troca
+                Compra • Venda • Reutiliza
             </h2>
 
             <span class="d-flex gap-2" aria-hidden="true">
@@ -88,17 +88,17 @@
 
                 <div class="col-lg-8">
 
-                    <h2 class="hero-title mb-3">
+                    <h1 class="hero-title mb-3">
                         Dá uma
                         <span class="hero-hl-yellow">segunda vida</span>
-                        a roupas, brinquedos e achados retro!
-                    </h2>
+                        a livros, brinquedos e utilidades!
+                    </h1>
 
                     <p class="hero-lead mb-4">
                         No <strong>Jogador 2 Bazar</strong>,
-                        o que não usas ganha nova vida:
-                        pontos, trocas e nostalgia,
-                        com menos desperdício.
+                        o que já não usas passa para outra família:
+                        preços baixos, muita nostalgia
+                        e menos desperdício.
                     </p>
 
                     <div class="d-flex flex-wrap gap-3">
@@ -113,9 +113,9 @@
 
                         <a href="info.html" class="btn btn-px btn-px-yellow">
 
-                            <i class="bi bi-arrow-left-right me-2" aria-hidden="true"></i>
+                            <i class="bi bi-tag-fill me-2" aria-hidden="true"></i>
 
-                            Como vender ou trocar
+                            Como vender
 
                         </a>
 
@@ -136,33 +136,33 @@
 
                             <li class="d-flex align-items-start gap-2 mb-3">
 
-                                <i class="bi bi-bag-heart-fill text-pink" aria-hidden="true"></i>
+                                <i class="bi bi-book text-blue" aria-hidden="true"></i>
 
                                 <span>
-                                    <strong>Roupa & Acessórios:</strong>
-                                    peças usadas com pinta!
+                                    <strong>Livros:</strong>
+                                    histórias prontas para um novo leitor.
                                 </span>
 
                             </li>
 
                             <li class="d-flex align-items-start gap-2 mb-3">
 
-                                <i class="bi bi-dice-5-fill text-blue" aria-hidden="true"></i>
+                                <i class="bi bi-puzzle text-pink" aria-hidden="true"></i>
 
                                 <span>
-                                    <strong>Brinquedos & Retro:</strong>
-                                    jogos, figuras e clássicos prontos a jogar.
+                                    <strong>Brinquedos:</strong>
+                                    jogos, peluches e clássicos prontos a jogar.
                                 </span>
 
                             </li>
 
                             <li class="d-flex align-items-start gap-2 mb-3">
 
-                                <i class="bi bi-repeat text-green" aria-hidden="true"></i>
+                                <i class="bi bi-backpack text-green" aria-hidden="true"></i>
 
                                 <span>
-                                    <strong>Troca & Venda:</strong>
-                                    ganha saldo no bazar com as tuas transações.
+                                    <strong>Utilidades:</strong>
+                                    mochilas, carrinhos de bebé e outros achados do dia a dia.
                                 </span>
 
                             </li>
@@ -193,26 +193,120 @@
 
 <!-- ===== fim do hero IGOR ===== -->
 
-        <!-- ===== IGOR ===== -->
-        <section id="destaques" class="py-5" aria-label="Produtos em destaque">
-            <!-- Alguns produtos em destaque -->
+        <!-- ===== novidades (DAYANE) ===== -->
+        <section id="destaques" class="py-5" aria-labelledby="destaques-titulo">
+            <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mb-4">
+                <h2 id="destaques-titulo" class="secao-titulo mb-0">
+                    <i class="bi bi-stars" aria-hidden="true"></i>
+                    Novidades no bazar
+                </h2>
+                <a href="catalogue.html" class="btn btn-px btn-px-yellow">
+                    <i class="bi bi-shop me-2" aria-hidden="true"></i> Ver catálogo completo
+                </a>
+            </div>
+            <!-- o script.js cria aqui 4 cartoes do catalogo -->
+            <div id="destaques-grelha" class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4 catalogo"></div>
+        </section>
+
+        <!-- ===== como funciona (DAYANE) ===== -->
+        <section id="como-funciona" class="py-5" aria-labelledby="como-titulo">
+            <h2 id="como-titulo" class="secao-titulo mb-4">
+                <i class="bi bi-joystick" aria-hidden="true"></i>
+                Como funciona
+            </h2>
+
+            <div class="row row-cols-1 row-cols-md-3 g-4">
+                <div class="col">
+                    <article class="px-tile h-100 p-4 text-center">
+                        <i class="bi bi-search tile-icon tile-pink" aria-hidden="true"></i>
+                        <p class="stage-num mt-3 mb-2">Level 1</p>
+                        <h3 class="mb-3">Procura</h3>
+                        <p class="mb-0">Explora o catálogo e filtra por categoria, idade, estado ou preço.</p>
+                    </article>
+                </div>
+                <div class="col">
+                    <article class="px-tile h-100 p-4 text-center">
+                        <i class="bi bi-cart-plus-fill tile-icon tile-blue" aria-hidden="true"></i>
+                        <p class="stage-num mt-3 mb-2">Level 2</p>
+                        <h3 class="mb-3">Junta ao carrinho</h3>
+                        <p class="mb-0">Escolhe os teus achados e confirma a compra em poucos cliques.</p>
+                    </article>
+                </div>
+                <div class="col">
+                    <article class="px-tile h-100 p-4 text-center">
+                        <i class="bi bi-hand-thumbs-up-fill tile-icon tile-green" aria-hidden="true"></i>
+                        <p class="stage-num mt-3 mb-2">Level 3</p>
+                        <h3 class="mb-3">Recebe</h3>
+                        <p class="mb-0">Recolhe em mão com quem vende ou recebe por correio.</p>
+                    </article>
+                </div>
+            </div>
         </section>
     
        
-    </main> <!-- xx==xx== FIM do main (IGOR) xx==xx== -->
+    </main> <!-- xx==xx== FIM do main xx==xx== -->
 
-    <footer class="footer-px mt-6 pt-5 pb-4">
-         <!-- ===== em construcao ===== -->
-    </footer> <!-- xx==xx== FIM do footer xx==xx== -->
-</body>
-</html>
-    
+    <!-- ========================================= footer (JOAO) ========================================= -->
+    <footer class="pixel-footer mt-4 py-3">
+        <div class="container">
 
-    </main> <!-- xx==xx== FIM do main (IGOR) xx==xx== -->
+            <!-- Grelha de 4 colunas -->
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-2 text-center">
 
+                <div class="col">
+                    <div class="pixel-card h-100 p-2 d-flex flex-column justify-content-center align-items-center">
+                        <div class="d-flex align-items-center gap-2 mb-1">
+                            <i class="bi bi-recycle fs-4 text-success"></i>
+                            <span class="fw-bold text-uppercase small">Reutilizar</span>
+                        </div>
+                        <p class="mb-0 text-muted extra-small">Dê 2ª vida a brinquedos e livros.</p>
+                    </div>
+                </div>
 
-    <footer class="footer-px mt-6 pt-5 pb-4">
-         <!-- ===== em construcao ===== -->
+                <div class="col">
+                    <div class="pixel-card h-100 p-2 d-flex flex-column justify-content-center align-items-center">
+                        <div class="d-flex align-items-center gap-2 mb-1">
+                            <i class="bi bi-people-fill fs-4 text-warning"></i>
+                            <span class="fw-bold text-uppercase small">Comunidade</span>
+                        </div>
+                        <p class="mb-0 text-muted extra-small">Feito por e para a vizinhança.</p>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="pixel-card h-100 p-2 d-flex flex-column justify-content-center align-items-center">
+                        <div class="d-flex align-items-center gap-2 mb-1">
+                            <i class="bi bi-truck fs-4 text-info"></i>
+                            <span class="fw-bold text-uppercase small">Entregas</span>
+                        </div>
+                        <p class="mb-0 text-muted extra-small">Recolha em mão ou envio por correio.</p>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="pixel-card h-100 p-2 highlight-card d-flex flex-column justify-content-center align-items-center">
+                        <div class="d-flex align-items-center gap-2 mb-1">
+                            <i class="bi bi-controller fs-4 text-danger"></i>
+                            <span class="fw-bold text-uppercase small">Jogador 2</span>
+                        </div>
+                        <p class="mb-0 text-muted extra-small">Sem desperdício. Mais diversão!</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Linha do Copyright e Botão TOP em tamanho reduzido -->
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-center mt-3 pt-2 border-top border-2 border-dark">
+                <p class="mb-1 mb-md-0 extra-small fw-bold">
+                    © <span id="ano-atual"></span> JOGADOR 2 BAZAR · Feito com <i class="bi bi-heart-fill text-danger"></i> em Portugal.
+                </p>
+
+                <button id="btnTopo" class="btn btn-pixel btn-sm py-0 px-2 extra-small fw-bold">
+                    <i class="bi bi-arrow-up-square-fill me-1"></i> TOP
+                </button>
+            </div>
+
+        </div>
     </footer> <!-- xx==xx== FIM do footer xx==xx== -->
 </body>
 </html>

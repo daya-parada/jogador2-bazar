@@ -1,0 +1,582 @@
+/* =========================================================
+   BASE.CSS — Base partilhada da Área do Cliente
+   =========================================================
+   Propósito:
+     Identidade visual "pixel" (estilo consola de 8 bits) usada em
+     toda a Área do Cliente: cores, letra, contornos, janelas,
+     botões, etiquetas e formulários com validação.
+
+   Depende de:
+     Bootstrap 5.3 (carregado antes) e das fontes "Press Start 2P"
+     e "VT323" (Google Fonts).
+
+   Usado por:
+     client.html (e qualquer página que queira o mesmo estilo).
+     Os estilos específicos da área do cliente estão em client.css.
+
+   Convenções:
+     - Prefixo "px-" / "btn-px" → componentes da identidade pixel.
+     - Tamanhos de letra em px (1rem = 16px).
+     - Nomes de classes em inglês; textos visíveis em português.
+
+   Índice:
+     1. Tokens (variáveis CSS)
+     2. Reset e fundo
+     3. Tipografia
+     4. Forma: contorno de pixel + sombra em degrau
+     5. Janelas
+     6. Botões
+     7. Estrelas de estado
+     8. Linhas de lista
+     9. Etiquetas (badges)
+    10. Formulários e validação
+   ========================================================= */
+
+
+/* =========================================================
+   1. TOKENS
+   Variáveis CSS reutilizadas em todo o projeto. Para mudar uma cor
+   ou um tamanho, altera-se aqui e muda em todo o lado.
+   ========================================================= */
+:root {
+    /* ---- Paleta de 16 cores (--c0 a --c15) ---- */
+    --c0: #000000;
+    /* preto        */
+    --c1: #1d2b53;
+    /* azul-noite   */
+    --c2: #7e2553;
+    /* ameixa       */
+    --c3: #008751;
+    /* verde-musgo  */
+    --c4: #ab5236;
+    /* castanho     */
+    --c5: #5f574f;
+    /* cinza-escuro */
+    --c6: #c2c3c7;
+    /* cinza-claro  */
+    --c7: #fff1e8;
+    /* creme        */
+    --c8: #ff004d;
+    /* vermelho     */
+    --c9: #ffa300;
+    /* laranja      */
+    --c10: #ffec27;
+    /* amarelo      */
+    --c11: #00e436;
+    /* verde-lima   */
+    --c12: #29adff;
+    /* azul-céu     */
+    --c13: #83769c;
+    /* lilás        */
+    --c14: #ff77a8;
+    /* rosa         */
+    --c15: #ffccaa;
+    /* pêssego      */
+
+    /* ---- Tipografia ---- */
+    --font-pixel: "Press Start 2P", "Courier New", monospace;
+    /* títulos, botões, etiquetas */
+    --font-body: "VT323", "Courier New", monospace;
+    /* texto corrido */
+
+    /* ---- Unidade de "pixel": espessura base dos contornos ---- */
+    --px: 4px;
+
+    /* ---- Ajustes ao Bootstrap: sem cantos arredondados ---- */
+    --bs-border-radius: 0;
+    --bs-border-radius-sm: 0;
+    --bs-border-radius-lg: 0;
+    --bs-border-radius-xl: 0;
+    --bs-border-radius-xxl: 0;
+    --bs-border-radius-pill: 0;
+
+    /* ---- Ajustes ao Bootstrap: texto, fundo e ligações ---- */
+    --bs-body-font-family: var(--font-body);
+    --bs-body-font-size: 21px;
+    --bs-body-line-height: 1.3;
+    --bs-body-color: var(--c7);
+    --bs-body-bg: var(--c1);
+    --bs-link-color-rgb: 41, 173, 255;
+    --bs-link-hover-color-rgb: 255, 236, 39;
+
+    /* ---- Cores dos estados de validação do Bootstrap ---- */
+    --bs-form-invalid-color: var(--c8);
+    --bs-form-invalid-border-color: var(--c8);
+    --bs-form-valid-color: var(--c3);
+    --bs-form-valid-border-color: var(--c3);
+}
+
+
+/* =========================================================
+   2. RESET E FUNDO
+   ========================================================= */
+
+/* Nenhum canto arredondado, em lado nenhum (!important para vencer o Bootstrap). */
+*,
+*::before,
+*::after {
+    border-radius: 0 !important;
+}
+
+/* Cor do texto selecionado com o rato. */
+::selection {
+    background: var(--c14);
+    color: var(--c0);
+}
+
+/* Fundo da página: grelha de pixels desenhada com dois gradientes lineares. */
+body {
+    background-color: var(--c1);
+    background-image:
+        linear-gradient(var(--c0) 2px, transparent 2px),
+        linear-gradient(90deg, var(--c0) 2px, transparent 2px);
+    background-size: 32px 32px;
+}
+
+
+/* =========================================================
+   3. TIPOGRAFIA
+   ========================================================= */
+
+/* Títulos e ".font-pixel": letra pixel, maiúsculas, quebra de palavras longas. */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.h1,
+.h2,
+.h3,
+.h4,
+.h5,
+.h6,
+.font-pixel {
+    font-family: var(--font-pixel);
+    line-height: 1.6;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+}
+
+/* Tamanhos fluidos: crescem com a largura do ecrã, entre um mínimo e um máximo. */
+h1,
+.h1 {
+    font-size: clamp(17px, 4vw, 28px);
+}
+
+h2,
+.h2 {
+    font-size: clamp(14px, 3vw, 19px);
+}
+
+h3,
+.h3 {
+    font-size: clamp(12px, 2.2vw, 14px);
+}
+
+/* Texto pequeno em letra pixel (rótulos, estatísticas). */
+.text-mini {
+    font-family: var(--font-pixel);
+    font-size: 9px;
+    text-transform: uppercase;
+    line-height: 1.8;
+}
+
+/* Parágrafo de destaque por baixo do título da página. */
+.lead {
+    font-size: 25px;
+}
+
+/* Cores de texto da paleta. */
+.text-red {
+    color: var(--c8);
+}
+
+.text-yellow {
+    color: var(--c10);
+}
+
+.text-lime {
+    color: var(--c11);
+}
+
+.text-sky {
+    color: var(--c12);
+}
+
+.text-pink {
+    color: var(--c14);
+}
+
+
+/* =========================================================
+   4. FORMA: contorno de pixel + sombra em degrau
+   O "contorno" é feito só com box-shadow (quatro sombras de
+   desfoque 0, uma para cada lado), o que dá cantos "cortados".
+   A última sombra, deslocada, faz o degrau.
+
+   Variáveis locais (cada componente pode alterá-las):
+     --line    cor do contorno          (por defeito: preto)
+     --shadow  cor da sombra em degrau  (por defeito: preto)
+     --drop    distância da sombra      (por defeito: 3 × --px)
+   ========================================================= */
+.px-window,
+.btn-px,
+.px-tile,
+.px-badge,
+.progress-px,
+.form-control,
+.form-control:focus,
+.form-select,
+.form-select:focus,
+.nav-px .nav-link,
+.navbar-toggler,
+.navbar-toggler:focus,
+.btn-px:focus-visible {
+    --line: var(--c0);
+    --shadow: var(--c0);
+    --drop: calc(var(--px) * 3);
+    border: 0;
+    box-shadow:
+        calc(var(--px) * -1) 0 0 0 var(--line),
+        var(--px) 0 0 0 var(--line),
+        0 calc(var(--px) * -1) 0 0 var(--line),
+        0 var(--px) 0 0 var(--line),
+        var(--drop) var(--drop) 0 0 var(--shadow);
+}
+
+
+/* =========================================================
+   5. JANELAS
+   Caixa de conteúdo com uma barra de título colorida, como uma
+   janela de um jogo.
+
+   Estrutura:
+     <section class="px-window">
+       <div class="px-window-bar bar-red">...título...</div>
+       <div class="p-3">...conteúdo...</div>
+     </section>
+   ========================================================= */
+
+/* Corpo da janela. */
+.px-window {
+    background: var(--c7);
+    color: var(--c0);
+}
+
+/* Barra de título (azul por defeito; use ".bar-*" para outras cores). */
+.px-window-bar {
+    background: var(--c12);
+    color: var(--c0);
+    font-family: var(--font-pixel);
+    font-size: 10px;
+    text-transform: uppercase;
+    border-bottom: var(--px) solid var(--c0);
+}
+
+/* Título dentro da barra: o ".h6" do Bootstrap usa rem, aqui fica em px. */
+.px-window-bar .h6 {
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+/* Variantes de cor da barra. */
+.px-window-bar.bar-red {
+    background: var(--c8);
+    color: var(--c7);
+}
+
+.px-window-bar.bar-yellow {
+    background: var(--c10);
+}
+
+.px-window-bar.bar-green {
+    background: var(--c11);
+}
+
+.px-window-bar.bar-pink {
+    background: var(--c14);
+}
+
+.px-window-bar.bar-orange {
+    background: var(--c9);
+}
+
+.px-window-bar.bar-lilac {
+    background: var(--c13);
+    color: var(--c7);
+}
+
+/* Bolinhas decorativas no canto da barra (só visuais). */
+.px-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    background: var(--c7);
+    box-shadow: 0 0 0 2px var(--c0);
+}
+
+.px-dot.dot-red {
+    background: var(--c8);
+}
+
+.px-dot.dot-yellow {
+    background: var(--c10);
+}
+
+.px-dot.dot-green {
+    background: var(--c11);
+}
+
+/* Cartão simples (ícone + texto), sem barra de título. */
+.px-tile {
+    background: var(--c7);
+    color: var(--c0);
+}
+
+
+/* =========================================================
+   6. BOTÕES
+   Uso: <button class="btn btn-px btn-px-blue btn-lg">...</button>
+
+   Tamanhos: ".btn-sm" e ".btn-lg" (do Bootstrap, redefinidos aqui).
+   Cores: ".btn-px-red", ".btn-px-green", ".btn-px-blue", ".btn-px-yellow".
+   Sem cor, o botão fica creme.
+   ========================================================= */
+
+/* Botão base: configura as variáveis do Bootstrap para o estilo pixel. */
+.btn-px {
+    --drop: calc(var(--px) * 2);
+    --bs-btn-font-family: var(--font-pixel);
+    --bs-btn-font-size: 10px;
+    --bs-btn-line-height: 1.5;
+    --bs-btn-padding-x: 16px;
+    --bs-btn-padding-y: 13px;
+    --bs-btn-border-width: 0;
+    --bs-btn-bg: var(--c7);
+    --bs-btn-color: var(--c0);
+    --bs-btn-hover-bg: var(--c10);
+    --bs-btn-hover-color: var(--c0);
+    --bs-btn-active-bg: var(--c9);
+    --bs-btn-active-color: var(--c0);
+    text-transform: uppercase;
+    transition: none;
+    /* mudanças instantâneas, como num jogo 8-bit */
+}
+
+/* Foco por teclado: contorno tracejado (acessibilidade). */
+.btn-px:focus-visible {
+    outline: 2px dashed var(--c10);
+    outline-offset: 8px;
+}
+
+/* Ao clicar, o botão "afunda": desloca-se e a sombra encolhe. */
+.btn-px:active {
+    --drop: var(--px);
+    transform: translate(var(--px), var(--px));
+}
+
+/* Ícones dentro dos botões. */
+.btn-px .bi {
+    font-size: 16px;
+    line-height: 1;
+    vertical-align: -.15em;
+}
+
+/* Tamanhos. */
+.btn-px.btn-sm {
+    --bs-btn-font-size: 8px;
+    --bs-btn-padding-x: 11px;
+    --bs-btn-padding-y: 10px;
+}
+
+.btn-px.btn-lg {
+    --bs-btn-font-size: 12px;
+    --bs-btn-padding-x: 22px;
+    --bs-btn-padding-y: 16px;
+}
+
+.btn-px.btn-sm .bi {
+    font-size: 14px;
+}
+
+/* Cores. */
+.btn-px-red {
+    --bs-btn-bg: var(--c8);
+    --bs-btn-color: var(--c7);
+    --bs-btn-hover-bg: var(--c14);
+    --bs-btn-active-bg: var(--c2);
+    --bs-btn-active-color: var(--c7);
+}
+
+.btn-px-green {
+    --bs-btn-bg: var(--c11);
+    --bs-btn-active-bg: var(--c3);
+    --bs-btn-active-color: var(--c7);
+}
+
+.btn-px-blue {
+    --bs-btn-bg: var(--c12);
+    --bs-btn-active-bg: var(--c1);
+    --bs-btn-active-color: var(--c7);
+}
+
+.btn-px-yellow {
+    --bs-btn-bg: var(--c10);
+    --bs-btn-hover-bg: var(--c9);
+    --bs-btn-active-bg: var(--c4);
+    --bs-btn-active-color: var(--c7);
+}
+
+
+/* =========================================================
+   7. ESTRELAS DE ESTADO
+   Estrelas que indicam o estado de um item (como novo, bom, usado).
+   Uso: <span class="stars"><i class="bi bi-star-fill"></i>...</span>
+   ========================================================= */
+.stars .bi {
+    color: var(--c9);
+    font-size: 14px;
+}
+
+
+/* =========================================================
+   8. LINHAS DE LISTA
+   Linha com separador tracejado (carrinho, itens, pedidos, regras).
+   O último elemento não tem separador.
+   ========================================================= */
+.px-row {
+    border-bottom: 3px dashed var(--c6);
+}
+
+.px-row:last-child {
+    border-bottom: 0;
+}
+
+
+/* =========================================================
+   9. ETIQUETAS (BADGES)
+   Pequena etiqueta colorida. Amarelo por defeito.
+   Uso: <span class="px-badge badge-book">Livro</span>
+
+   Variantes:
+     .badge-book     azul     (livros)
+     .badge-utility  verde    (utilidades)
+     .badge-sold     cinzento (vendido)
+   ========================================================= */
+.px-badge {
+    --px: 2px;
+    /* contorno mais fino do que o normal */
+    --drop: 2px;
+    display: inline-block;
+    background: var(--c10);
+    color: var(--c0);
+    font-family: var(--font-pixel);
+    font-size: 7px;
+    line-height: 1.4;
+    text-transform: uppercase;
+    padding: 6px 8px;
+}
+
+.badge-book {
+    background: var(--c12);
+}
+
+.badge-utility {
+    background: var(--c11);
+}
+
+.badge-sold {
+    background: var(--c6);
+    color: var(--c5);
+}
+
+
+/* =========================================================
+   10. FORMULÁRIOS E VALIDAÇÃO
+   ========================================================= */
+
+/* Rótulo de um campo. */
+.form-label {
+    font-family: var(--font-pixel);
+    font-size: 8px;
+    text-transform: uppercase;
+    line-height: 1.8;
+}
+
+/* Campos de texto e listas de seleção. */
+.form-control,
+.form-select {
+    background-color: var(--c7);
+    color: var(--c0);
+    font-family: var(--font-body);
+    font-size: 21px;
+    line-height: 1.2;
+    transition: none;
+    /* mudanças de cor instantâneas, como num jogo 8-bit */
+}
+
+/* Campo com foco: o contorno fica azul. */
+.form-control:focus,
+.form-select:focus {
+    --line: var(--c12);
+    background-color: var(--c7);
+    color: var(--c0);
+}
+
+.form-control::placeholder {
+    color: var(--c5);
+}
+
+/* Estados de validação (classes aplicadas por validation.js):
+   o contorno de pixel muda de cor (vermelho = inválido, verde = válido). */
+.form-control.is-invalid,
+.form-control.is-invalid:focus,
+.form-select.is-invalid,
+.form-select.is-invalid:focus {
+    --line: var(--c8);
+}
+
+.form-control.is-valid,
+.form-control.is-valid:focus,
+.form-select.is-valid,
+.form-select.is-valid:focus {
+    --line: var(--c3);
+}
+
+/* Repete o box-shadow em :focus porque o Bootstrap o substitui nesse estado. */
+.form-control.is-invalid:focus,
+.form-control.is-valid:focus,
+.form-select.is-invalid:focus,
+.form-select.is-valid:focus {
+    box-shadow:
+        calc(var(--px) * -1) 0 0 0 var(--line),
+        var(--px) 0 0 0 var(--line),
+        0 calc(var(--px) * -1) 0 0 var(--line),
+        0 var(--px) 0 0 var(--line),
+        var(--drop) var(--drop) 0 0 var(--shadow);
+}
+
+/* Mensagens de erro/sucesso por baixo do campo. */
+.invalid-feedback,
+.valid-feedback {
+    font-size: 18px;
+    margin-top: 10px;
+}
+
+/* Caixas de seleção e botões de opção. */
+.form-check-input {
+    border: 3px solid var(--c0);
+    background-color: var(--c7);
+}
+
+.form-check-input:checked {
+    background-color: var(--c8);
+    border-color: var(--c0);
+}
+
+.form-check-input:focus {
+    box-shadow: none;
+    outline: 2px dashed var(--c12);
+    outline-offset: 2px;
+}

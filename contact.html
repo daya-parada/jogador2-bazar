@@ -19,7 +19,7 @@
         <div class="hud py-3">
             <div class="container d-flex justify-content-between align-items-center gap-3">
                 <span>Game over <span class="hud-hl">para o desperdício!</span></span>
-                <span class="d-none d-md-inline">Hi-score <i class="bi bi-coin hud-coin" aria-hidden="true"></i> <span class="hud-hl">3.522 itens trocados</span></span>
+                <span class="d-none d-md-inline">Hi-score <i class="bi bi-coin hud-coin" aria-hidden="true"></i> <span class="hud-hl">3.522 itens reutilizados</span></span>
             </div>
         </div>
         <!-- navbar -->
@@ -54,11 +54,108 @@
     </header> <!-- xx==xx== FIM do header xx==xx== -->
 
     <!-- ===== main (JOAO) ===== -->
-    <main class="container py-5 flex-grow-1 catalogo">
+
+   <main class="container py-4 flex-grow-1">
+
+    <!-- Título da Página -->
+
+    <header class="text-center mb-4">
+        <h1 class="mb-2 text-uppercase fw-bold">Contato</h1>
+        <p class="text-muted extra-small">Tens dúvidas sobre trocas, vendas ou queres falar com a equipa? Envia-nos uma mensagem!</p>
+    </header>
+
+    <!-- Grelha Principal: Formulário à Esquerda + Cartões Informativos à Direita -->
+
+    <div class="row g-4 justify-content-center align-items-stretch">
         
-        <header class="mb-4 mb-md-5">
-            <h1 class="mb-2">Contato</h1>
-        </header>
+        <!-- Coluna 1: Formulário de Contacto -->
+
+        <div class="col-12 col-lg-7">
+            <div class="pixel-card p-4 h-100">
+                <h3 class="fw-bold mb-3 text-uppercase fs-6">
+                    <i class="bi bi-envelope-fill me-2 text-warning"></i>Enviar Mensagem
+                </h3>
+                
+                <form id="formContactoPage">
+                    <div class="mb-3">
+                        <label for="nomeContacto" class="form-label extra-small fw-bold">O Teu Nome *</label>
+                        <input type="text" class="form-control extra-small" id="nomeContacto" placeholder="Ex: Cristiano Reinaldo" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="emailContacto" class="form-label extra-small fw-bold">O Teu Email *</label>
+                        <input type="email" class="form-control extra-small" id="emailContacto" placeholder="nome@exemplo.com" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="assuntoContacto" class="form-label extra-small fw-bold">Assunto</label>
+                        <select class="form-select extra-small" id="assuntoContacto">
+                            <option selected>Dúvida sobre uma troca</option>
+                            <option value="1">Dúvida sobre entrega/recolha</option>
+                            <option value="2">Sugestão de melhoria</option>
+                            <option value="3">Outro assunto</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="mensagemContacto" class="form-label extra-small fw-bold">Mensagem *</label>
+                        <textarea class="form-control extra-small" id="mensagemContacto" rows="4" placeholder="Escreve aqui a tua mensagem..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-pixel w-100 py-2 extra-small fw-bold text-uppercase">
+                        <i class="bi bi-send-fill me-2"></i>Enviar Mensagem
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Coluna 2: Cartões de Informações de Contacto -->
+
+        <div class="col-12 col-lg-4">
+            <div class="d-flex flex-column gap-3 h-100 justify-content-between">
+                
+                <div class="pixel-card p-3">
+                    <div class="d-flex align-items-center gap-3">
+                        <i class="bi bi-geo-alt-fill fs-3 text-danger"></i>
+                        <div>
+                            <h5 class="fw-bold mb-0 text-uppercase small">Localização</h5>
+                            <p class="mb-0 text-muted extra-small">Porto, Portugal</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pixel-card p-3">
+                    <div class="d-flex align-items-center gap-3">
+                        <i class="bi bi-clock-fill fs-3 text-info"></i>
+                        <div>
+                            <h6 class="fw-bold mb-0 text-uppercase small">Horário</h6>
+                            <p class="mb-0 text-muted extra-small">Segunda a Sexta: 09h - 19h</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pixel-card p-3">
+                    <div class="d-flex align-items-center gap-3">
+                        <i class="bi bi-chat-dots-fill fs-3 text-success"></i>
+                        <div>
+                            <h6 class="fw-bold mb-0 text-uppercase small">Email Direto</h6>
+                            <p class="mb-0 text-muted extra-small">jogador2bazar@pixelbau.pt</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cartão Destacado com Estilo Retro -->
+
+                <div class="pixel-card p-3 highlight-card text-center mt-auto">
+                    <i class="bi bi-controller fs-2 text-warning mb-2 d-block"></i>
+                    <h6 class="fw-bold text-uppercase small mb-1">Jogador 2 Bazar</h6>
+                    <p class="mb-0 text-muted extra-small">Reutiliza, joga e diverte-te sem desperdício!</p>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
 
     </main> <!-- xx==xx== FIM do main (JOAO) xx==xx== -->
 
@@ -69,15 +166,145 @@
 
     <!-- xx==xx== FIM do painel modal do carrinho (DAYANE) xx==xx== -->
 
-    <!-- ================== formulario de contato sidebar (JOAO) ================== -->
-
-                <!-- ===== em construcao ===== -->
-
-    <!-- xx==xx== FIM do formulario de contato sidebar (JOAO) xx==xx== -->
 
     <!-- ========================================= footer (JOAO) ========================================= -->
-    <footer class="footer-px mt-5 pt-5 pb-4">
-         <!-- ===== em construcao ===== -->
-    </footer> <!-- xx==xx== FIM do footer xx==xx== -->
+
+ <!-- FOOTER RETRO COMPACTO & CLEAN -->
+
+<footer class="pixel-footer mt-4 py-3">
+    <div class="container">
+
+        <!-- Grelha de 4 colunas -->
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-2 text-center">
+            
+            <div class="col">
+                <div class="pixel-card h-100 p-2 d-flex flex-column justify-content-center align-items-center">
+                    <div class="d-flex align-items-center gap-2 mb-1">
+                        <i class="bi bi-recycle fs-4 text-success"></i>
+                        <span class="fw-bold text-uppercase small">Reutilizar</span>
+                    </div>
+                    <p class="mb-0 text-muted extra-small">Dê 2ª vida a brinquedos e livros.</p>
+                </div>
+            </div>
+
+            <div class="col">
+                <div class="pixel-card h-100 p-2 d-flex flex-column justify-content-center align-items-center">
+                    <div class="d-flex align-items-center gap-2 mb-1">
+                        <i class="bi bi-people-fill fs-4 text-warning"></i>
+                        <span class="fw-bold text-uppercase small">Comunidade</span>
+                    </div>
+                    <p class="mb-0 text-muted extra-small">Feito por e para a vizinhança.</p>
+                </div>
+            </div>
+
+            <div class="col">
+                <div class="pixel-card h-100 p-2 d-flex flex-column justify-content-center align-items-center">
+                    <div class="d-flex align-items-center gap-2 mb-1">
+                        <i class="bi bi-truck fs-4 text-info"></i>
+                        <span class="fw-bold text-uppercase small">Entregas</span>
+                    </div>
+                    <p class="mb-0 text-muted extra-small">Recolha em mão ou envio por correio.</p>
+                </div>
+            </div>
+
+            <div class="col">
+                <div class="pixel-card h-100 p-2 highlight-card d-flex flex-column justify-content-center align-items-center">
+                    <div class="d-flex align-items-center gap-2 mb-1">
+                        <i class="bi bi-controller fs-4 text-danger"></i>
+                        <span class="fw-bold text-uppercase small">Jogador 2</span>
+                    </div>
+                    <p class="mb-0 text-muted extra-small">Sem desperdício. Mais diversão!</p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Linha do Copyright e Botão TOP em tamanho reduzido -->
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-center mt-3 pt-2 border-top border-2 border-dark">
+            <p class="mb-1 mb-md-0 extra-small fw-bold">
+                © <span id="ano-atual"></span> JOGADOR 2 BAZAR · Feito com <i class="bi bi-heart-fill text-danger"></i> em Portugal.
+            </p>
+            
+            <button id="btnTopo" class="btn btn-pixel btn-sm py-0 px-2 extra-small fw-bold">
+                <i class="bi bi-arrow-up-square-fill me-1"></i> TOP
+            </button>
+        </div>
+
+    </div>
+</footer>
+   
+<!-- 1. BOTÃO FLUTUANTE NA DIREITA -->
+    <button type="button" 
+            class="btn btn-dark position-fixed top-50 end-0 translate-middle-y z-3 shadow-lg rounded-start-4 rounded-end-0 py-3 px-3 border-2 border-end-0 border-light" 
+            data-bs-toggle="modal" 
+            data-bs-target="#modalContacto" 
+            title="Abrir Formulário de Contacto">
+        <i class="bi bi-envelope-paper-fill fs-3 text-warning"></i>
+    </button>
+
+    <!-- 2. JANELA MODAL -->
+    <div class="modal fade" id="modalContacto" tabindex="-1" aria-labelledby="modalContactoLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-3 border-dark shadow-lg">
+                
+                <div class="modal-header bg-dark text-white">
+                    <h5 class="modal-title fw-bold" id="modalContactoLabel">
+                        <i class="bi bi-envelope-heart text-warning me-2"></i>Contacto
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                </div>
+
+                <div class="modal-body p-4">
+
+                    <!-- O FORMULÁRIO FICA DENTRO DO MODAL -->
+
+                    <form id="formContacto" class="needs-validation" novalidate>
+                        
+                        <div class="mb-3">
+                            <label for="nome" class="form-label fw-bold">Nome completo</label>
+                            <input type="text" class="form-control border-2" id="nome" name="nome" placeholder="O teu nome" required>
+                            <div class="invalid-feedback">Por favor, insere o teu nome.</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="email" class="form-label fw-bold">Endereço de Email</label>
+                            <input type="email" class="form-control border-2" id="email" name="email" placeholder="nome@exemplo.com" required>
+                            <div class="invalid-feedback">Por favor, insere um email válido.</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="assunto" class="form-label fw-bold">Assunto</label>
+                            <select class="form-select border-2" id="assunto" name="assunto" required>
+                                <option value="" selected disabled>Escolhe uma opção...</option>
+                                <option value="duvida">Dúvida sobre um produto</option>
+                                <option value="doacao">Doações</option>
+                                <option value="outro">Outro assunto</option>
+                            </select>
+                            <div class="invalid-feedback">Por favor, seleciona um assunto.</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="mensagem" class="form-label fw-bold">Mensagem</label>
+                            <textarea class="form-control border-2" id="mensagem" name="mensagem" rows="4" placeholder="Escreve a tua mensagem aqui..." required></textarea>
+                            <div class="invalid-feedback">Por favor, escreve uma mensagem.</div>
+                        </div>
+
+                        <button type="submit" class="btn btn-dark w-100 fw-bold py-2 border-2">
+                            <i class="bi bi-send-fill me-2"></i>Enviar Mensagem
+                        </button>
+                    </form>
+
+                    <div id="mensagemSucesso" class="alert alert-success mt-3 d-none border-2 border-dark" role="alert">
+                        <i class="bi bi-check-circle-fill me-2"></i>Mensagem enviada com sucesso!
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. SCRIPT DO BOOTSTRAP -->
+
 </body>
 </html>
+
