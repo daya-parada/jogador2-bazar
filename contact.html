@@ -59,7 +59,7 @@
     <!-- Título da Página -->
 
     <header class="stage-title mb-4 mb-md-5">
-      <h1 class="mb-4">Contato</h1>
+      <h1 class="mb-2">Contato</h1>
       <p class="lead mb-0">Tens dúvidas sobre trocas, vendas ou queres falar com a equipa? Envia-nos uma mensagem!</p>
     </header>
 
@@ -75,21 +75,23 @@
                     <i class="bi bi-envelope-fill me-2 text-warning"></i>Enviar Mensagem
                 </h3>
                 
-                <form id="formContactoPage">
+                <form id="formContactoPage" novalidate>
                     <div class="mb-3">
                         <label for="nomeContacto" class="form-label extra-small fw-bold">O Teu Nome *</label>
                         <input type="text" class="form-control extra-small" id="nomeContacto" placeholder="Ex: Cristiano Reinaldo" required>
+                        <div class="invalid-feedback">Por favor, insere o teu nome.</div>
                     </div>
 
                     <div class="mb-3">
                         <label for="emailContacto" class="form-label extra-small fw-bold">O Teu Email *</label>
                         <input type="email" class="form-control extra-small" id="emailContacto" placeholder="nome@exemplo.com" required>
+                        <div class="invalid-feedback">Por favor, insere um email válido.</div>
                     </div>
 
                     <div class="mb-3">
                         <label for="assuntoContacto" class="form-label extra-small fw-bold">Assunto</label>
                         <select class="form-select extra-small" id="assuntoContacto">
-                            <option selected>Dúvida sobre uma troca</option>
+                            <option selected>Dúvida sobre um produto</option>
                             <option value="1">Dúvida sobre entrega/recolha</option>
                             <option value="2">Sugestão de melhoria</option>
                             <option value="3">Outro assunto</option>
@@ -99,12 +101,17 @@
                     <div class="mb-3">
                         <label for="mensagemContacto" class="form-label extra-small fw-bold">Mensagem *</label>
                         <textarea class="form-control extra-small" id="mensagemContacto" rows="4" placeholder="Escreve aqui a tua mensagem..." required></textarea>
+                        <div class="invalid-feedback">Por favor, escreve uma mensagem.</div>
                     </div>
 
                     <button type="submit" class="btn btn-pixel w-100 py-2 extra-small fw-bold text-uppercase">
                         <i class="bi bi-send-fill me-2"></i>Enviar Mensagem
                     </button>
                 </form>
+
+                <div id="sucessoContactoPage" class="alert alert-success mt-3 mb-0 d-none border-2 border-dark" role="alert">
+                    <i class="bi bi-check-circle-fill me-2" aria-hidden="true"></i>Mensagem enviada com sucesso!
+                </div>
             </div>
         </div>
 
@@ -338,11 +345,11 @@
    
 <!-- 1. BOTÃO FLUTUANTE NA DIREITA -->
     <button type="button" 
-            class="btn btn-dark position-fixed top-50 end-0 translate-middle-y z-3 shadow-lg rounded-start-4 rounded-end-0 py-3 px-3 border-2 border-end-0 border-light" 
+            class="btn btn-px btn-px-yellow btn-contacto position-fixed bottom-0 end-0 mb-5 z-3 d-none d-md-inline-block" 
             data-bs-toggle="modal" 
             data-bs-target="#modalContacto" 
-            title="Abrir Formulário de Contacto">
-        <i class="bi bi-envelope-paper-fill fs-3 text-warning"></i>
+            title="Abrir Formulário de Contacto" aria-label="Abrir formulário de contacto">
+        <i class="bi bi-envelope-paper-fill" aria-hidden="true"></i>
     </button>
 
     <!-- 2. JANELA MODAL -->
