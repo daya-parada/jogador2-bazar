@@ -24,6 +24,7 @@
     <script src="js/customer-area/register.js" defer></script>
     <script src="js/customer-area/profile.js" defer></script>
     <script src="js/customer-area/orders.js" defer></script>
+    <script src="js/customer-area/items.js" defer></script>
     <script src="js/customer-area/startup.js" defer></script>
 </head>
 
@@ -111,6 +112,14 @@
                         data-bs-target="#pane-orders" type="button" role="tab" aria-controls="pane-orders"
                         aria-selected="false">
                         Compras
+                    </button>
+                </li>
+                <!-- Botão Meus Itens -->
+                <li class="nav-item d-none" role="presentation" data-area="private">
+                    <button class="nav-link d-flex align-items-center gap-2" id="tab-items" data-bs-toggle="pill"
+                        data-bs-target="#pane-items" type="button" role="tab" aria-controls="pane-items"
+                        aria-selected="false">
+                        Meus Itens
                     </button>
                 </li>
             </ul>
@@ -234,7 +243,8 @@
                 <!-- HISTÓRICO DE COMPRAS -->
                 <div class="tab-pane fade" id="pane-orders" role="tabpanel" aria-labelledby="tab-orders" tabindex="0">
                     <section class="px-window" aria-labelledby="orders-title">
-                        <div class="px-window-bar bar-lilac d-flex justify-content-between align-items-center gap-2 px-3 py-2">
+                        <div
+                            class="px-window-bar bar-lilac d-flex justify-content-between align-items-center gap-2 px-3 py-2">
                             <h2 class="h6 mb-0 d-flex align-items-center gap-2" id="orders-title">
                                 Histórico de Compras
                             </h2>
@@ -247,6 +257,26 @@
                         <div class="p-3 p-md-4">
                             <!-- O JS cria a lista a partir do Array de Pedidos -->
                             <ul class="list-unstyled mb-0" id="ordersList"></ul>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- MEUS ITENS -->
+                <div class="tab-pane fade" id="pane-items" role="tabpanel" aria-labelledby="tab-items" tabindex="0">
+                    <section class="px-window" aria-labelledby="items-title">
+                        <div class="px-window-bar bar-yellow d-flex justify-content-between align-items-center gap-2 px-3 py-2">
+                            <h2 class="h6 mb-0 d-flex align-items-center gap-2" id="items-title">
+                                Meus Itens
+                            </h2>
+                            <span class="d-flex gap-2" aria-hidden="true">
+                                <span class="px-dot dot-yellow"></span>
+                                <span class="px-dot dot-green"></span>
+                                <span class="px-dot dot-red"></span>
+                            </span>
+                        </div>
+                        <div class="p-3 p-md-4">
+                            <!-- O JS cria a lista a partir do Array de Itens -->
+                            <ul class="list-unstyled mb-0" id="itemsList"></ul>
                         </div>
                     </section>
                 </div>
