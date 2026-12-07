@@ -236,6 +236,16 @@ function alternarNoCarrinho(id) {
     desenharCarrinho();
 }
 
+// volta a desenhar os cartoes que existem nesta pagina
+function redesenharCartoes() {
+    if (grelha) {
+        mostrarPagina(); // catalogo
+    }
+    if (grelhaDestaques) {
+        mostrarDestaques(); // novidades do index
+    }
+}
+
 // ----- painel do carrinho -----
 const listaCarrinho = document.getElementById("carrinho-lista");
 const iconeCategoria = { livro: "book", brinquedo: "puzzle", utilidade: "backpack" };
@@ -324,7 +334,7 @@ if (listaCarrinho) {
             return;
         }
         alternarNoCarrinho(Number(botao.dataset.id));
-        mostrarPagina(); // botao do cartao volta a verde
+        redesenharCartoes(); // botao do cartao volta a verde
     });
 
     // finalizar compra fecha o carrinho e abre o checkout
@@ -429,7 +439,7 @@ if (formCheckout) {
         guardarCarrinho();
         atualizarContador();
         desenharCarrinho();
-        mostrarPagina(); // botoes dos cartoes voltam a verde
+        redesenharCartoes(); // botoes dos cartoes voltam a verde
 
         // limpa o formulario para a proxima compra
         formCheckout.reset();
