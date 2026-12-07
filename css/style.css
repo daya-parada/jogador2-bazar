@@ -72,12 +72,8 @@ h1 {
 }
 /* logo */
 .navbar-px .navbar-brand img {
-    width: 200px;
+    width: 160px; /* telemovel com espaco para os 3 botoes */
     height: auto; /* para nao deformar */
-}
-/* abaixo de 768px (tablet) */
-@media (max-width: 767px) {
-    .navbar-px .navbar-brand img { width: 200px; }
 }
 /* acima de 768px (tablet) */
 @media (min-width: 768px) {
