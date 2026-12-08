@@ -825,65 +825,99 @@ main.catalogo { color: #fff1e8; }
 }
 
 /* ==================== INFO (IGOR) ==================== */
+/* tamanho das caixas */
+.info-box {
+    min-height: 250px;
+}
+
+/* lista COMO COMPRAR / COMO VENDER */
 .info-list {
     font-family: "Press Start 2P", "Courier New", monospace;
     font-size: 9px;
     line-height: 2;
 }
 
-.estado-item {
-    border-bottom: 4px dashed #c2c3c7;
+/* ==========================================
+   ESTADO DOS ARTIGOS + ENTREGAS
+   ========================================== */
+
+.estado-item,
+.info-entrega {
+    min-height: 105px; /* garante a mesma altura por linha */
     padding: 20px 0;
+    border-bottom: 4px dashed #c2c3c7;
+    align-items: flex-start;
 }
 
-.estado-item:last-child {
+.estado-item:last-child,
+.info-entrega:last-child {
     border-bottom: 0;
 }
 
-.estado-item h3 {
-    font-family: "Press Start 2P", "Courier New", monospace;
-    font-size: 10px;
-    text-transform: uppercase;
+/* área de texto ocupa o espaço restante */
+.estado-item > div,
+.info-entrega > div {
+    flex: 1;
 }
 
+/* tipografia uniforme */
+.estado-item h3,
+.estado-item p,
+.info-entrega h3,
+.info-entrega p {
+    font-family: "Press Start 2P", "Courier New", monospace;
+}
+
+.estado-item h3,
+.info-entrega h3 {
+    font-size: 10px;
+    line-height: 1.8;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.estado-item p,
+.info-entrega p {
+    font-size: 9px;
+    line-height: 2;
+    margin-bottom: 0;
+}
+
+/* estrelas */
 .stars .bi {
     color: #ffa300;
     font-size: 18px;
 }
 
+/* ícones das entregas */
 .info-entrega .tile-icon {
+    width: 60px;      /* reserva espaço semelhante às estrelas */
+    min-width: 60px;
     font-size: 30px;
     line-height: 1;
-    /*text-shadow: 3px 3px 0 #000000;*/
+    text-align: center;
 }
 
-/* Cores dos ícones de entrega */
+/* cores dos ícones */
 .hand-icon {
-    color: #55d85a; /* verde */
+    color: #55d85a;
 }
 
 .mail-icon {
-    color: #f0a52b; /* laranja */
+    color: #f0a52b;
 }
 
 .transport-icon {
-    color: #4c9aff; /* azul */
+    color: #4c9aff;
 }
 
-.info-entrega h3 {
-    font-family: "Press Start 2P", "Courier New", monospace;
-    font-size: 10px;
-    line-height: 1.8;
-    text-transform: uppercase;
-}
+/* barras */
 .bar-green {
     background-color: #00e436;
-   
 }
 
 .bar-blue {
     background-color: #29adff;
-    
 }
 
 .bar-yellow {
@@ -892,7 +926,6 @@ main.catalogo { color: #fff1e8; }
 
 .bar-orange {
     background-color: #ffa300;
-    
 }
 
 .bar-red {
@@ -905,6 +938,7 @@ main.catalogo { color: #fff1e8; }
     color: #fff1e8;
 }
 
+/* textos */
 .text-red {
     color: #ff004d;
 }
@@ -916,8 +950,6 @@ main.catalogo { color: #fff1e8; }
 .text-lime {
     color: #00e436;
 }
-
-
 
 /* ==================== FAQ ==================== */
 
