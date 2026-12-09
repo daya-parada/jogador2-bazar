@@ -68,11 +68,6 @@
         loginFeedback.textContent = "";
 
         JB.session.signIn(account, remember);
-
-        // Se a página ainda não tiver uma área privada, apresentar pelo menos uma confirmação.
-        if (!document.querySelector("[data-area='private']")) {
-            JB.showMessage(loginFeedback, `Sessão iniciada como ${account.name}.`, true);
-        }
     }
 
     loginForm.addEventListener("submit", handleSubmit);
