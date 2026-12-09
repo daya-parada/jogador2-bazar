@@ -25,6 +25,7 @@
     <script src="js/customer-area/profile.js" defer></script>
     <script src="js/customer-area/orders.js" defer></script>
     <script src="js/customer-area/items.js" defer></script>
+    <script src="js/customer-area/sell.js" defer></script>
     <script src="js/customer-area/startup.js" defer></script>
 </head>
 
@@ -120,6 +121,15 @@
                         data-bs-target="#pane-items" type="button" role="tab" aria-controls="pane-items"
                         aria-selected="false">
                         Meus Itens
+                    </button>
+                </li>
+
+                <!-- Botão Vender Item -->
+                <li class="nav-item d-none" role="presentation" data-area="private">
+                    <button class="nav-link d-flex align-items-center gap-2" id="tab-vender" data-bs-toggle="pill"
+                        data-bs-target="#pane-vender" type="button" role="tab" aria-controls="pane-vender"
+                        aria-selected="false">
+                        Vender Item
                     </button>
                 </li>
             </ul>
@@ -264,7 +274,8 @@
                 <!-- MEUS ITENS -->
                 <div class="tab-pane fade" id="pane-items" role="tabpanel" aria-labelledby="tab-items" tabindex="0">
                     <section class="px-window" aria-labelledby="items-title">
-                        <div class="px-window-bar bar-yellow d-flex justify-content-between align-items-center gap-2 px-3 py-2">
+                        <div
+                            class="px-window-bar bar-yellow d-flex justify-content-between align-items-center gap-2 px-3 py-2">
                             <h2 class="h6 mb-0 d-flex align-items-center gap-2" id="items-title">
                                 Meus Itens
                             </h2>
@@ -277,6 +288,127 @@
                         <div class="p-3 p-md-4">
                             <!-- O JS cria a lista a partir do Array de Itens -->
                             <ul class="list-unstyled mb-0" id="itemsList"></ul>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- VENDER ITEM -->
+                <div class="tab-pane fade" id="pane-vender" role="tabpanel" aria-labelledby="tab-vender" tabindex="0">
+                    <section class="px-window" aria-labelledby="vender-titulo">
+                        <div
+                            class="px-window-bar bar-red d-flex justify-content-between align-items-center gap-2 px-3 py-2">
+                            <h2 class="h6 mb-0 d-flex align-items-center gap-2" id="vender-titulo">
+                                <i class="bi bi-plus-square" aria-hidden="true"></i>
+                                Vender um Item
+                            </h2>
+                            <span class="d-flex gap-2" aria-hidden="true">
+                                <span class="px-dot dot-yellow"></span>
+                                <span class="px-dot dot-green"></span>
+                                <span class="px-dot dot-red"></span>
+                            </span>
+                        </div>
+                        <div class="p-3 p-md-4">
+                            <form id="sellForm" novalidate>
+                                <div class="row g-4">
+                                    <div class="col-12 col-md-8">
+                                        <label class="form-label" for="sellName">Nome do Item</label>
+                                        <input class="form-control" id="sellName" type="text"
+                                            placeholder="O Mágico de Oz" aria-describedby="sellNameError">
+                                        <div class="invalid-feedback" id="sellNameError"></div>
+                                    </div>
+                                    <div class="col-12 col-md-4">
+                                        <label class="form-label" for="sellPrice">Preço</label>
+                                        <input class="form-control" id="sellPrice" type="number" min="0.1" step="0.5"
+                                            placeholder="3,50" aria-describedby="sellPriceError">
+                                        <div class="invalid-feedback" id="sellPriceError"></div>
+                                    </div>
+                                    <div class="col-12 col-md-6">
+                                        <label class="form-label" for="sellCategory">Categoria</label>
+                                        <select class="form-select" id="sellCategory"
+                                            aria-describedby="sellCategoryError">
+                                            <option value="livro">Livro</option>
+                                            <option value="brinquedo">Brinquedo</option>
+                                            <option value="util">Utilidade</option>
+                                        </select>
+                                        <div class="invalid-feedback" id="sellCategoryError"></div>
+                                    </div>
+                                    <div class="col-12 col-md-6">
+                                        <label class="form-label" for="sellYear">Idade recomendada</label>
+                                        <select class="form-select" id="sellYear">
+                                            <option>0 à 2 anos</option>
+                                            <option>3 à 5 anos</option>
+                                            <option>6 à 8 anos</option>
+                                            <option>9 à 12 anos</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-12">
+                                        <legend class="form-label">Estado</legend>
+                                        <div class="d-flex flex-column flex-md-row gap-3 gap-md-5">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="radio" name="sellStatus" id="sellE3"
+                                                    value="3" checked>
+                                                <label class="form-check-label" for="sellE3">
+                                                    <span class="stars d-inline-flex gap-1" aria-hidden="true">
+                                                        <i class="bi bi-star-fill"></i>
+                                                        <i class="bi bi-star-fill"></i>
+                                                        <i class="bi bi-star-fill"></i>
+                                                    </span>
+                                                    Como novo
+                                                </label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="radio" name="sellStatus" id="sellE2"
+                                                    value="2">
+                                                <label class="form-check-label" for="sellE2">
+                                                    <span class="stars d-inline-flex gap-1" aria-hidden="true">
+                                                        <i class="bi bi-star-fill"></i>
+                                                        <i class="bi bi-star-fill"></i>
+                                                        <i class="bi bi-star"></i>
+                                                    </span>
+                                                    Bom estado
+                                                </label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="radio"
+                                                    name="sellStatus" id="sellE1" value="1">
+                                                    <label class="form-check-label" for="sellE1">
+                                                    <span class="stars d-inline-flex gap-1" aria-hidden="true">
+                                                        <i class="bi bi-star-fill"></i>
+                                                        <i class="bi bi-star"></i>
+                                                        <i class="bi bi-star"></i>
+                                                    </span>
+                                                    Usado
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label" for="sellDescription">Descrição</label>
+                                        <textarea class="form-control" id="sellDescription" rows="4"
+                                            placeholder="Tamanho, peças incluídas, marcas de uso..."
+                                            aria-describedby="sellDescriptionError"></textarea>
+                                        <div class="invalid-feedback" id="sellDescriptionError"></div>
+                                    </div>
+                                    <div class="col-12">
+                                        <p class="form-label mb-2" id="sellPhotos">Fotos</p>
+                                        <label class="px-dropzone d-flex flex-column align-items-center justify-content-center text-center gap-2 p-4" for="sellFotos">
+                                            <i class="bi bi-image-fill" aria-hidden="true"></i>
+                                            <span class="font-pixel text-mini">Clique aqui para selecionar.</span>
+                                            <span id="sellFotosInfo">Até 5 fotos (JPEG ou PNG).</span>
+                                        </label>
+                                        <input class="visually-hidden" id="sellFotos" type="file"
+                                            accept="image/jpeg,image/png" multiple aria-labelledby="sellFotosRotulo"
+                                            aria-describedby="sellFotosInfo">
+                                    </div>
+                                    <div class="col-12 d-flex flex-column flex-sm-row justify-content-end gap-3">
+                                        <button class="btn btn-px" type="reset">Eliminar os Dados do Formulário</button>
+                                        <button class="btn btn-px btn-px-red" type="submit">
+                                            Publicar Artigo
+                                        </button>
+                                    </div>
+                                    <p class="col-12 mb-0" id="venderFeedback" role="status"></p>
+                                </div>
+                            </form>
                         </div>
                     </section>
                 </div>
