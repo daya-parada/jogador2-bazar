@@ -7,7 +7,7 @@
  *
  *     JB.validation.rules.loginEmail = JB.validation.emailRule;
  *
- * Em seguida, `validateField` / `validateAll` utilizam essas regras e apresentam
+ * Em seguida, `validateAll` e `validateOnInput` utilizam essas regras e apresentam
  * os estados do Bootstrap `is-valid` / `is-invalid`. O texto de erro é escrito no
  * elemento cujo id é o id do campo + `"Error"` (p. ex., `loginEmailError`).
  *
@@ -109,6 +109,7 @@
      *
      * @param {HTMLInputElement} field - O campo a validar.
      * @returns {boolean} `true` se o campo for válido.
+     * @private
      */
     function validateField(field) {
         const rule = rules[field.id];
@@ -185,7 +186,6 @@
         emailRule,
         passwordRule,
         textRule,
-        validateField,
         validateAll,
         clearStates,
         validateOnInput

@@ -60,7 +60,6 @@
     // Regras deste formulário
     V.rules.sellName = V.textRule("o nome do item", 3);
     V.rules.sellPrice = priceRule;
-    V.rules.sellCategory = value => value === "" ? "Escolha uma categoria." : "";
     V.rules.sellDescription = V.textRule("uma descrição", 10);
 
     const sellFields = [sellName, sellPrice, sellCategory, sellDescription];

@@ -61,8 +61,6 @@
         const privateTabs = customerTabs.querySelectorAll("[data-area='private']");
         const publicTabs = customerTabs.querySelectorAll("[data-area='public']");
 
-        if (privateTabs.length === 0) return; // nada para trocar nesta página
-
         publicTabs.forEach(li => li.classList.toggle("d-none", signedIn));
         privateTabs.forEach(li => li.classList.toggle("d-none", !signedIn));
 
