@@ -13,7 +13,7 @@
     <script src="js/script.js" defer></script>
 </head>
 <body class="d-flex flex-column min-vh-100">
-    <!-- ===== INICIO do header (dayane) ===== -->
+    <!-- ===== HEADER ===== -->
     <header class="sticky-top">
         <!-- HUD -->
         <div class="hud py-3">
@@ -27,7 +27,7 @@
             <div class="container">
                 <a class="navbar-brand me-0 me-lg-3" href="index.html"><img src="img/logo-black.png" alt="Jogador 2 Bazar"></a>
                 <div class="d-flex align-items-center gap-3 order-lg-last">
-                    <a class="btn btn-px btn-px-blue btn-sm d-none d-sm-inline-block" href="client.html" aria-label="Entrar na conta">
+                    <a class="btn btn-px btn-px-blue btn-sm" href="client.html" aria-label="Entrar na conta">
                         <i class="bi bi-person-fill" aria-hidden="true"></i>
                     </a>
                     <button class="btn btn-px btn-px-yellow btn-sm position-relative" type="button">
@@ -54,14 +54,13 @@
     </header> <!-- xx==xx== FIM do header xx==xx== -->
 
     <!-- ===== main (JOAO) ===== -->
-
-   <main class="container py-4 flex-grow-1">
+   <main class="container py-5 flex-grow-1">
 
     <!-- Título da Página -->
 
-    <header class="text-center mb-4">
-        <h1 class="mb-2 text-uppercase fw-bold">Contato</h1>
-        <p class="text-muted extra-small">Tens dúvidas sobre trocas, vendas ou queres falar com a equipa? Envia-nos uma mensagem!</p>
+    <header class="stage-title mb-4 mb-md-5">
+      <h1 class="mb-2">Contato</h1>
+      <p class="lead mb-0">Tens dúvidas sobre trocas, vendas ou queres falar com a equipa? Envia-nos uma mensagem!</p>
     </header>
 
     <!-- Grelha Principal: Formulário à Esquerda + Cartões Informativos à Direita -->
@@ -76,21 +75,23 @@
                     <i class="bi bi-envelope-fill me-2 text-warning"></i>Enviar Mensagem
                 </h3>
                 
-                <form id="formContactoPage">
+                <form id="formContactoPage" novalidate>
                     <div class="mb-3">
                         <label for="nomeContacto" class="form-label extra-small fw-bold">O Teu Nome *</label>
                         <input type="text" class="form-control extra-small" id="nomeContacto" placeholder="Ex: Cristiano Reinaldo" required>
+                        <div class="invalid-feedback">Por favor, insere o teu nome.</div>
                     </div>
 
                     <div class="mb-3">
                         <label for="emailContacto" class="form-label extra-small fw-bold">O Teu Email *</label>
                         <input type="email" class="form-control extra-small" id="emailContacto" placeholder="nome@exemplo.com" required>
+                        <div class="invalid-feedback">Por favor, insere um email válido.</div>
                     </div>
 
                     <div class="mb-3">
                         <label for="assuntoContacto" class="form-label extra-small fw-bold">Assunto</label>
                         <select class="form-select extra-small" id="assuntoContacto">
-                            <option selected>Dúvida sobre uma troca</option>
+                            <option selected>Dúvida sobre um produto</option>
                             <option value="1">Dúvida sobre entrega/recolha</option>
                             <option value="2">Sugestão de melhoria</option>
                             <option value="3">Outro assunto</option>
@@ -100,12 +101,17 @@
                     <div class="mb-3">
                         <label for="mensagemContacto" class="form-label extra-small fw-bold">Mensagem *</label>
                         <textarea class="form-control extra-small" id="mensagemContacto" rows="4" placeholder="Escreve aqui a tua mensagem..." required></textarea>
+                        <div class="invalid-feedback">Por favor, escreve uma mensagem.</div>
                     </div>
 
                     <button type="submit" class="btn btn-pixel w-100 py-2 extra-small fw-bold text-uppercase">
                         <i class="bi bi-send-fill me-2"></i>Enviar Mensagem
                     </button>
                 </form>
+
+                <div id="sucessoContactoPage" class="alert alert-success mt-3 mb-0 d-none border-2 border-dark" role="alert">
+                    <i class="bi bi-check-circle-fill me-2" aria-hidden="true"></i>Mensagem enviada com sucesso!
+                </div>
             </div>
         </div>
 
@@ -159,17 +165,121 @@
 
     </main> <!-- xx==xx== FIM do main (JOAO) xx==xx== -->
 
+    <!-- ===== (DAYANE) carrinho lateral ===== -->
+    <aside class="offcanvas offcanvas-end offcanvas-px catalogo" tabindex="-1" id="carrinho" data-bs-scroll="true" aria-labelledby="carrinho-titulo">
+        <div class="offcanvas-header justify-content-between gap-3 p-3">
+            <h2 class="mb-0 d-flex align-items-center gap-2" id="carrinho-titulo"><i class="bi bi-cart3" aria-hidden="true"></i> Inventário</h2>
+            <button class="btn btn-px btn-sm" type="button" data-bs-dismiss="offcanvas" aria-label="Fechar"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+        </div>
+        <div class="offcanvas-body p-4 d-flex flex-column">
+            <p id="carrinho-qtd" class="text-mini mb-2"></p>
+            
+            <!-- o script.js cria aqui as linhas do carrinho -->
+            <ul id="carrinho-lista" class="list-unstyled mb-4"></ul>
+            <div class="mt-auto">
+                <div class="d-flex justify-content-between mb-2"><span>Subtotal</span><span id="carrinho-subtotal">€0,00</span></div>
+                <div class="d-flex justify-content-between mb-3"><span>Entrega</span><span>A escolher</span></div>
+                <div class="d-flex justify-content-between align-items-center px-row pt-3 mb-4">
+                    <span class="text-mini">Total</span><span id="carrinho-total" class="price">€0,00</span>
+                </div>
+                <button id="carrinho-finalizar" class="btn btn-px btn-px-green btn-lg w-100 d-flex align-items-center justify-content-center gap-2" type="button">
+                    <i class="bi bi-flag-fill" aria-hidden="true"></i> Finalizar compra
+                </button>
+            </div>
+        </div>
+    </aside>
 
-    <!-- ================== painel modal do carrinho (DAYANE) ================== -->
+    <!-- ===== (DAYANE) modal do checkout ===== -->
+    <div class="modal fade modal-px" id="checkout" tabindex="-1" role="dialog" aria-labelledby="checkout-titulo" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+            <form id="form-checkout" class="modal-content catalogo" novalidate>
+                <div class="modal-header justify-content-between gap-3 p-3">
+                    <h2 class="modal-title d-flex align-items-center gap-2" id="checkout-titulo"><i class="bi bi-flag-fill" aria-hidden="true"></i> Último nível: checkout</h2>
+                    <button class="btn btn-px btn-sm" type="button" data-bs-dismiss="modal" aria-label="Fechar"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="row g-4">
+                        <!-- dados cliente -->
+                        <div class="col-12 col-md-7">
+                            <div class="mb-4">
+                                <label class="form-label" for="co-nome">Nome completo</label>
+                                <input class="form-control" id="co-nome" name="nome" type="text" placeholder="Ana Silva" autocomplete="name" aria-describedby="co-nome-erro">
+                                <div class="invalid-feedback" id="co-nome-erro"></div>
+                                <div class="valid-feedback">Tudo certo!</div>
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label" for="co-email">Email</label>
+                                <input class="form-control" id="co-email" name="email" type="email" placeholder="o.seu@email.pt" autocomplete="email" aria-describedby="co-email-erro">
+                                <div class="invalid-feedback" id="co-email-erro"></div>
+                                <div class="valid-feedback">Tudo certo!</div>
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label" for="co-tel">Telemóvel</label>
+                                <input class="form-control" id="co-tel" name="telemovel" type="tel" placeholder="912 345 678" autocomplete="tel" aria-describedby="co-tel-erro">
+                                <div class="invalid-feedback" id="co-tel-erro"></div>
+                                <div class="valid-feedback">Tudo certo!</div>
+                            </div>
+                            <fieldset class="mb-2">
+                                <legend class="form-label">Entrega</legend>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="radio" name="entrega" value="maos" id="co-maos" checked>
+                                    <label class="form-check-label" for="co-maos">Recolha em mão com o vendedor: grátis</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="entrega" value="correio" id="co-ctt">
+                                    <label class="form-check-label" for="co-ctt">Envio por correio: €3,90</label>
+                                </div>
+                            </fieldset>
+                        </div>
+                        <!-- resumo da compra -->
+                        <div class="col-12 col-md-5">
+                            <div class="px-tile p-3">
+                                <p class="text-mini mb-3">Resumo</p>
+                                <div id="co-resumo" class="mb-2"></div>
+                                <div class="d-flex justify-content-between mb-3"><span>Entrega</span><span id="co-portes">Grátis</span></div>
+                                <div class="d-flex justify-content-between align-items-center px-row pt-3">
+                                    <span class="text-mini">Total</span><span id="co-total" class="price">€0,00</span>
+                                </div>
+                            </div>
+                            <p class="product-meta mt-4 mb-0"><i class="bi bi-info-circle" aria-hidden="true"></i> O pagamento é combinado diretamente com quem vende, na entrega.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer p-3 gap-3">
+                    <button class="btn btn-px" type="button" data-bs-dismiss="modal">Voltar</button>
+                    <button class="btn btn-px btn-px-green d-flex align-items-center gap-2" type="submit"><i class="bi bi-check-square-fill" aria-hidden="true"></i> Confirmar compra</button>
+                </div>
+            </form>
+        </div>
+    </div>
 
-            <!-- ===== em construcao ===== -->
+    <!-- ===== (DAYANE) carrinho ===== -->
+    <div class="modal fade modal-level" id="levelComplete" tabindex="-1" role="dialog" aria-labelledby="lc-titulo" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content catalogo text-center">
+                <div class="modal-body p-4 p-md-5">
+                    <h2 class="lc-title mb-4" id="lc-titulo">Level Complete!</h2>
+                    <div class="d-flex justify-content-center align-items-end gap-3 mb-4" aria-hidden="true">
+                        <i class="bi bi-star-fill fs-4 text-blue"></i>
+                        <i class="bi bi-trophy-fill lc-trophy"></i>
+                        <i class="bi bi-star-fill fs-4 text-pink"></i>
+                    </div>
+                    <p class="lead mb-4">A sua compra foi concluída com sucesso!</p>
+                    <div class="lc-board text-start p-3 mb-4">
+                        <div class="px-row d-flex justify-content-between align-items-center py-2"><span>Itens recolhidos</span><span id="lc-itens" class="lc-value"></span></div>
+                        <div class="px-row d-flex justify-content-between align-items-center py-2"><span>Total</span><span id="lc-total" class="lc-value"></span></div>
+                        <div class="px-row d-flex justify-content-between align-items-center py-2"><span>Bónus</span><span class="lc-value">+50 XP</span></div>
+                        <div class="px-row d-flex justify-content-between align-items-center py-2"><span>Pedido</span><span id="lc-pedido" class="lc-value"></span></div>
+                    </div>
+                    <p class="product-meta mb-4"><i class="bi bi-star-fill text-green" aria-hidden="true"></i> Os vendedores vão receber uma mensagem para combinar a entrega.</p>
+                    <button class="btn btn-px btn-px-yellow" type="button" data-bs-dismiss="modal">Continuar a jogar</button>
+                </div>
+            </div>
+        </div>
+    </div> <!-- xx==xx== FIM carrinho (DAYANE) xx==xx== -->
 
-    <!-- xx==xx== FIM do painel modal do carrinho (DAYANE) xx==xx== -->
 
-
-    <!-- ========================================= footer (JOAO) ========================================= -->
-
- <!-- FOOTER RETRO COMPACTO & CLEAN -->
+<!-- ========================================= footer (JOAO) ========================================= -->
 
 <footer class="pixel-footer mt-4 py-3">
     <div class="container">
@@ -235,11 +345,11 @@
    
 <!-- 1. BOTÃO FLUTUANTE NA DIREITA -->
     <button type="button" 
-            class="btn btn-dark position-fixed top-50 end-0 translate-middle-y z-3 shadow-lg rounded-start-4 rounded-end-0 py-3 px-3 border-2 border-end-0 border-light" 
+            class="btn btn-px btn-px-yellow btn-contacto position-fixed bottom-0 end-0 mb-5 z-3 d-none d-md-inline-block" 
             data-bs-toggle="modal" 
             data-bs-target="#modalContacto" 
-            title="Abrir Formulário de Contacto">
-        <i class="bi bi-envelope-paper-fill fs-3 text-warning"></i>
+            title="Abrir Formulário de Contacto" aria-label="Abrir formulário de contacto">
+        <i class="bi bi-envelope-paper-fill" aria-hidden="true"></i>
     </button>
 
     <!-- 2. JANELA MODAL -->
@@ -302,8 +412,6 @@
             </div>
         </div>
     </div>
-
-    <!-- 3. SCRIPT DO BOOTSTRAP -->
 
 </body>
 </html>

@@ -17,12 +17,65 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 });
+
+// ----- formularios de contacto (modal e pagina contato) -----
+
+// um campo esta certo se nao estiver vazio e o email tiver formato valido
+function campoContactoValido(campo) {
+    if (campo.type === "email") {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(campo.value.trim());
+    }
+    return campo.value.trim() !== "";
+}
+
+// valida um formulario de contacto e mostra a sua mensagem de sucesso
+function ligarFormContacto(form, sucesso) {
+    form.addEventListener("submit", function (evento) {
+        evento.preventDefault(); // a pagina nao recarrega
+        let tudoCerto = true;
+
+        // pinta cada campo de verde ou vermelho
+        for (const campo of form.querySelectorAll("input, select, textarea")) {
+            if (campoContactoValido(campo)) {
+                campo.classList.remove("is-invalid");
+                campo.classList.add("is-valid");
+            } else {
+                campo.classList.remove("is-valid");
+                campo.classList.add("is-invalid");
+                tudoCerto = false;
+            }
+        }
+
+        if (tudoCerto) {
+            sucesso.classList.remove("d-none"); // mostra mensagem enviada
+            form.reset();
+            for (const campo of form.querySelectorAll(".is-valid")) {
+                campo.classList.remove("is-valid");
+            }
+        } else {
+            sucesso.classList.add("d-none");
+        }
+    });
+}
+
+// formulario do modal (todas as paginas)
+const formContacto = document.getElementById("formContacto");
+if (formContacto) {
+    const sucessoModal = document.getElementById("mensagemSucesso");
+    ligarFormContacto(formContacto, sucessoModal);
+
+    // ao fechar o modal esconde a mensagem de sucesso
+    document.getElementById("modalContacto").addEventListener("hidden.bs.modal", function () {
+        sucessoModal.classList.add("d-none");
+    });
+}
+
+// formulario da pagina contato
+const formContactoPagina = document.getElementById("formContactoPage");
+if (formContactoPagina) {
+    ligarFormContacto(formContactoPagina, document.getElementById("sucessoContactoPage"));
+}
 // xx==xx==xx==xx==xx== (JOÃO) xx==xx==xx==xx==xx==
-
-
-// ==================== (DANIEL) ===================
-// javascript do daniel aqui
-// xx==xx==xx==xx==xx== (DANIEL) xx==xx==xx==xx==xx==
 
 
 // ==================== (DAYANE) ===================
@@ -42,31 +95,21 @@ document.addEventListener("DOMContentLoaded", function () {
 //   novidade   true mostra etiqueta "Novidade"
 
 const produtos = [
-    { id: 1,  nome: "Livro bonitinho",      categoria: "livro",     descricao: "Capa dura",        estado: 3, idadeMin: 6, preco: 4.50,  precoNovo: 15.90, imagem: "img/produtos/bunny.png", arte: "peach", vendedor: "Marta",   cidade: "Lisboa",  novidade: true  },
-    { id: 2,  nome: "Robo",        categoria: "brinquedo", descricao: "Luzes e sons",     estado: 2, idadeMin: 4, preco: 9.00,  precoNovo: 29.99, imagem: "img/produtos/bunny.png", arte: "peach",   vendedor: "João",    cidade: "Porto",   novidade: false },
-    { id: 3,  nome: "Boneca",     categoria: "brinquedo", descricao: "Completo",         estado: 3, idadeMin: 8, preco: 5.00,  precoNovo: 14.50, imagem: "img/produtos/bunny.png", arte: "peach",   vendedor: "Rita",    cidade: "Braga",   novidade: true  },
-    { id: 4,  nome: "Mochila",      categoria: "utilidade",      descricao: "Pouco uso",        estado: 2, idadeMin: 6, preco: 7.50,  precoNovo: 24.00, imagem: "img/produtos/bunny.png", arte: "peach",  vendedor: "Paulo",   cidade: "Coimbra", novidade: false },
-    { id: 5,  nome: "Outro Livro",    categoria: "livro",     descricao: "Volumes 1 a 5",    estado: 2, idadeMin: 7, preco: 10.00, precoNovo: 39.50, imagem: "img/produtos/bunny.png", arte: "peach", vendedor: "Sofia",   cidade: "Faro",    novidade: false },
-    { id: 6,  nome: "Peluche",        categoria: "brinquedo", descricao: "Com cabo USB",     estado: 3, idadeMin: 8, preco: 6.00,  precoNovo: 19.90, imagem: "img/produtos/bunny.png", arte: "peach",  vendedor: "Tiago",   cidade: "Lisboa",  novidade: true },
-    { id: 7,  nome: "Brinquedo",       categoria: "brinquedo", descricao: "Faltam 2 cores",   estado: 1, idadeMin: 5, preco: 3.00,  precoNovo: 12.00, imagem: "img/produtos/bunny.png", arte: "peach",  vendedor: "Carla",   cidade: "Setúbal", novidade: false },
-    { id: 8,  nome: "Teste",       categoria: "utilidade",       descricao: "Recarregável",      estado: 3,  idadeMin: 0,  preco: 8.00,   precoNovo: 22.00,  imagem: "img/produtos/bunny.png",  arte: "peach",    vendedor: "Nuno",     cidade: "Aveiro",   novidade: true  }, 
-    { id: 9,  nome: "Livro escolar",       categoria: "livro",      descricao: "Com autocolantes",  estado: 2,  idadeMin: 7,  preco: 6.50,   precoNovo: 18.90,  imagem: "img/produtos/bunny.png",  arte: "peach",   vendedor: "Beatriz",  cidade: "Porto",    novidade: false }, 
-    { id: 10, nome: "Bicicleta", categoria: "brinquedo", descricao: "Roda 12",          estado: 2, idadeMin: 3, preco: 25.00, precoNovo: 79.00, imagem: "img/produtos/bunny.png", arte: "peach", vendedor: "Miguel",  cidade: "Sintra",  novidade: false },
-    { id: 11, nome: "Carrinho de bebe",      categoria: "utilidade",      descricao: "Inox 350 ml",      estado: 3, idadeMin: 3, preco: 4.00,  precoNovo: 13.50, imagem: "img/produtos/bunny.png", arte: "peach",   vendedor: "Inês",    cidade: "Évora",   novidade: false },
-    { id: 12, nome: "Montessori",         categoria: "brinquedo", descricao: "Balões e chapéus", estado: 3, idadeMin: 3, preco: 2.50,  precoNovo: 9.90,  imagem: "img/produtos/bunny.png", arte: "peach", vendedor: "Luísa",   cidade: "Leiria",  novidade: false },
-    { id: 13, nome: "Livro bonitinho",      categoria: "livro",     descricao: "Capa dura",        estado: 3, idadeMin: 6, preco: 4.50,  precoNovo: 15.90, imagem: "img/produtos/bunny.png", arte: "peach", vendedor: "Marta",   cidade: "Lisboa",  novidade: true  },
-    { id: 14, nome: "Robo",        categoria: "brinquedo", descricao: "Luzes e sons",     estado: 2, idadeMin: 4, preco: 9.00,  precoNovo: 29.99, imagem: "img/produtos/bunny.png", arte: "peach",   vendedor: "João",    cidade: "Porto",   novidade: false },
-    { id: 15, nome: "Boneca",     categoria: "brinquedo", descricao: "Completo",         estado: 3, idadeMin: 8, preco: 5.00,  precoNovo: 14.50, imagem: "img/produtos/bunny.png", arte: "peach",   vendedor: "Rita",    cidade: "Braga",   novidade: true  },
-    { id: 16, nome: "Mochila",      categoria: "utilidade",      descricao: "Pouco uso",        estado: 2, idadeMin: 6, preco: 7.50,  precoNovo: 24.00, imagem: "img/produtos/bunny.png", arte: "peach",  vendedor: "Paulo",   cidade: "Coimbra", novidade: false },
-    { id: 17, nome: "Outro Livro",    categoria: "livro",     descricao: "Volumes 1 a 5",    estado: 2, idadeMin: 7, preco: 10.00, precoNovo: 39.50, imagem: "img/produtos/bunny.png", arte: "peach", vendedor: "Sofia",   cidade: "Faro",    novidade: false },
-    { id: 18, nome: "Peluche",        categoria: "brinquedo", descricao: "Com cabo USB",     estado: 3, idadeMin: 8, preco: 6.00,  precoNovo: 19.90, imagem: "img/produtos/bunny.png", arte: "peach",  vendedor: "Tiago",   cidade: "Lisboa",  novidade: false },
-    { id: 19, nome: "Brinquedo",       categoria: "brinquedo", descricao: "Faltam 2 cores",   estado: 1, idadeMin: 5, preco: 3.00,  precoNovo: 12.00, imagem: "img/produtos/bunny.png", arte: "peach",  vendedor: "Carla",   cidade: "Setúbal", novidade: false },
-    { id: 20, nome: "Teste",       categoria: "utilidade",       descricao: "Recarregável",      estado: 3,  idadeMin: 0,  preco: 8.00,   precoNovo: 22.00,  imagem: "img/produtos/bunny.png",  arte: "peach",    vendedor: "Nuno",     cidade: "Aveiro",   novidade: true  }, 
-    { id: 21, nome: "Livro escolar",       categoria: "livro",      descricao: "Com autocolantes",  estado: 2,  idadeMin: 7,  preco: 6.50,   precoNovo: 18.90,  imagem: "img/produtos/bunny.png",  arte: "peach",   vendedor: "Beatriz",  cidade: "Porto",    novidade: false }, 
-    { id: 22, nome: "Bicicleta", categoria: "brinquedo", descricao: "Roda 12",          estado: 2, idadeMin: 3, preco: 25.00, precoNovo: 79.00, imagem: "img/produtos/bunny.png", arte: "peach", vendedor: "Miguel",  cidade: "Sintra",  novidade: false },
-    { id: 23, nome: "Carrinho de bebe",      categoria: "utilidade",      descricao: "Inox 350 ml",      estado: 3, idadeMin: 3, preco: 4.00,  precoNovo: 13.50, imagem: "img/produtos/bunny.png", arte: "peach",   vendedor: "Inês",    cidade: "Évora",   novidade: false },
-    { id: 24, nome: "Montessori",         categoria: "brinquedo", descricao: "Balões e chapéus", estado: 3, idadeMin: 3, preco: 2.50,  precoNovo: 9.90,  imagem: "img/produtos/bunny.png", arte: "peach", vendedor: "Luísa",   cidade: "Leiria",  novidade: false }
+    { id: 1,  nome: "Berço de madeira",     categoria: "utilidade", descricao: "Com colchão",        estado: 2, idadeMin: 0, preco: 45.00, precoNovo: 189.00, imagem: "img/produtos/berco.png",        arte: "gray", vendedor: "Inês",  cidade: "Lisboa",  novidade: false  },
+    { id: 2,  nome: "Carrinho de bebé",     categoria: "utilidade", descricao: "Dobrável e leve",    estado: 3, idadeMin: 0, preco: 49.00, precoNovo: 249.00, imagem: "img/produtos/carrinho.png",     arte: "gray", vendedor: "Pedro", cidade: "Porto",   novidade: false  },
+    { id: 3,  nome: "TV de brincar",        categoria: "brinquedo", descricao: "Luzes e sons",       estado: 2, idadeMin: 2, preco: 8.50,  precoNovo: 29.90,  imagem: "img/produtos/cartoonTV.png",    arte: "gray", vendedor: "Marta", cidade: "Braga",   novidade: false },
+    { id: 4,  nome: "Cavalinho de baloiço", categoria: "brinquedo", descricao: "Madeira maciça",     estado: 2, idadeMin: 2, preco: 35.00, precoNovo: 119.00, imagem: "img/produtos/cavalinho.png",    arte: "gray", vendedor: "Rui",   cidade: "Coimbra", novidade: true  },
+    { id: 5,  nome: "Comando sem fios",     categoria: "brinquedo", descricao: "Bateria recarregável", estado: 3, idadeMin: 6, preco: 15.00, precoNovo: 44.90, imagem: "img/produtos/comando.png",      arte: "gray", vendedor: "Tiago", cidade: "Lisboa",  novidade: true },
+    { id: 6,  nome: "Joystick retro",       categoria: "brinquedo", descricao: "Ligação USB",        estado: 2, idadeMin: 8, preco: 12.00, precoNovo: 34.99,  imagem: "img/produtos/comandoretro.png", arte: "peach", vendedor: "Sofia", cidade: "Faro",    novidade: true  },
+    { id: 7,  nome: "Estojo monstrinho",    categoria: "utilidade", descricao: "Peluche com fecho",  estado: 3, idadeMin: 3, preco: 6.00,  precoNovo: 18.90,  imagem: "img/produtos/estojo.png",       arte: "peach", vendedor: "Carla", cidade: "Setúbal", novidade: false },
+    { id: 8,  nome: "Mochila escolar",      categoria: "utilidade", descricao: "Bolsos laterais",    estado: 2, idadeMin: 6, preco: 9.50,  precoNovo: 34.00,  imagem: "img/produtos/mochila.png",      arte: "peach", vendedor: "Paulo", cidade: "Aveiro",  novidade: false },
+    { id: 9,  nome: "Pião de madeira",      categoria: "brinquedo", descricao: "Cores vivas",        estado: 3, idadeMin: 3, preco: 4.00,  precoNovo: 12.50,  imagem: "img/produtos/peao.png",         arte: "peach", vendedor: "Ana",   cidade: "Évora",   novidade: false },
+    { id: 10, nome: "Tambor de brincar",    categoria: "brinquedo", descricao: "Com 2 baquetas",     estado: 2, idadeMin: 2, preco: 7.00,  precoNovo: 22.00,  imagem: "img/produtos/tambor.png",       arte: "peach", vendedor: "João",  cidade: "Viseu",   novidade: false },
+    { id: 11, nome: "Trotinete infantil",   categoria: "brinquedo", descricao: "Guiador ajustável",  estado: 1, idadeMin: 5, preco: 14.00, precoNovo: 59.90,  imagem: "img/produtos/trotinete.png",    arte: "peach", vendedor: "Nuno",  cidade: "Leiria",  novidade: false },
+    { id: 12, nome: "Xilofone arco-íris",   categoria: "brinquedo", descricao: "8 notas e baquetas", estado: 3, idadeMin: 1, preco: 5.50,  precoNovo: 19.90,  imagem: "img/produtos/xilofone.png",     arte: "peach", vendedor: "Rita",  cidade: "Porto",   novidade: false },
+    { id: 13, nome: "Tamagotchi",           categoria: "brinquedo", descricao: "Com corrente",       estado: 2, idadeMin: 6, preco: 10.00, precoNovo: 24.90,  imagem: "img/produtos/tamagotchi.png",   arte: "peach", vendedor: "Diogo", cidade: "Braga",   novidade: true }
 ];
+
 
 // ----- funcao que le corretamente valores em euro
 function euros(valor) {
@@ -236,6 +279,16 @@ function alternarNoCarrinho(id) {
     desenharCarrinho();
 }
 
+// volta a desenhar os cartoes que existem nesta pagina
+function redesenharCartoes() {
+    if (grelha) {
+        mostrarPagina(); // catalogo
+    }
+    if (grelhaDestaques) {
+        mostrarDestaques(); // novidades do index
+    }
+}
+
 // ----- painel do carrinho -----
 const listaCarrinho = document.getElementById("carrinho-lista");
 const iconeCategoria = { livro: "book", brinquedo: "puzzle", utilidade: "backpack" };
@@ -324,7 +377,7 @@ if (listaCarrinho) {
             return;
         }
         alternarNoCarrinho(Number(botao.dataset.id));
-        mostrarPagina(); // botao do cartao volta a verde
+        redesenharCartoes(); // botao do cartao volta a verde
     });
 
     // finalizar compra fecha o carrinho e abre o checkout
@@ -429,7 +482,7 @@ if (formCheckout) {
         guardarCarrinho();
         atualizarContador();
         desenharCarrinho();
-        mostrarPagina(); // botoes dos cartoes voltam a verde
+        redesenharCartoes(); // botoes dos cartoes voltam a verde
 
         // limpa o formulario para a proxima compra
         formCheckout.reset();
