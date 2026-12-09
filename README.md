@@ -142,18 +142,15 @@ A tabela mostra, para cada produto, a página onde a imagem foi encontrada e as 
 | Trotinete infantil | `trotinete.png` | [Pixabay](https://pixabay.com/illustrations/scooter-children-scooter-locomotion-3128709/) | licença de conteúdo Pixabay |
 | Xilofone arco-íris | `xilofone.png` | [CleanPNG](https://www.cleanpng.com/png-colorful-rainbow-xylophone-with-mallets-4q6huw/download-png.html) | uso pessoal e não comercial |
 | Tamagotchi | `tamagotchi.png` | [CleanPNG](https://www.cleanpng.com/png-blue-tamagotchi-pet-with-ball-chain-cj47y0/) | uso pessoal e não comercial |
-
-As imagens foram reduzidas para no máximo 600 px para o site carregar mais depressa.
-
-## 📚 Metodologia
-
-Durante o desenvolvimento foram utilizadas práticas de:
-
-- SCRUM
-- Kanban
-- Trabalho colaborativo através do GitHub
-- Gestão de branches e Pull Requests
-
-## 📄 Licença
-
-Este projeto foi desenvolvido para fins académicos e de aprendizagem. As imagens e recursos externos utilizados mantêm as respetivas licenças e direitos atribuídos aos seus autores originais.
+| Aviãozinho | `aviaozinho.png` | [Pngtree](https://pngtree.com/freepng/3d-printed-airplane-toy-for-kids-in-red-blue-grey-with-yellow-details_21638179.html) | licença gratuita com atribuição |
+| Pato de borracha | `pato.png` | [Pngtree](https://pngtree.com/freepng/yellow-duck-toy-isolated-on-transparent-background_14849215.html) | licença gratuita com atribuição |
+| Contos de fadas | `colecao-contos-de-fadas.png` | [Pngtree](https://pngtree.com/freepng/pile-of-old-books-isolated-on-white-background-retro-style_15732477.html) | licença gratuita com atribuição |
+| Livros escolares | `colecao-livros-escola.png` | [Pngtree](https://pngtree.com/freepng/stack-of-colorful-books-clipart-illustration_16695900.html) | licença gratuita com atribuição |
+| Bicicleta cor-de-rosa | `bicicleta.png` | [Pngtree](https://pngtree.com/freepng/girls-pink-bicycle-with-cute-design-and-basket_21012029.html) | licença gratuita com atribuição |
+| Máquina de arcade | `consola-antiga.png` | [Pngtree](https://pngtree.com/freepng/retro-arcade-game-console-immersive_16444076.html) | licença gratuita com atribuição |
+| Casinha de bonecas | `casinha.png` | [Pngtree](https://pngtree.com/freepng/kawaii-japanese-tea-house-inspired-by-90s-fisher-price-toy-aesthetic-on-white-background_21388453.html) | licença gratuita com atribuição |
+| Carro de blocos | `carrinho-lego.png` | [Pngtree](https://pngtree.com/freepng/cartoon-building-block-lego-toy-car_7242381.html) | licença gratuita com atribuição |
+| Caixa de brinquedos | `caixa-brinquedos.png` | [Pngtree](https://pngtree.com/freepng/cardboard-box-overflowing-with-assorted-children-s-toys_21536418.html) | licença gratuita com atribuição |
+| Comboio de madeira | `trenzinho.png` | [Pngtree](https://pngtree.com/freepng/cute-wooden-toy-train-clipart-illustration_16507027.html) | licença gratuita com atribuição |
+| Caixinha de música | `caixinha-de-musica.webp` | [Pngtree](https://pngtree.com/freepng/antique-music-box-winter-fairytale-with-dancing-ballerina-and-crystal-snowflakes_24012327.html) | licença gratuita com atribuição |
+| Boneca antiga | `boneca-linda.png` | [Pngtree](https://pngtree.com/freepng/scary-ultrarealistic-horror-doll-on-white-background_22516155.html) | licença gratuita com atribuição |
