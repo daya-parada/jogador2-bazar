@@ -106,12 +106,9 @@ img/teamPhotos/
 
 ## 🌐 Publicação
 
-O projeto pode ser publicado através do GitHub Pages:
+O projeto foi publicado através do GitHub Pages:
 
-1. Aceder a **Settings** do repositório.
-2. Selecionar **Pages**.
-3. Escolher a branch principal como fonte.
-4. Guardar as configurações.
+https://daya-parada.github.io/jogador2-bazar/
 
 ## 📸 Recursos Gráficos
 
